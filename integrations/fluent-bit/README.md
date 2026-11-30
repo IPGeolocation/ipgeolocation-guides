@@ -243,21 +243,21 @@ Every IPGeolocation.io IP database works with the filter. Each one stores its va
 
 | Database | Paths |
 | --- | --- |
-| IP Geolocation Database and IP to City Database | Under `location.`, such as `location.country.code2`, plus `time_zone` |
-| IP to Country Database | Under `location.country.`, such as `location.country.code2` |
+| IP Geolocation Database and IP to City Database | Inside the `location` object, such as `location.country.code2`, plus `time_zone` |
+| IP to Country Database | Inside the `location.country` object, such as `location.country.code2` |
 | IP Security Database | At the top level, such as `is_vpn` and `threat_score` |
-| IP to ASN Database | Under `asn.`, such as `asn.as_number` |
-| IP to Company Database | Under `company.`, such as `company.name.en` |
+| IP to ASN Database | Inside the `asn` object, such as `asn.as_number` |
+| IP to Company Database | Inside the `company` object, such as `company.name.en` |
 | IP to ISP Database | At the top level: `isp`, `asn`, `as_organization` |
-| IP Abuse Contact Database | Under `abuse.`, such as `abuse.emails` |
-| IP WHOIS Database | Under `whois.`, such as `whois.organization.name` |
+| IP Abuse Contact Database | Inside the `abuse` object, such as `abuse.emails` |
+| IP WHOIS Database | Inside the `whois` object, such as `whois.organization.name` |
 | IP to Hosting Database | At the top level: `hosting_provider` |
 | Residential Proxy Database | At the top level: `proxy_providers.0` (the first provider), `last_seen`, `proxy_days_seen_7d`, `proxy_days_seen_30d` and `proxy_provider_count_30d` |
 
 Two details to watch with ISP data:
 
 - `asn` is the AS number itself (`%{asn}`), not a group (`%{asn.as_number}`).
-- In the IP to ISP Database, the country sits at the top level (`%{country.code2}`), not under `location.`.
+- In the IP to ISP Database, read `%{country.code2}` from the top-level `country` object.
 
 ISP and ASN fields describe different things. See [how an ISP differs from an ASN](https://ipgeolocation.io/guides/what-is-an-isp-and-how-is-it-different-from-an-asn).
 

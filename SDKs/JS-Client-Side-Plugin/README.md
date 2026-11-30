@@ -3,7 +3,7 @@
 ## Overview
 This document provides a comprehensive guide for setting up and using the IP Geolocation API client-side JavaScript plugin. It includes detailed descriptions of configuration options, example usage, and error handling. The plugin lets you use two APIs: the [IP Geolocation API](https://ipgeolocation.io/documentation/ip-location-api.html) and the [IP Security API](https://ipgeolocation.io/documentation/ip-security-api.html), so you can add geolocation and IP threat detection features to your website or app.
 
-This plugin provides accurate geolocation details for any IPv4 or IPv6 address. It provides important information such as country, state, city, ZIP code, latitude, longitude, accuracy radius, confidence level, DMA code, connection type, ISP/company information, and ASN data. These details help you show location-based content or understand where your users are coming from. You can also get abuse contact information, which helps you report suspicious or malicious activity.
+This plugin provides accurate geolocation details for any IPv4 or IPv6 address. It provides important information such as country, state, city, postal code, latitude, longitude, accuracy radius, confidence level, DMA code, connection type, ISP/company information, and ASN data. These details help you show location-based content or understand where your users are coming from. You can also get abuse contact information, which helps you report suspicious or malicious activity.
 
 Along with location data, the plugin also includes security lookup capability if you have a paid plan subscription. It can detect VPNs, proxy usage, residential proxies, Tor connections, relay networks, anonymous activity, known attackers, bots, spam sources, and cloud hosting providers, and also provides a threat score to assess risk.
 
@@ -11,7 +11,7 @@ The plugin further offers extra features like time zone details, currency inform
 
 ## Client-Side Plugin Purpose
 
-With our **Free plan**, you get basic location details like country, state, city, ZIP code, currency, basic ASN, and time zone. Paid plans include the same features and add network details (ASN type, domain, RIR, company), user-agent parsing, hostname resolution, security threat detection, abuse contact data, geo accuracy fields, and DMA codes.
+With our **Free plan**, you get basic location details like country, state, city, postal code, currency, basic ASN, and time zone. Paid plans include the same features and add network details (ASN type, domain, RIR, company), user-agent parsing, hostname resolution, security threat detection, abuse contact data, geo accuracy fields, and DMA codes.
 
 > [!IMPORTANT]
 > For a side-by-side comparison of features in each plan, please see the table on our [Pricing page](https://ipgeolocation.io/pricing.html).
@@ -21,7 +21,7 @@ This plugin lets developers integrate and use IP geolocation data in their web p
 1. **Geographic Redirection:** Redirect visitors to region-specific site versions to enhance user experience and compliance with local regulations.
 2. **Analytics Enhancement:** Use geolocation data to analyze web traffic and user behavior, enhancing site and content strategies.
 3. **Marketing Geo-targeting & Region Segmentation:** Personalize content, offers, or marketing campaigns based on the visitor's region, DMA code, or currency for higher engagement and conversion.
-4. **Form Automation:** Pre-fill forms with country, state, city, zip code, and currency information, speeding up the checkout and registration processes.
+4. **Form Automation:** Pre-fill forms with country, state, city, postal code, and currency information, speeding up the checkout and registration processes.
 5. **Digital Rights Management:** Restrict or grant access to content based on the user's location to comply with legal restrictions.
 6. **ISP & ASN Attribution:** Determine the internet service provider and ASN ownership behind an IP address for auditing, routing analysis, and attribution.
 7. **Suspicious Traffic Detection & Filtering:** Detect and mitigate malicious activities by identifying traffic from suspicious locations or those using VPNs, proxies, Tor, relays, and known attackers.
