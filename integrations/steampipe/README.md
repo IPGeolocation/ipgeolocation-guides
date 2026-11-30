@@ -552,7 +552,7 @@ where
   and country_code2 not in ('RU', 'KP', 'IR', 'SY', 'CU');
 ```
 
-A matching row identifies an allowed result. No rows does not by itself prove a restricted country: distinguish a successful lookup with a disallowed country from an unavailable or invalid lookup, then apply your fallback policy. To see which case you have, return the check as a column instead of filtering on it:
+A matching row identifies an allowed result. An empty result alone does not prove the IP is in a restricted country. Check whether the lookup returned a disallowed country or failed to return usable data, then apply your fallback policy. To see which case you have, return the check as a column instead of filtering on it:
 
 ```sql
 select
