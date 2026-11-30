@@ -249,7 +249,7 @@ Example:
 ```sql
 SELECT ip, threat_score, is_vpn, is_proxy, is_tor, is_residential_proxy
 FROM ipgeolocation_ip_security
-WHERE threat_score > 50
+WHERE threat_score >= 45
 ORDER BY threat_score DESC;
 ```
 
@@ -439,7 +439,7 @@ SELECT
   s.is_tor
 FROM ipgeolocation_ip_geolocation g
 JOIN ipgeolocation_ip_security s ON g.ip = s.ip
-WHERE s.threat_score > 30
+WHERE s.threat_score >= 20
 ORDER BY s.threat_score DESC;
 ```
 
@@ -477,7 +477,7 @@ SELECT
 FROM auth_logins l
 JOIN ipgeolocation_ip_geolocation g ON l.source_ip = g.ip
 JOIN ipgeolocation_ip_security s ON l.source_ip = s.ip
-WHERE s.threat_score > 40
+WHERE s.threat_score >= 45
   AND l.login_at > NOW() - INTERVAL '7 days';
 ```
 

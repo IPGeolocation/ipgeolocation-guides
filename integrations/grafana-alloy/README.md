@@ -389,10 +389,10 @@ Requests from any anonymizing network, such as a VPN, proxy or Tor:
 {job="app"} | is_anonymous="true"
 ```
 
-Requests with a threat score of 50 or more:
+Requests with a threat score of 45 or more:
 
 ```logql
-{job="app"} | threat_score >= 50
+{job="app"} | threat_score >= 45
 ```
 
 Requests per country over the last hour, for a dashboard panel:
@@ -464,7 +464,7 @@ Alloy hands every value to Loki as a string. LogQL can still compare numbers, as
 | Value | Arrives as | Example | Notes |
 | --- | --- | --- | --- |
 | Security flags (`is_vpn`, `is_tor`, ...) | String | `"true"` | Filter with `\| is_vpn="true"`. |
-| Scores (`threat_score`, confidence scores) | String | `"50"` | 0 to 100. LogQL compares them as numbers: `\| threat_score >= 50`. |
+| Scores (`threat_score`, confidence scores) | String | `"50"` | 0 to 100. LogQL compares them as numbers: `\| threat_score >= 45`. |
 | Coordinates | String | `"40.78834"` | Decimal degrees. |
 | AS number | String | `"9009"` | Digits only. |
 | Field with nothing recorded | Empty string | `""` | The stage still adds the value. |

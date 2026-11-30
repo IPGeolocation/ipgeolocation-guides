@@ -149,7 +149,7 @@ Returns threat intelligence for a single IP: VPN/proxy/Tor detection, bot flags,
 
 ```javascript
 const security = steps.get_ip_security.$return_value.security;
-if (security.threat_score > 70 || security.is_proxy) {
+if (security.threat_score >= 80 || security.is_proxy) {
   // trigger alert or deny action
 }
 ```
@@ -454,7 +454,7 @@ Every action's JSON response is accessible in downstream steps via `steps.<actio
 **Steps:**
 1. **Get IP Geolocation** — enrich with country and city
 2. **Get IP Security** — check threat score, proxy/VPN flags
-3. **Conditional branch** — if `threat_score > 60`, send a Slack alert and flag the record; otherwise continue onboarding
+3. **Conditional branch** — if `threat_score >= 45`, send a Slack alert and flag the record; otherwise continue onboarding
 
 ### Nightly log enrichment
 
