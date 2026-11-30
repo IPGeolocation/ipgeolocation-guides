@@ -25,11 +25,11 @@ The Pipedream integration exposes **12 ready-to-use actions** that map directly 
 
 **2.** Add a new step and search for **IPGeolocation**. 
 
-![](https://static.ipgeolocation.io/web-assets/images/integrations/pipedream/add-ipgeolocation-step.png)
+![Adding an IPGeolocation.io step in Pipedream](https://static.ipgeolocation.io/web-assets/images/integrations/pipedream/add-ipgeolocation-step.png)
 
 **3.** Click **Connect Account** and paste your API key when prompted.
 
-![](https://static.ipgeolocation.io/web-assets/images/integrations/pipedream/add-connection.png)
+![Adding an IPGeolocation.io account in Pipedream](https://static.ipgeolocation.io/web-assets/images/integrations/pipedream/add-connection.png)
 
 **4.** Your account is now linked and ready to use across all 12 actions.
 
@@ -37,7 +37,7 @@ The Pipedream integration exposes **12 ready-to-use actions** that map directly 
 
 Select any of the actions listed below, configure the required fields, and deploy your workflow. Each action returns a structured JSON response that can be referenced by downstream steps using Pipedream's `steps` object.
 
-![](https://static.ipgeolocation.io/web-assets/images/integrations/pipedream/all-actions.png)
+![Available IPGeolocation.io actions in Pipedream](https://static.ipgeolocation.io/web-assets/images/integrations/pipedream/all-actions.png)
 
 ---
 
@@ -84,7 +84,7 @@ Looks up geolocation data for a single IPv4 or IPv6 address (or domain). Returns
 | Language | No | Response language |
 | Include Modules | No | Additional modules to include (e.g., `security`, `hostname`, `abuse`, `user_agent`, `geo_accuracy`, `dma_code`) |
 
-![](https://static.ipgeolocation.io/web-assets/images/integrations/pipedream/get-geolocation.png)
+![IP geolocation lookup in Pipedream](https://static.ipgeolocation.io/web-assets/images/integrations/pipedream/get-geolocation.png)
 
 > [!NOTE]
 > For more information, see [IP Geolocation API Documentation](https://ipgeolocation.io/documentation/ip-location-api.html).
@@ -116,7 +116,7 @@ Enriches up to **50,000 IP addresses or domains** in a single request. Ideal for
 | Language | No | Response language (default: `en`) |
 | Include Modules | No | Additional modules to include (e.g., `security`, `hostname`, `abuse`, `user_agent`, `geo_accuracy`, `dma_code`) (Paid plans only) |
 
-![](https://static.ipgeolocation.io/web-assets/images/integrations/pipedream/get-bulk-geolocation.png)
+![Bulk IP geolocation lookup in Pipedream](https://static.ipgeolocation.io/web-assets/images/integrations/pipedream/get-bulk-geolocation.png)
 
 > [!NOTE]
 > For more information, see [Bulk Geolocation API Documentation](https://ipgeolocation.io/documentation/ip-location-api.html#bulk-ip-geolocation-lookup-api).
@@ -140,7 +140,7 @@ Returns threat intelligence for a single IP: VPN/proxy/Tor detection, bot flags,
 | Fields | No | Only include these fields in the response |
 | Exclude Fields | No | Fields to omit from the response |
 
-![](https://static.ipgeolocation.io/web-assets/images/integrations/pipedream/get-ip-security.png)
+![IP security lookup in Pipedream](https://static.ipgeolocation.io/web-assets/images/integrations/pipedream/get-ip-security.png)
 
 > [!NOTE]
 > For more information, see [IP Security API Documentation](https://ipgeolocation.io/documentation/ip-security-api.html).
@@ -171,7 +171,7 @@ Runs threat intelligence checks on up to **50,000 IP addresses** at once. Return
 | Fields | No | Fields to include in the response |
 | Exclude Fields | No | Fields to omit from the response |
 
-![](https://static.ipgeolocation.io/web-assets/images/integrations/pipedream/get-bulk-ip-security.png)
+![Bulk IP security lookup in Pipedream](https://static.ipgeolocation.io/web-assets/images/integrations/pipedream/get-bulk-ip-security.png)
 
 > [!NOTE]
 > For more information, see [IP Security API Documentation](https://ipgeolocation.io/documentation/ip-security-api.html#bulk-ip-security-lookup-endpoint).
@@ -197,7 +197,7 @@ Returns Autonomous System Number (ASN) data including AS number, organization na
 | Exclude Fields | No | Fields to omit from the response |
 | Include Modules | No | Additional modules to include (e.g., `routes`, `peers`, `whois_response`, `downstreams`, `upstreams`) |
 
-![](https://static.ipgeolocation.io/web-assets/images/integrations/pipedream/get-asn.png)
+![ASN lookup in Pipedream](https://static.ipgeolocation.io/web-assets/images/integrations/pipedream/get-asn.png)
 
 
 > [!NOTE]
@@ -223,7 +223,7 @@ Retrieves the abuse contact information registered for an IP address, including 
 | Fields | No | Fields to include only in the response |
 | Exclude Fields | No | Fields to omit from the response |
 
-![](https://static.ipgeolocation.io/web-assets/images/integrations/pipedream/get-abuse-contact.png)
+![IP abuse contact lookup in Pipedream](https://static.ipgeolocation.io/web-assets/images/integrations/pipedream/get-abuse-contact.png)
 
 > [!NOTE]
 > For more information, see [Abuse Contact API Documentation](https://ipgeolocation.io/documentation/ip-abuse-contact-api.html).
@@ -257,7 +257,7 @@ Looks up time zone data for a location specified by IP address, coordinates, tim
 | ICAO Code | No | Airport ICAO code (e.g., `KJFK`) |
 | UN/LOCODE | No | UN/LOCODE (e.g., `USNYC`) |
 
-![](https://static.ipgeolocation.io/web-assets/images/integrations/pipedream/get-timezone.png)
+![Time zone lookup in Pipedream](https://static.ipgeolocation.io/web-assets/images/integrations/pipedream/get-timezone.png)
 
 > [!NOTE]
 > For more information, see [Time Zone API Documentation](https://ipgeolocation.io/documentation/timezone-api.html). 
@@ -303,7 +303,7 @@ Converts a date/time from one time zone (or location) to another. Accepts time z
 
 
 
-![](https://static.ipgeolocation.io/web-assets/images/integrations/pipedream/convert-timezone.png)
+![Time conversion in Pipedream](https://static.ipgeolocation.io/web-assets/images/integrations/pipedream/convert-timezone.png)
 
 > [!NOTE]
 > For more information, see [Timezone Conversion API Documentation](https://ipgeolocation.io/documentation/timezone-api.html#convert-time-between-time-zones).
@@ -325,7 +325,7 @@ Parses a single user agent string and returns structured data: browser name, ver
 |-------|----------|-------------|
 | User Agent String | Yes | The raw UA string to parse |
 
-![](https://static.ipgeolocation.io/web-assets/images/integrations/pipedream/parse-user-agent.png)
+![User agent parsing in Pipedream](https://static.ipgeolocation.io/web-assets/images/integrations/pipedream/parse-user-agent.png)
 
 > [!NOTE]
 > For more information, see [User Agent API Documentation](https://ipgeolocation.io/documentation/user-agent-api.html).
@@ -354,7 +354,7 @@ Parses up to **50,000 user agent strings** in a single request. Returns the same
 |-------|----------|-------------|
 | User Agent Strings | Yes | Array of UA strings (max 50,000) |
 
-![](https://static.ipgeolocation.io/web-assets/images/integrations/pipedream/parse-bulk-user-agents.png)
+![Bulk user agent parsing in Pipedream](https://static.ipgeolocation.io/web-assets/images/integrations/pipedream/parse-bulk-user-agents.png)
 
 > [!NOTE]
 > For more information, see [User Agent API Documentation](https://ipgeolocation.io/documentation/user-agent-api.html#parse-bulk-user-agent-strings).
@@ -381,7 +381,7 @@ Returns sunrise, sunset, moonrise, moonset, solar noon, and moon phase for a giv
 | Timezone | No | Time zone for result times |
 | Language | No | Response language (defaults to `en`) |
 
-![](https://static.ipgeolocation.io/web-assets/images/integrations/pipedream/get-astronomy.png)
+![Astronomy lookup in Pipedream](https://static.ipgeolocation.io/web-assets/images/integrations/pipedream/get-astronomy.png)
 
 > [!NOTE]
 > For more information, see [Astronomy API Documentation](https://ipgeolocation.io/documentation/astronomy-api.html).
@@ -409,7 +409,7 @@ Returns astronomy data (sunrise, sunset, moonrise, moonset, moon phase) for ever
 | Timezone | No | Time zone for result times |
 | Language | No | Response language |
 
-![](https://static.ipgeolocation.io/web-assets/images/integrations/pipedream/get-astronomy-timeseries.png)
+![Astronomy date-range lookup in Pipedream](https://static.ipgeolocation.io/web-assets/images/integrations/pipedream/get-astronomy-timeseries.png)
 
 > [!NOTE]
 > For more information, see [Astronomy Time Series API Documentation](https://ipgeolocation.io/documentation/astronomy-api.html#time-series-lookup).
