@@ -107,7 +107,7 @@ This walkthrough runs Alloy in Docker against a one-line log file and prints the
 
 Place the three MMDB files from your account in a `databases` folder, and create a `logs` folder with one test line:
 
-```text
+```text title="Folder layout"
 databases/
 ├── db-ip-asn.mmdb
 ├── db-ip-location.mmdb

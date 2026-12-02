@@ -108,7 +108,7 @@ This walkthrough runs Fluent Bit in Docker with a test record, so you can see th
 
 Download the MMDB files from your account and place them in a folder named `databases`:
 
-```text
+```text title="Folder layout"
 databases/
 ├── db-ip-asn.mmdb
 ├── db-ip-location.mmdb
@@ -228,7 +228,7 @@ Once this works, replace the `dummy` input and `stdout` output with your real in
 
 Each `record` rule has three parts:
 
-```text
+```text title="Rule syntax"
 <new key> <field that holds the IP> %{<path in the database>}
 ```
 

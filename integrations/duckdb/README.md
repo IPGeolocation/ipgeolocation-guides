@@ -72,7 +72,7 @@ Enrich a six-line access log in the DuckDB shell.
 
 Create a working folder with the three MMDB files in a `databases` subfolder:
 
-```text
+```text title="Folder layout"
 databases/
 ├── db-ip-asn.mmdb
 ├── db-ip-location.mmdb
@@ -84,7 +84,7 @@ access_log.csv
 
 Save this as `access_log.csv`:
 
-```text
+```text title="Sample input CSV"
 ts,client_ip,method,path,status
 2026-10-06 10:15:32,37.120.202.92,POST,/login,401
 2026-10-06 10:15:40,5.45.96.188,POST,/login,401
