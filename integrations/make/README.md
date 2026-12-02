@@ -17,14 +17,20 @@ It allows you to automate retrieval of:
 
 The integration includes **12 Action Modules**, grouped into 6 core categories:
 
-| **Category** | **Modules** |
-| --- | --- |
-| **Geolocation** | Single IP Lookup, Bulk IP Lookup |
-| **IP Security** | IP Security Lookup, Bulk IP Security Lookup |
-| **Network Intelligence** | ASN Lookup, Abuse Contact Lookup |
-| **Time Services** | Timezone Information, Time Conversion |
-| **Astronomy** | Astronomy Details, Astronomy Time Series |
-| **User-Agent Parsing** | Single Parsing, Bulk Parsing |
+| **Category** | **Module Name (as Shown in Make)** | **What It Returns** |
+| --- | --- | --- |
+| **Geolocation** | Get IP Geolocation | Country, state, city, ZIP code, coordinates, currency, calling code and ASN, plus ISP details on paid plans, and more |
+| **Geolocation** | Get Bulk IP Geolocation | All of that data for up to 50,000 IPs in one request |
+| **IP Security** | IP Security Lookup | Threat score, plus VPN, proxy, Tor, bot, spam, known-attacker and cloud-provider flags, provider names and more |
+| **IP Security** | Bulk IP Security Lookup | All of that security data for up to 50,000 IPs in one request |
+| **Network Intelligence** | Lookup ASN | Owner, type, domain, registry and route counts of any AS number or IP’s network, plus optional IP ranges, peers, upstreams, downstreams and more |
+| **Network Intelligence** | Lookup Abuse Contact | Who handles abuse reports for an IP: organization, contact name, emails, phone numbers, postal address and more |
+| **Time Services** | Lookup Timezone Information | Current date and time in many formats, UTC offset and daylight saving dates for a time zone, place, IP, coordinates or airport code, and more |
+| **Time Services** | Time Conversion | A date and time converted between two time zones, places, coordinates or airport codes, with the difference in hours and minutes |
+| **Astronomy** | Lookup Astronomy | Sunrise, sunset, golden hour, twilight, moonrise, moonset, moon phase, sun and moon positions and more, for any place |
+| **Astronomy** | Lookup Astronomy Time Series | All of that astronomy data for every day in a date range of up to 90 days |
+| **User-Agent Parsing** | Parse User Agent | Browser, engine and operating system with versions, device type and brand, and bot or crawler detection |
+| **User-Agent Parsing** | Parse Bulk User Agents | All of that for up to 50,000 user agents in one request |
 
 ---
 
@@ -41,7 +47,7 @@ To use IPGeolocation.io with **Make**, you need a valid **API Key**. Follow thes
 ### Obtain your API Key
 
 - After logging in, go to your [dashboard](https://app.ipgeolocation.io/dashboard).
-- Copy your **API Key** — you’ll need it to connect Make with IPGeolocation.io.
+- Copy your **API Key**. You’ll need it to connect Make with IPGeolocation.io.
 
 ### Open Make and create a scenario
 
@@ -75,7 +81,7 @@ To use IPGeolocation.io with **Make**, you need a valid **API Key**. Follow thes
 ### Use your connection
 
 - Once connected, this API Key is available for **all IPGeolocation modules** in your Make scenarios.
-- You can now use it to perform actions like **Get IP Geolocation**, **Parse User Agent**, or **Bulk IP Geolocation**, depending on your API plan.
+- You can now use it to perform actions like **Get IP Geolocation**, **Parse User Agent**, or **Get Bulk IP Geolocation**, depending on your API plan.
 
 ---
 
@@ -85,7 +91,7 @@ We offer a **free Developer plan** and **paid plans**.
 
 The availability of actions depends on the plan you are subscribed to. The following table provides a detailed overview of which actions are included in each plan, helping you quickly identify the plan that suits your needs.
 
-| **Action** | **Free** | **Paid** |
+| **Module Name (as Shown in Make)** | **Free** | **Paid** |
 |--------|----------|---------|
 | Get IP Geolocation | ✔ | ✔ |
 | Get Bulk IP Geolocation | ✖ | ✔ |
@@ -156,7 +162,7 @@ Provides a simple way to retrieve accurate information about an Autonomous Syste
 
 ![ASN lookup in Make](https://static.ipgeolocation.io/web-assets/images/integrations/make/asn.png)
 
-**Lookup Abuse Contact Information**
+**Lookup Abuse Contact**
 
 Includes the contact's name, organization, kind (group or individual), postal address, emails and phone numbers. This information helps identify the entity responsible for handling abuse reports.
 
@@ -169,7 +175,7 @@ Includes the contact's name, organization, kind (group or individual), postal ad
 
 The free **Time Zone API** and **Time Conversion API** provide date and time information such as current time, date in various formats, week, month, year, Unix timestamps, UTC/GMT offset and daylight saving time from time zone name, any IPv4 or IPv6 address or geolocation coordinates, IATA code, ICAO code, or UN/LOCODE.
 
-**Get Timezone Info**
+**Lookup Timezone Information**
 
 It can be consumed with the following input variations:
 
@@ -203,13 +209,13 @@ Converts a time from one of the following options:
 
 Provides timings for sunrise, sunset, moonrise, moonset, sun azimuth, moon azimuth, sun altitude, moon altitude, sun distance from Earth and moon distance from Earth.
 
-**Get Astronomy Details**
+**Lookup Astronomy**
 
 - **Outputs:** astronomy.sunrise, astronomy.sunset, astronomy.moon_phase and [many more.](https://ipgeolocation.io/documentation/astronomy-api.html#reference-to-astronomy-api-response)
 
 ![Astronomy lookup in Make](https://static.ipgeolocation.io/web-assets/images/integrations/make/astronomy.png)
 
-**Astronomy Time Series Lookup**
+**Lookup Astronomy Time Series**
 
 - **Outputs:** Daily astronomy data for a defined date range.
 
@@ -294,13 +300,13 @@ Some of the most common use cases are provided as follows.
 
 ### **E‑commerce Fraud & Network Vetting**
 
-**Modules:** IP Security Lookup, Lookup Abuse, Lookup ASN
+**Modules:** IP Security Lookup, Lookup Abuse Contact, Lookup ASN
 
 **Scenario:** Validate order IPs before processing.
 
 - Trigger: Shopify/WooCommerce detects new order.
-- Step 1: Security Lookup: Check proxy/VPN.
-- Step 2: ASN Lookup:  Find ISP & organization.
+- Step 1: IP Security Lookup: Check proxy/VPN.
+- Step 2: Lookup ASN: Find ISP & organization.
 - Filter: Only proceed if *not* proxy AND not cloud provider.
 - If high-risk: Tag the order “Fraud Review”
 
@@ -308,12 +314,12 @@ Some of the most common use cases are provided as follows.
 
 ### **Personalized Content & Time‑Aware Scheduling**
 
-**Modules:** Get IP Geolocation, Get Timezone Info, Time Conversion
+**Modules:** Get IP Geolocation, Lookup Timezone Information, Time Conversion
 
 **Scenario:** Send newsletter at **10 AM local time**.
 
-- Step 1: Geolocation: Get currency + country.
-- Step 2: Timezone Info: Get exact time zone.
+- Step 1: Get IP Geolocation: Get currency + country.
+- Step 2: Lookup Timezone Information: Get exact time zone.
 - Step 3: Time Conversion: Convert 10:00 on the intended send date from the recipient's IANA time zone to the scheduler's time zone (UTC in this example).
 - Step 4: Email tool: Schedule the message for that converted time.
 
@@ -321,7 +327,7 @@ Some of the most common use cases are provided as follows.
 
 ### **Bulk Data Enrichment & Reporting**
 
-**Modules:** Bulk Geolocation, Bulk Security Lookup, Array Aggregator, Iterator
+**Modules:** Get Bulk IP Geolocation, Bulk IP Security Lookup, Array Aggregator, Iterator
 
 **Scenario:** Enrich 5,000+ IPs with location + threat scoring.
 
@@ -335,11 +341,11 @@ Some of the most common use cases are provided as follows.
 
 ### **Astronomy‑Based IoT Scheduling**
 
-**Modules:** Astronomy Details, Astronomy Time Series
+**Modules:** Lookup Astronomy, Lookup Astronomy Time Series
 
 **Scenario:** Automate IoT actions based on sunrise, sunset, moon phase.
 
 - Daily schedule at midnight.
-- Astronomy Details: Get sunrise & moon phase.
+- Lookup Astronomy: Get sunrise & moon phase.
 - Save results in Data Store/Airtable.
 - IoT app triggers actions after sunrise.
