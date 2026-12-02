@@ -118,7 +118,7 @@ Pipe one JSON event through Vector in Docker and watch it come out enriched. No 
 
 From your account, download the three MMDB files into a folder named `databases`:
 
-```text
+```text title="Folder layout"
 databases/
 ├── db-ip-asn.mmdb
 ├── db-ip-location.mmdb
