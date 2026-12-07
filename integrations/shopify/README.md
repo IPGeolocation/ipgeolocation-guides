@@ -71,7 +71,7 @@ The IPGeolocation.io Shopify app dashboard is your command center for monitoring
 ### Key Metrics
 *   **Geolocation Lookups:** Total times the app has detected a visitor's location. This indicates your total traffic volume processed by the app.
 > [!IMPORTANT] 
-> Your plan includes 1000 geolocation lookups per day. 
+> Your plan includes 1,000 credits per day.
 *   **Successful Redirects:** How many times visitors accepted a switch to a different market or store.
 *   **Connected Stores:** The number of separate Shopify stores linked (Max: 3).
 *   **Translations Created:** Number of custom translation sets active.

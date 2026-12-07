@@ -348,7 +348,7 @@ You can extend this workflow by adding **Find IP Security** after the geolocatio
 | Paid feature on a free plan | A paid action, such as IP Security, ASN, Abuse Contact, User Agent, or any bulk action, was run with a free plan key. The response indicates the feature is available to paid subscriptions only. | Upgrade on the [pricing page](https://ipgeolocation.io/pricing.html) or switch the action to one available on your plan. |
 | Missing required fields | A required field, such as IP Address or User Agent, is empty. | Fill in the required field for the action, or map a value from an earlier step, then run the test again. |
 | Include or Language throw an error on a free plan | The Include and Language parameters are paid features. | Use a paid plan key, or rely on the Fields and Excludes parameters, which work on all plans. |
-| Daily usage limit reached | The free plan includes 1,000 API credits per day. | Wait for the daily reset or upgrade your plan for a higher limit. See the [pricing page](https://ipgeolocation.io/pricing.html). |
+| Daily usage limit reached | The free plan includes 1,000 API credits per day. | Wait for the daily reset at 00:00 UTC or upgrade your plan for a higher limit. See the [pricing page](https://ipgeolocation.io/pricing.html). |
 
 If the problem continues, contact IPGeolocation.io support at [support@ipgeolocation.io](mailto:support@ipgeolocation.io).
 
