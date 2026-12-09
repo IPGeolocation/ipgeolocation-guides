@@ -1,4 +1,4 @@
-# IP Geolocation API JavaScript Client-Side Plugin
+# IPGeolocation.io JavaScript Client-Side Plugin
 
 ## Overview
 This document provides a comprehensive guide for setting up and using the IP Geolocation API client-side JavaScript plugin. It includes detailed descriptions of configuration options, example usage, and error handling. The plugin lets you use two APIs: the [IP Geolocation API](https://ipgeolocation.io/documentation/ip-location-api.html) and the [IP Security API](https://ipgeolocation.io/documentation/ip-security-api.html), so you can add geolocation and IP threat detection features to your website or app.
