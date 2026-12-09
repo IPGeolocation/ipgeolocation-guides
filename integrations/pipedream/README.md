@@ -55,10 +55,10 @@ The availability of actions depends on the plan you are subscribed to. The follo
 | **Get Bulk IP Security** | ✖ | ✔ |
 | **Get ASN Details** | ✖ | ✔ |
 | **Get Abuse Contact** | ✖ | ✔ |
-| **Get Astronomy Information** | ✔ | ✔ |
-| **Get Astronomy Timeseries Information** | ✔ | ✔ |
-| **Get Timezone Information** | ✔ | ✔ |
-| **Time Conversion** | ✔ | ✔ |
+| **Get Astronomy Data** | ✔ | ✔ |
+| **Get Astronomy Time Series** | ✔ | ✔ |
+| **Get Timezone** | ✔ | ✔ |
+| **Convert Timezone** | ✔ | ✔ |
 | **Parse User Agent** | ✖ | ✔ |
 | **Parse Bulk User Agents** | ✖ | ✔ |
 
@@ -306,7 +306,7 @@ Converts a date/time from one time zone (or location) to another. Accepts time z
 ![Time conversion in Pipedream](https://static.ipgeolocation.io/web-assets/images/integrations/pipedream/convert-timezone.png)
 
 > [!NOTE]
-> For more information, see [Timezone Conversion API Documentation](https://ipgeolocation.io/documentation/timezone-api.html#convert-time-between-time-zones).
+> For more information, see [Time Conversion API Documentation](https://ipgeolocation.io/documentation/timezone-api.html#convert-time-between-time-zones).
 
 **Example use case:** Schedule a meeting notification by converting HQ local time to each participant's time zone before sending calendar invites.
 
@@ -480,7 +480,7 @@ Every action's JSON response is accessible in downstream steps via `steps.<actio
 - **Astronomy time series** date ranges are capped at 90 days per request.
 - **Bulk actions** are capped at 50,000 entries per request. Pipedream will throw a validation error before the request is sent if this limit is exceeded.
 - Only paid plan subscriptions can receive responses in languages other than English. On the free plan, responses are in English only. If a language other than English is specified in the `Language` parameter while using an API key on the free plan, the request will result in a `401 (Unauthorized)` response.
-- When using coordinate-based lookups (Get Timezone, Get Astronomy), always provide **both** Latitude and Longitude together.
+- When using coordinate-based lookups (Get Timezone, Get Astronomy Data and Get Astronomy Time Series), always provide **both** Latitude and Longitude together.
 - For Convert Timezone, use the **same selector type** for source and destination (e.g., both as time zone names or both as coordinates) to avoid validation errors.
 - For best performance and lower latency, use the **Fields** parameter to request only the data fields your workflow actually needs.
 
