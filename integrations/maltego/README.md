@@ -202,11 +202,10 @@ These workflows show how to chain transforms together for real investigative sce
 
 **Scenario:** You have one suspicious IP and want to identify related infrastructure.
 
-1. **Run IP to ASN** – Identify the autonomous system
-2. **Copy the ASN** – Use it as a new entity
-3. **Enrich the ASN** – Run ASN transforms (available separately in the IPGeolocation.io suite) to find other IPs in the same network
-4. **Run IP to Company Intel** – Identify the organization controlling the ASN
-5. **Pivot to domains** – Use company information to search for associated domains
+1. **Run IP to ASN** – Add the autonomous system, the organization that operates it, and its domain (when available) to the graph
+2. **Run IP to Company Intel** – Identify the company the IP is assigned to, which can differ from the ASN organization when a provider reassigns or leases part of its range to a customer
+3. **Pivot to domains** – Run Maltego's standard DNS from Domain transforms on the company domain, then To IP Address [DNS] on the DNS names they return
+4. **Run IP to Company Intel and IP to ASN on the new IPv4 addresses** – Addresses that link to the same company entity as your first IP are assigned to the same organization; on large hosting and cloud networks, a shared AS alone does not tie them together
 
 ### Incident Reporting
 
