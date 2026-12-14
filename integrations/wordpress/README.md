@@ -21,7 +21,7 @@ IPGeolocation.io Geo Redirects & Content Control is a free WordPress plugin that
 | Check what a visitor from any country would see | [Test a visitor tool](#test-a-visitor-from-any-country) | Yes |
 
 - IP rules are a local check. They cost no API credits and work before you have a key.
-- Each visitor's location is cached for 24 hours per IP address, so repeat visitors cost nothing. See [how location lookups use API credits](#location-lookups-and-api-credits).
+- Each visitor's location is cached for 24 hours per IP address by default (change it with the `ipgeo_cache_ttl` filter), so repeat visitors cost nothing. See [how location lookups use API credits](#location-lookups-and-api-credits).
 - Logged-in users and search engine crawlers are never redirected, so [geo redirects stay safe for SEO](#geo-redirects-and-seo).
 - New here? Start with [installing and setting up the plugin](#install-and-set-up-the-plugin), then pick a recipe from the [common use cases](#common-use-cases).
 
@@ -416,7 +416,7 @@ The cached page script is marked so that optimization features leave it alone, i
 ### Location lookups and API credits
 
 - A lookup costs 1 API credit, or 3 with **Include security data** turned on. Turn it off under **Plan Type** if you do not use the proxy, VPN or Tor fields.
-- Each visitor's location is looked up once and cached for 24 hours per IP address. A longer cache time (`ipgeo_cache_ttl`) helps returning visitors, but every new visitor still needs one lookup.
+- Each visitor's location is looked up once and cached for 24 hours per IP address by default. A longer cache time, set with the `ipgeo_cache_ttl` filter, helps returning visitors, but every new visitor still needs one lookup.
 - Private and local IP addresses are never sent to the API.
 - A failed lookup is retried after five minutes, so an outage is never stored as a real result.
 - If the API key is invalid or your limit is reached, lookups pause for five minutes instead of failing on every page view, and the [API status](#check-the-api-status) shows the error.
