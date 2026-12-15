@@ -21,7 +21,7 @@ IPGeolocation.io Geo Redirects & Content Control is a free WordPress plugin that
 | Check what a visitor from any country would see | [Test a visitor tool](#test-a-visitor-from-any-country) | Yes |
 
 - IP rules are a local check. They cost no API credits and work before you have a key.
-- Each visitor's location is cached for 24 hours per IP address by default (change it with the `ipgeo_cache_ttl` filter), so repeat visitors cost nothing. See [how location lookups use API credits](#location-lookups-and-api-credits).
+- Each visitor's location is cached for 24 hours per IP address by default (change it with the `ipgeo_cache_ttl` filter), so a visitor who returns from the same IP address within that time uses no extra credits. See [how location lookups use API credits](#location-lookups-and-api-credits).
 - Logged-in users and search engine crawlers are never redirected, so [geo redirects stay safe for SEO](#geo-redirects-and-seo).
 - New here? Start with [installing and setting up the plugin](#install-and-set-up-the-plugin), then pick a recipe from the [common use cases](#common-use-cases).
 
