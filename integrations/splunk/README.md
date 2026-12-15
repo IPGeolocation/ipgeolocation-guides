@@ -433,14 +433,13 @@ index=auth action=login
 | table _time, user, client_ip, alert_message
 ```
 
-Score incoming webhook requests by threat level:
+Score incoming webhook requests by threat level. Use the client address your load balancer logged, such as `client_ip`, not the raw `X-Forwarded-For` header: that header can hold several addresses, and the first ones are whatever the client sent:
 
 ```spl
 index=api_gateway path="/webhook/payment"
-| rex field=_raw "\"x-forwarded-for\":\"(?<req_ip>[^\"]+)\""
-| ipsecurity req_ip
+| ipsecurity client_ip
 | where tonumber('security.threat_score') > 70
-| table _time, req_ip, security.threat_score, security.is_bot, security.is_spam
+| table _time, client_ip, security.threat_score, security.is_bot, security.is_spam
 ```
 
 ---
