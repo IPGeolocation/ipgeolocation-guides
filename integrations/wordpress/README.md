@@ -416,7 +416,7 @@ The cached page script is marked so that optimization features leave it alone, i
 ### Location lookups and API credits
 
 - A lookup costs 1 API credit, or 3 with **Include security data** turned on. Turn it off under **Plan Type** if you do not use the proxy, VPN or Tor fields.
-- Each visitor's location is looked up once and cached for 24 hours per IP address. A longer cache time (`ipgeo_cache_ttl`) helps returning visitors, but every new visitor still needs one lookup.
+- Each visitor's location is looked up once and cached for 24 hours per IP address. A longer cache time (`ipgeo_cache_ttl`) helps returning visitors, but every new visitor still needs one lookup. If credits rise faster than your visitor count, see [why credits can run ahead of visitors](https://ipgeolocation.io/help/api-credits-rising-faster-than-visitors).
 - Private and local IP addresses are never sent to the API.
 - A failed lookup is retried after five minutes, so an outage is never stored as a real result.
 - If the API key is invalid or your limit is reached, lookups pause for five minutes instead of failing on every page view, and the [API status](#check-the-api-status) shows the error.

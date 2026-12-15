@@ -386,7 +386,7 @@ Every verdict reports its own certainty in <code>confidence_score</code>, so you
 
 <details>
 <summary><strong>Should I use this or the IP Security API?</strong></summary>
-Both, where you can. The IP Security API gives broader IP-level context and known associations; real-time detection tells you what the connection is doing right now. Together they support better decisions without unnecessarily blocking legitimate users.
+Both, where you can. The IP Security API gives broader IP-level context and known associations; real-time detection tells you what the connection is doing right now. Together they support better decisions without unnecessarily blocking legitimate users. Our guide to [when to use real-time detection and IP reputation](https://ipgeolocation.io/guides/real-time-vpn-detection-vs-ip-reputation) walks through it step by step.
 </details>
 
 <details>
