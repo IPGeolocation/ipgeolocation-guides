@@ -673,7 +673,7 @@ Run the tests:
 go test ./... -v
 ```
 
-The suite runs against a stub HTTP server, so it needs no API key, works offline and spends no credits. It covers spec validation, retry and rate limiting behavior, response flattening for all five tables, and a check that every documented API field reaches a column.
+The suite runs against a stub HTTP server, so it needs no API key, works offline and spends no credits. It covers spec validation, retry and rate limiting behavior, response flattening for all five tables, and a check that every API field the plugin maps reaches a column.
 
 The repository also ships eight example configs under `example/`, covering the free plan, security-focused syncs, ASN topology, user agent parsing, edge cases such as IPv6 and bogons, a PostgreSQL destination, and caller IP auto-detection.
 
@@ -719,7 +719,7 @@ Yes. Put IPv6 addresses in `ips` exactly as you would IPv4. Coverage varies by p
 
 <details>
 <summary><strong>Can I look up a domain name instead of an IP address?</strong></summary>
-No. Resolve the name to an address first. The plugin sends whatever is in `ips` directly to the API.
+For the `ipgeolocation_ip_geolocation` table, yes, on a paid plan: the plugin sends each `ips` entry to the API as it is, the IP Geolocation API accepts a domain name, and the `domain` column holds the name you sent. A free API key gets an error for a domain. The security, abuse contact and ASN tables need IP addresses, so if the same `ips` list feeds them, resolve names to addresses first.
 </details>
 
 <details>
