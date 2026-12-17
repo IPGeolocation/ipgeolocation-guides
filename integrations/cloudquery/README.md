@@ -42,7 +42,7 @@ Nested API responses are flattened into columns, so `security.vpn_provider_names
 ## Prerequisites
 
 - [CloudQuery CLI](https://docs.cloudquery.io/docs/quickstart) v5 or later
-- [Go 1.27.4](https://go.dev/dl/) or Go 1.26.11, to build the plugin binary
+- [Go 1.27.5](https://go.dev/dl/) or Go 1.26.12, or a later patch release, to build the plugin binary
 - An IPGeolocation.io API key. The free Developer plan allows 1,000 credits per day and covers the geolocation table. Get one by [signing up here](https://app.ipgeolocation.io/signup), no card required.
 - A destination you can write to. SQLite needs nothing beyond a file path, which makes it the easiest way to try this out.
 
@@ -149,7 +149,7 @@ Reference an environment variable with `${VAR_NAME}` and export it at runtime. C
 
 ### `ipgeolocation_ip_geolocation`
 
-The main table. One row per entry in `ips`, or a single row for the caller's public IP when `ips` is empty. Works on the free plan. Columns marked Paid below need a paid plan.
+The main table. One row per looked-up address: each entry in `ips`, or the caller's public IP when `ips` is empty. With the default write mode, entries that resolve to the same address share one row. Works on the free plan. Columns marked Paid below need a paid plan.
 
 Key columns:
 
@@ -759,5 +759,5 @@ No. Every sync makes fresh API calls. To spend less, sync less often or shorten 
 
 <details>
 <summary><strong>Which Go version do I need?</strong></summary>
-Use Go 1.27.4 or Go 1.26.11.
+Use Go 1.27.5 or Go 1.26.12, or a later patch release. Those releases carry the `net/http` security fixes, and the plugin binary includes the standard library of the Go version that builds it.
 </details>
