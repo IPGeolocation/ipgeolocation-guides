@@ -26,7 +26,7 @@ Get sunrise, sunset, moonrise, moonset, moon phases with precise twilight period
 ## How to Get Your API Key
 
 1. **Sign up** here: [https://app.ipgeolocation.io/signup](https://app.ipgeolocation.io/signup)
-2. **(optional)** Verify your email, if you signed up using email.
+2. If you signed up with an email address, verify it with the link we email you. Google and GitHub sign-ups skip this step.
 3. **Log in** to your account: [https://app.ipgeolocation.io/login](https://app.ipgeolocation.io/login)
 4. After logging in, navigate to your **Dashboard** to find your API key: [https://app.ipgeolocation.io/dashboard](https://app.ipgeolocation.io/dashboard)
 
