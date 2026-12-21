@@ -306,7 +306,7 @@ When `is_anonymous` is `true`, `confidence_score` decides how much friction the 
 | 51 to 80 | Likely anonymized. Enough for friction, not for a hard denial alone. | **Challenge.** MFA, email or SMS verification, or a CAPTCHA. Hold payouts and first orders for review. |
 | 81 and above | Confidently anonymized. | **Block or restrict.** High `proxy_score`: block or hold for review. High `vpn_score`: prefer a hard challenge, since many ordinary people browse through VPNs. |
 
-These bands apply only when `is_anonymous` is `true`. High confidence with `is_anonymous: false` is a clean visitor, not a risky one.
+These bands apply only when `is_anonymous` is `true`. High confidence with `is_anonymous: false` means no VPN or proxy was found, not that the visitor is safe. For other risk, include `security` and check `ip_security.threat_score`.
 
 ---
 

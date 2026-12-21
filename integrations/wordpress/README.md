@@ -106,7 +106,7 @@ Under [question 1](#the-two-questions), choose **Only the addresses I list** and
 
 ### Restrict a product or service by country
 
-Use [country access control](#country-access-control) in **Block mode**, list the country codes, and point the redirect URL at a page that explains why, on your site or on another one. This is the usual choice for licensing and regulatory restrictions, because it covers the whole site in one rule. On a cached site, make sure you [keep country and IP blocking effective on cached pages](#keep-country-and-ip-blocking-effective-on-cached-sites).
+Use [country access control](#country-access-control) in **Block mode**, list the country codes, and point the redirect URL at a page that explains why, on your site or on another one. This is the usual choice for licensing and regulatory restrictions, because it covers every front-end page in one rule. Visitors whose country cannot be determined are let in, so add a server or CDN rule if they must be kept out too. On a cached site, make sure you [keep country and IP blocking effective on cached pages](#keep-country-and-ip-blocking-effective-on-cached-sites).
 
 ### Show a shipping notice only where it applies
 
