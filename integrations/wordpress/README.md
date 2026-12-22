@@ -211,7 +211,7 @@ Some requests are never redirected, whatever the rules say:
 
 ## Country Access Control
 
-Block visitors from some countries, or allow visitors from only a few, across your whole site.
+Block visitors from some countries, or allow visitors from only a few, on every front-end page.
 
 ![Country access control settings for blocking countries in WordPress](https://static.ipgeolocation.io/web-assets/images/integrations/wordpress/country-access-control.png)
 
