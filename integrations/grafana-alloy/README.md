@@ -15,7 +15,7 @@ Because the databases are files on the Alloy host, enriching a line needs no net
 
 ---
 
-## What You Gain in Loki
+## What you gain in Loki
 
 - **Queries by country, VPN use or network.** Select streams with a country label, then narrow them with `| is_vpn="true"` or `| asn="9009"` on structured metadata.
 - **A small index.** Only the country code becomes a label. Everything else travels as structured metadata, so the number of Loki streams barely grows.
@@ -25,7 +25,7 @@ Because the databases are files on the Alloy host, enriching a line needs no net
 - **Updates while Alloy keeps running.** A small pointer file lets Alloy move to a new database release without a restart.
 - **Nothing leaves your network.** Addresses are matched on the Alloy host, with no API calls and no per-lookup fees.
 
-## What Teams Do with It
+## What teams do with it
 
 - **Catch account takeover attempts.** Alert when failed logins from VPN, proxy or Tor exits rise above normal.
 - **Investigate abuse.** Pull every line from one AS number or hosting network during an incident, and look up the network's abuse contact in the IP Abuse Contact Database.
@@ -34,7 +34,7 @@ Because the databases are files on the Alloy host, enriching a line needs no net
 
 ---
 
-## What Is Grafana Alloy?
+## What is Grafana Alloy?
 
 [Grafana Alloy](https://grafana.com/oss/alloy-opentelemetry-collector/) is Grafana Labs' open source telemetry collector. It is an OpenTelemetry Collector distribution with built-in Prometheus pipelines and native support for [Grafana Loki](https://grafana.com/oss/loki/), and it collects metrics, logs, traces and profiles. Grafana's documentation also describes Alloy as the migration path for Promtail and Grafana Agent users.
 
@@ -42,7 +42,7 @@ For logs, Alloy reads files, containers and other sources, processes each line i
 
 ---
 
-## How It Works
+## How it works
 
 1. A stage such as `stage.json` or `stage.regex` extracts the client IP address from the log line into a named value, for example `client_ip`.
 2. Each `stage.geoip` block opens one MMDB file, looks up the address in `source`, and stores one value for each entry in `custom_lookups`.
@@ -51,7 +51,7 @@ For logs, Alloy reads files, containers and other sources, processes each line i
 
 Each `stage.geoip` block reads one file, so you add one block per database file.
 
-### Reading a Database Record
+### Reading a database record
 
 Records in an MMDB file are nested objects. To reach a single value, list the keys that lead to it, joined by dots. Below is an excerpt of what the IP Geolocation Database holds for `37.120.202.92`:
 
@@ -99,11 +99,11 @@ Following `location`, then `country`, then `code2` gives `"US"`. Following `loca
 
 ---
 
-## Quick Start
+## Quick start
 
 This walkthrough runs Alloy in Docker against a one-line log file and prints the enriched entry, so you can see the enrichment working in a few minutes without Loki. The pipeline reads location, security and ASN data from three database files.
 
-### Step 1: Prepare the Files
+### Step 1: Prepare the files
 
 Place the three MMDB files from your account in a `databases` folder, and create a `logs` folder with one test line:
 
@@ -121,7 +121,7 @@ mkdir -p logs
 printf '{"remote_addr":"37.120.202.92","method":"POST","path":"/login"}\n' > logs/app.log
 ```
 
-### Step 2: Create the Configuration
+### Step 2: Create the configuration
 
 Save this as `config.alloy`. It reads the log file, adds location, security and ASN data, and prints each entry with `loki.echo`:
 
@@ -214,7 +214,7 @@ docker run --rm \
   grafana/alloy:v1.20.1 run /etc/alloy/config.alloy --storage.path=/tmp/alloy
 ```
 
-### Step 4: Check the Output
+### Step 4: Check the output
 
 Alloy logs a `received log entry` line for each entry. These are its labels:
 
@@ -248,9 +248,9 @@ Once this works, point `local.file_match` at your real logs and replace `loki.ec
 
 ---
 
-## Configuration Reference
+## Configuration reference
 
-### `stage.geoip` Settings
+### `stage.geoip` settings
 
 | Setting | What it does |
 | --- | --- |
@@ -259,7 +259,7 @@ Once this works, point `local.file_match` at your real logs and replace `loki.ec
 | `custom_lookups` | One entry per new value: the name to store it under, and the path to read. |
 | `db_type` | Leave it unset. It reads a different database layout and returns no values with IPGeolocation.io files. |
 
-### Custom Lookups
+### Custom lookups
 
 Each entry in `custom_lookups` has two parts:
 
@@ -269,7 +269,7 @@ Each entry in `custom_lookups` has two parts:
 
 For example, `"country_code" = "location.country.code2"` looks up `location.country.code2` and stores the result as `country_code`. A later stage decides where the value goes: `stage.labels` makes it a label, and `stage.structured_metadata` attaches it to the line.
 
-### A Lookup for Each Database
+### A lookup for each database
 
 Any IPGeolocation.io IP database can sit behind a `stage.geoip` block. Here is one sample `custom_lookups` entry per database:
 
@@ -291,7 +291,7 @@ Any IPGeolocation.io IP database can sit behind a `stage.geoip` block. Here is o
 
 ISP data differs from ASN data in two ways. In the IP to ISP Database, `asn` holds the number directly rather than a group of fields, and the country code is `country.code2` at the top level. For background, read [the difference between an ISP and an ASN](https://ipgeolocation.io/guides/what-is-an-isp-and-how-is-it-different-from-an-asn).
 
-### Extra Security Signals
+### Extra security signals
 
 Beyond the five flags in the [quick start](#quick-start), the IP Security Database can feed a second set of signals. Add this block after the first security stage, and list the new names in `stage.structured_metadata`:
 
@@ -315,7 +315,7 @@ Beyond the five flags in the [quick start](#quick-start), the IP Security Databa
 
 The [IP Security Database documentation](https://ipgeolocation.io/documentation/ip-security-database.html) defines each signal, including [residential proxy detection](https://ipgeolocation.io/residential-proxy-database.html), and the field reference lists the remaining paths.
 
-### Reading a Combined Database
+### Reading a combined database
 
 If your plan ships a combined database, such as location, company and ASN data in one file, a single stage covers all of it:
 
@@ -332,7 +332,7 @@ If your plan ships a combined database, such as location, company and ASN data i
   }
 ```
 
-### Labels or Structured Metadata
+### Labels or structured metadata
 
 Loki indexes labels, and every new label value creates a new stream. Keep labels for values with few possible values, and put everything else in structured metadata, which you can still filter on in LogQL.
 
@@ -345,7 +345,7 @@ Loki indexes labels, and every new label value creates a new stream. Keep labels
 
 ---
 
-## Sending the Data to Loki
+## Sending the data to Loki
 
 Replace `loki.echo` with `loki.write`, and point `forward_to` at it:
 
@@ -367,7 +367,7 @@ Change the URL to your Loki address. For Grafana Cloud, use the push URL and cre
 
 ---
 
-## Querying Enriched Logs in Loki
+## Querying enriched logs in Loki
 
 Once the data is in Loki, filter on the label and the structured metadata in LogQL. These queries work in Grafana Explore, in dashboards and in alert rules.
 
@@ -409,7 +409,7 @@ sum by (country_code) (count_over_time({job="app"} | is_anonymous="true" [5m]))
 
 ---
 
-## Enriching a Web Server Access Log
+## Enriching a web server access log
 
 Nginx and Apache write access logs as plain text, not JSON. Use `stage.regex` to pull the client IP out of each line. This configuration reads the Nginx access log, enriches each request and keeps the HTTP status:
 
@@ -457,7 +457,7 @@ Behind a load balancer or CDN, Nginx records the proxy as the client unless you 
 
 ---
 
-## Working with the Values
+## Working with the values
 
 Alloy hands every value to Loki as a string. LogQL can still compare numbers, as the threat score query above shows.
 
@@ -485,7 +485,7 @@ Alloy hands every value to Loki as a string. LogQL can still compare numbers, as
 
 ---
 
-## Running in Production
+## Running in production
 
 - **Keep labels few.** Make only low-cardinality values, such as `country_code`, into labels. Put everything else in structured metadata.
 - **Look up the visitor, not the proxy.** Make sure the field you extract holds the address of the person or system that made the request.
@@ -495,7 +495,7 @@ Alloy hands every value to Loki as a string. LogQL can still compare numbers, as
 
 ---
 
-## Keeping the Databases Up to Date
+## Keeping the databases up to date
 
 New database releases arrive daily or weekly, depending on your plan. Alloy opens each file when the stage starts and keeps reading that copy. A configuration reload (`POST /-/reload` or `SIGHUP`) does not reopen it while the configuration is unchanged. Use one of these two methods.
 
@@ -503,7 +503,7 @@ New database releases arrive daily or weekly, depending on your plan. Alloy open
 
 Unpack and check the release as the script under Option 2 does, move each MMDB file from the archive over the old one, then restart Alloy: `systemctl restart alloy`, `docker restart <container>`, or `kubectl rollout restart daemonset/<name>`. With a persistent `--storage.path`, Alloy resumes reading where it stopped.
 
-### Option 2: Switch Files without a Restart
+### Option 2: Switch files without a restart
 
 Keep each release under a dated file name, and store the name of the current one in a small pointer file. Alloy's `local.file` component watches the pointer file. When its content changes, the `db` path changes, and Alloy rebuilds the pipeline with the new database. It notices the change within seconds, and checks the file at least once a minute.
 
@@ -602,37 +602,37 @@ mmdbio read --db /usr/local/share/ipgeolocation/db-ip-location.mmdb --ip 37.120.
 ## FAQ
 
 <details>
-<summary><strong>Is an API Key Needed at Runtime?</strong></summary>
+<summary><strong>Is an API key needed at runtime?</strong></summary>
 No. Alloy reads the database files from disk. An IPGeolocation.io database subscription is what gives you access to download them.
 </details>
 
 <details>
-<summary><strong>Does Alloy Send IP Addresses to IPGeolocation.io?</strong></summary>
+<summary><strong>Does Alloy send IP addresses to IPGeolocation.io?</strong></summary>
 No. Every lookup happens on your own machine, and nothing is sent to IPGeolocation.io.
 </details>
 
 <details>
-<summary><strong>Which IPGeolocation.io Databases Can Alloy Read?</strong></summary>
+<summary><strong>Which IPGeolocation.io databases can Alloy read?</strong></summary>
 Every IP database in its MMDB edition, combined databases included. [A lookup for each database](#a-lookup-for-each-database) above gives a sample entry for each one.
 </details>
 
 <details>
-<summary><strong>Are IPv6 Addresses Supported?</strong></summary>
+<summary><strong>Are IPv6 addresses supported?</strong></summary>
 Yes. The databases cover IPv6 as well as IPv4, and `stage.geoip` accepts addresses of either version.
 </details>
 
 <details>
-<summary><strong>Should the Enriched Values Be Labels or Structured Metadata?</strong></summary>
+<summary><strong>Should the enriched values be labels or structured metadata?</strong></summary>
 Make only low-cardinality values, such as the country code, into labels. Put city, coordinates, security flags, scores and ASN data in structured metadata. You can still filter on them in LogQL.
 </details>
 
 <details>
-<summary><strong>Does Alloy Pick Up a New Database File Automatically?</strong></summary>
+<summary><strong>Does Alloy pick up a new database file automatically?</strong></summary>
 Not by itself, and not with a configuration reload. Restart Alloy, or use a pointer file so the `db` path changes, as described in [Keeping the databases up to date](#keeping-the-databases-up-to-date).
 </details>
 
 <details>
-<summary><strong>How Often Do New Database Releases Come Out?</strong></summary>
+<summary><strong>How often do new database releases come out?</strong></summary>
 Every day or every week, depending on the plan you subscribe to.
 </details>
 

@@ -38,30 +38,30 @@ The integration includes **12 Action Modules**, grouped into 6 core categories:
 
 To use IPGeolocation.io with **Make**, you need a valid **API key**. Follow these steps carefully:
 
-### Create or Log In to Your IPGeolocation.io Account
+### Create or log in to your IPGeolocation.io account
 
 - Go to [IPGeolocation.io](https://ipgeolocation.io/).
 - If you don’t have an account, click [**Sign Up**](https://app.ipgeolocation.io/signup) and complete the registration.
 - If you already have an account, click [**Sign in**](https://app.ipgeolocation.io/login) and enter your credentials.
 
-### Obtain Your API Key
+### Obtain your API Key
 
 - After logging in, go to your [dashboard](https://app.ipgeolocation.io/dashboard).
 - Copy your **API key**. You’ll need it to connect Make with IPGeolocation.io.
 
-### Open Make and Create a Scenario
+### Open Make and create a scenario
 
 - Go to [Make.com](https://www.make.com/) and log in.
 - Click **Create a new scenario** from your dashboard.
 - You will see a canvas where you can add modules (actions that perform tasks).
 
-### Add an IPGeolocation Module
+### Add an IPGeolocation module
 
 - Click the **+** button to add a module.
 - Search for **IPGeolocation** in the module search bar.
 - Select a module (e.g., **Get IP Geolocation** or **IP Security Lookup**).
 
-### Set Up the Connection
+### Set up the connection
 
 - In the module settings, find the **Connection** field and click **Add**.
 - Enter a descriptive **Connection Name** (for example, “IPGeolocation.io”).
@@ -70,7 +70,7 @@ To use IPGeolocation.io with **Make**, you need a valid **API key**. Follow thes
 
 ![API key connection setup in Make](https://static.ipgeolocation.io/web-assets/images/integrations/make/setup-connection.png)
 
-### Test the Connection
+### Test the connection
 
 - Make will attempt to connect using your API key.
 - If successful, the module will show a green checkmark or confirmation.
@@ -78,14 +78,14 @@ To use IPGeolocation.io with **Make**, you need a valid **API key**. Follow thes
 
 ![Connection test in Make](https://static.ipgeolocation.io/web-assets/images/integrations/make/test-connection.png)
 
-### Use Your Connection
+### Use your connection
 
 - Once connected, this API key is available for **all IPGeolocation modules** in your Make scenarios.
 - You can now use it to perform actions like **Get IP Geolocation**, **Parse User Agent**, or **Get Bulk IP Geolocation**, depending on your API plan.
 
 ---
 
-## Actions Availability across Our Plans
+## Actions Availability across our Plans
 
 We offer a **free Developer plan** and **paid plans**.
 

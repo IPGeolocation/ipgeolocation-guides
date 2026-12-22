@@ -66,7 +66,7 @@ Use `getAstronomy()` for a single-date lookup. Use `getAstronomyTimeSeries()` wi
 ## Code Examples
 On a paid plan, register your site as a Request Origin in the dashboard before using this example. On the free plan, make the lookup on your server with a key stored in an environment variable.
 
-### Get Astronomical Information for a Specific Location
+### Get Astronomical Information for a specific location
 ```html
 <script>
     (async () => {

@@ -34,25 +34,25 @@ The integration includes **12 actions**, grouped into 6 main categories:
 
 To connect IPGeolocation.io with viaSocket, you need a valid API key. Follow these steps carefully:
 
-### **Create or Log In to Your IPGeolocation.io Account**
+### **Create or log in to your IPGeolocation.io account**
 
 * Go to [IPGeolocation.io](https://ipgeolocation.io/).  
 * If you don’t have an account, click [Sign Up](https://app.ipgeolocation.io/signup) and complete the registration.  
 * If you already have an account, click [Sign in](https://app.ipgeolocation.io/login) and enter your credentials.
 
-### **Obtain Your API Key**
+### **Obtain your API Key**
 
 * After logging in, go to your [dashboard](https://app.ipgeolocation.io/dashboard).  
 * Copy your API key. You’ll need it to connect viaSocket with IPGeolocation.io.
 
-### **Open viaSocket and Create a Workflow**
+### **Open viaSocket and create a Workflow**
 
 * Go to [viasocket.com](https://viasocket.com) and log in.  
 * Get into the created Workspace.  
 * Click **“Create new workflow”** from your dashboard.  
 * You will see a canvas where you can add Trigger and actions (actions that perform tasks).
 
-### **Add an IPGeolocation.io Action**
+### **Add an IPGeolocation.io action**
 
 * Click the action button to add an action.  
 * Search for **IPGeolocation** in the search bar.  
@@ -60,7 +60,7 @@ To connect IPGeolocation.io with viaSocket, you need a valid API key. Follow the
 
 ![Search IPGeolocation](https://static.ipgeolocation.io/web-assets/images/integrations/viasocket/search-ipgeo.png)
 
-### **Set Up the Connection**
+### **Set up the connection**
 
 * In the action settings, find the account field and click Sign in.  
 * Paste the API key you copied earlier into the required field.  
@@ -68,7 +68,7 @@ To connect IPGeolocation.io with viaSocket, you need a valid API key. Follow the
 
 ![Add Connection](https://static.ipgeolocation.io/web-assets/images/integrations/viasocket/add-connection.png)
 
-### **Test the Connection**
+### **Test the connection**
 
 * viaSocket will attempt to connect using your API key.  
 * If successful, the popup will appear and you may proceed with the actions.  
@@ -76,7 +76,7 @@ To connect IPGeolocation.io with viaSocket, you need a valid API key. Follow the
 
 ![Test the Connection](https://static.ipgeolocation.io/web-assets/images/integrations/viasocket/added-successfully.png)
 
-### **Use Your Connection**
+### **Use your connection**
 
 * Once connected, this API key is available for all IPGeolocation.io actions in your Workflows.  
 * You can now use it to perform actions like Find Geolocation Information, Find User Agent, or Find Bulk IP Geolocation, depending on your API plan.

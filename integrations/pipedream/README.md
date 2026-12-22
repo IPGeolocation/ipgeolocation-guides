@@ -14,7 +14,7 @@ The Pipedream integration exposes **12 ready-to-use actions** that map directly 
 
 ## Getting Started
 
-### Get Your API Key
+### Get your API key
 
 1. Sign up at [IPGeolocation.io](https://app.ipgeolocation.io/signup). A free plan is available with 1,000 credits a day, reset at 00:00 UTC.
 2. After logging in, copy your **API key** from the dashboard.
@@ -33,7 +33,7 @@ The Pipedream integration exposes **12 ready-to-use actions** that map directly 
 
 **4.** Your account is now linked and ready to use across all 12 actions.
 
-### Add an Action
+### Add an action
 
 Select any of the actions listed below, configure the required fields, and deploy your workflow. Each action returns a structured JSON response that can be referenced by downstream steps using Pipedream's `steps` object.
 
@@ -41,7 +41,7 @@ Select any of the actions listed below, configure the required fields, and deplo
 
 ---
 
-## Actions Availability across Our Plans
+## Actions Availability across our Plans
 
 We offer a **free Developer plan** and **paid plans**.
 
@@ -448,7 +448,7 @@ Every action's JSON response is accessible in downstream steps via `steps.<actio
 
 ## Example Workflows
 
-### Fraud Detection on New Signups
+### Fraud detection on new signups
 
 **Trigger:** New row in database (e.g., Supabase, Airtable)  
 **Steps:**
@@ -456,7 +456,7 @@ Every action's JSON response is accessible in downstream steps via `steps.<actio
 2. **Get IP Security**: check threat score, proxy/VPN flags
 3. **Conditional branch**: if `threat_score >= 45`, send a Slack alert and flag the record; otherwise continue onboarding
 
-### Nightly Log Enrichment
+### Nightly log enrichment
 
 **Trigger:** Schedule (daily at midnight)  
 **Steps:**
@@ -464,7 +464,7 @@ Every action's JSON response is accessible in downstream steps via `steps.<actio
 2. **Get Bulk IP Geolocation**: enrich all IPs with location and ASN
 3. Write enriched records back to the warehouse
 
-### Localized Email Scheduling
+### Localized email scheduling
 
 **Trigger:** New subscriber added to mailing list  
 **Steps:**

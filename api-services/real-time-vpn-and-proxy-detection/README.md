@@ -18,7 +18,7 @@ The script carries no API key. Requests are authorized by origin, so register yo
 
 ---
 
-## Quick Start
+## Quick start
 
 ```html
 <script src="https://static.ipgeolocation.io/web-assets/static/security/session-analysis.js"></script>
@@ -55,7 +55,7 @@ Response for a clean connection:
 
 In plain words: this connection is not anonymized, the service is certain about it, and the visitor is where the request says they are. The `session_id` identifies this check; your backend uses it to [fetch the result from our API](#fetching-results-from-your-backend).
 
-### Optional Objects
+### Optional objects
 
 Pass an `include` string to `startMonitoring()` to attach extra data about the **public IP**. Separate several names with commas, or pass `all` for everything.
 
@@ -80,9 +80,9 @@ A check costs 3 credits. Adding security costs 2 extra credits. Adding any combi
 
 ---
 
-## Response Fields
+## Response fields
 
-### The IP Address the Request Comes From
+### The IP address the request comes from
 
 Two top-level fields, describing the IP address the user appears to be on:
 
@@ -91,7 +91,7 @@ Two top-level fields, describing the IP address the user appears to be on:
 | `public_ip` | string | The IP address your server sees on the request. Behind a VPN or proxy this is the exit node's IP address, not the user's. |
 | `public_ip_country_code` | string | Two-letter ISO country code for that IP address. Behind a VPN or proxy, this is the exit node's country, not the user's. |
 
-### The Live Verdict: `live_vpn_proxy_detection`
+### The live verdict: `live_vpn_proxy_detection`
 
 Four fields, meant to be read together:
 
@@ -102,7 +102,7 @@ Four fields, meant to be read together:
 | `proxy_score` | 0 to 100 | **Looks like a proxy**, including residential and rotating proxies. |
 | `vpn_score` | 0 to 100 | **Looks like a VPN.** |
 
-### Where the Visitor Really Is: `visitor_actual_location`
+### Where the visitor really is: `visitor_actual_location`
 
 Where the user actually is, recovered by the live tests:
 
@@ -112,7 +112,7 @@ Where the user actually is, recovered by the live tests:
 | `actual_country_code` | string | Two-letter ISO country code of the visitor's actual location. |
 | `confidence_score` | up to 100 | Certainty about that actual country. Gate on it before acting on a country mismatch. |
 
-### The Check Itself: `session_id`
+### The check itself: `session_id`
 
 Top-level fields that identify the check. The browser result carries `session_id`; when your backend [fetches the session](#fetching-results-from-your-backend), the response adds `origin` and `session_ts`:
 
@@ -122,7 +122,7 @@ Top-level fields that identify the check. The browser result carries `session_id
 | `origin` | string | Backend only | **Origin of the page that ran the check**, for example `https://app.example.com`. Confirm it matches your own domain. |
 | `session_ts` | number | Backend only | **Time of the session**, as Unix epoch time in milliseconds (UTC). |
 
-### Optional Objects about the Public IP
+### Optional objects about the public IP
 
 Each appears only when its name, or `all`, is in `include`. They describe the **public IP**, so behind a VPN or proxy they refer to the exit node, not the visitor.
 
@@ -244,7 +244,7 @@ result.session_id;                                                     // "4f1c2
 
 ---
 
-## Fetching Results from Your Backend
+## Fetching results from your backend
 
 Send the `session_id` from the browser result to your backend, then fetch the session from our API:
 
@@ -254,7 +254,7 @@ GET https://api.ipgeolocation.io/session?sessionId=SESSION_ID
 
 Authenticate with `apiKey=YOUR_API_KEY` in the query string, or with an `Origin` header set to a domain registered as a [Request Origin](https://ipgeolocation.io/tutorials/secure-api-key-before-production#set-up-request-origin-cors-for-client-side-use) in your account.
 
-### With an API Key
+### With an API key
 
 ```bash
 curl 'https://api.ipgeolocation.io/session?sessionId=SESSION_ID&apiKey=YOUR_API_KEY'
@@ -298,7 +298,7 @@ Errors carry a `message`: `400` for a missing or malformed `sessionId`, `401` fo
 
 ---
 
-## Acting on the Verdict
+## Acting on the verdict
 
 When `is_anonymous` is `true`, `confidence_score` decides how much friction the session deserves. Blocking everything the service flags costs real customers; ignoring the flag defeats the check. Work in bands, and tune the cutoffs against your own confirmed fraud outcomes:
 

@@ -190,7 +190,7 @@ Set **Replicate MMDB on Indexers** to **Yes** to send the database files to your
 > [!NOTE]
 > In a search head cluster, every search head downloads its own copy of each enabled database.
 
-### Switching between API and MMDB
+### Switching Between API and MMDB
 
 When you choose **Fetch Details via REST API** and click **Submit**, the app switches off all database settings and their scheduled downloads. Your downloaded files and database keys are kept. When you switch back to **Use MMDB**, set **Enable** to **Yes** again for each database.
 
@@ -679,7 +679,7 @@ index=_internal source=*ipgeolocation.log
 
 Common log entries include API request counts, MMDB file paths opened, errors during parsing, and API usage stats tracked before and after each command run.
 
-### "Your Subscription Plan Must Be..." Warning
+### "Your subscription plan must be..." Warning
 
 You see a warning like:
 
@@ -691,19 +691,19 @@ Your subscription plan must be 'PAID' to search IP details through `ipsecurity` 
 
 **Fix:** Log in to [app.ipgeolocation.io](https://app.ipgeolocation.io), confirm your plan and choose the same plan on the setup page. With **Free** chosen, `ipsecurity` passes your events through unchanged.
 
-### "No IP Security, Residential Proxy or IP Hosting Database Is Enabled"
+### "No IP Security, Residential Proxy or IP Hosting database is enabled"
 
 **Cause:** The lookup method is MMDB and you run `ipsecurity` or `ipsecuritybatch`, but none of these databases is enabled.
 
 **Fix:** Enable an IP Security, Residential Proxy or IP Hosting database on the setup page and download it (see [Database Downloads](#database-downloads)), or switch to API mode with a paid plan.
 
-### "Only Admins Can Update the Databases."
+### "Only admins can update the databases."
 
 **Cause:** `refreshsinglemmdb` and the Force Refresh page need the Splunk **admin** role.
 
 **Fix:** Run the refresh as an admin, or let the scheduled downloads update the databases.
 
-### Security Overview Shows Everything under "No security data"
+### Security Overview Shows Everything Under "No security data"
 
 **Cause:** There is no security data: the API plan on the setup page is **Free**, or in MMDB mode no database with IP Security is enabled.
 

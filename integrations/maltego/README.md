@@ -81,7 +81,7 @@ Run the transform with the API key and watch the results appear in the Maltego g
 
 ---
 
-## Transforms Availability across Our Plans
+## Transforms Availability across our Plans
 
 We offer a **free Developer plan** and **paid plans**. The transform availability depends on the plan you are subscribed to, as shown in the following table.
 
@@ -220,7 +220,7 @@ These workflows show how to chain transforms together for real investigative sce
 
 ## Troubleshooting
 
-### Transform Returns No Results
+### Transform returns no results
 
 This is the most common issue and has a few distinct causes.
 
@@ -234,7 +234,7 @@ This is the most common issue and has a few distinct causes.
 
 ---
 
-### Transform Runs but Data Is Incomplete
+### Transform runs but data is incomplete
 
 Some fields may return empty even on a successful call. This is expected in certain cases:
 
@@ -247,7 +247,7 @@ Incomplete results are not a bug. Treat missing fields as "not available" rather
 
 ---
 
-### Transform Throws an Error in the Maltego UI
+### Transform throws an error in the Maltego UI
 
 If you see an explicit error (red icon or transform failure notification), check the following:
 
@@ -260,7 +260,7 @@ If you see an explicit error (red icon or transform failure notification), check
 
 ---
 
-### Transforms Not Appearing on IPv4 Entities
+### Transforms not appearing on IPv4 entities
 
 If you right-click an IPv4 entity and the IPGeolocation.io transforms are not listed, the installation did not complete successfully.
 
@@ -274,36 +274,36 @@ If you right-click an IPv4 entity and the IPGeolocation.io transforms are not li
 ## Frequently Asked Questions
 
 <details>
-<summary><strong>Do These Transforms Work on IPv6 Addresses?</strong></summary>
+<summary><strong>Do these transforms work on IPv6 addresses?</strong></summary>
 No. All five transforms are registered against IPv4 entities only. IPv6 support is planned for a future release.
 </details>
 
 <details>
-<summary><strong>Can I Run Transforms in Bulk across Multiple IPs?</strong></summary>
+<summary><strong>Can I run transforms in bulk across multiple IPs?</strong></summary>
 Yes. Select multiple IPv4 entities in your graph, right-click, and run the transform. Maltego will execute it against each selected entity. Be mindful of your plan's credit quota when running bulk enrichment; using up the quota mid-run will cause remaining transforms to return empty results silently.
 </details>
 
 <details>
-<summary><strong>Why Does IP to Threat Profile Return a Score of 0?</strong></summary>
+<summary><strong>Why does IP to Threat Profile return a score of 0?</strong></summary>
 A score of 0 means no threat signals were detected for that IP at the time of the query. It does not mean the IP is definitively safe; it means it has no current reputation data. Treat low-score IPs with unknown ISPs or unusual geographic locations with appropriate caution regardless.
 </details>
 
 <details>
-<summary><strong>Are Transform Results Cached?</strong></summary>
+<summary><strong>Are transform results cached?</strong></summary>
 Maltego does not cache transform results by default. Each run makes a live API call. If you need point-in-time snapshots, export your graph data after running transforms.
 </details>
 
 <details>
-<summary><strong>The Transform Ran, but the Threat Score Seems Wrong for a Known-Malicious IP.</strong></summary>
+<summary><strong>The transform ran, but the threat score seems wrong for a known-malicious IP.</strong></summary>
 Threat intelligence data is time-sensitive. An IP that was flagged last week may have rotated or been cleaned up since. Conversely, a newly malicious IP may not yet have reputation signals. Use the threat score as one signal among several, not as the sole indicator.
 </details>
 
 <details>
-<summary><strong>How Do I Update the Transforms After a New Version Is Released?</strong></summary>
+<summary><strong>How do I update the transforms after a new version is released?</strong></summary>
 Open <strong>Maltego Data Hub → Internal Hub Items</strong>, locate the IPGeolocation.io seed entry, and click <strong>Refresh</strong> if available. If no update prompt appears, uninstall and reinstall using the same seed URL.
 </details>
 
 <details>
-<summary><strong>Who Do I Contact for Support?</strong></summary>
+<summary><strong>Who do I contact for support?</strong></summary>
 For API or transform issues, contact <a href="mailto:support@ipgeolocation.io">support@ipgeolocation.io</a>. Include your API key (partially redacted), the transform name, and the IP you were querying if applicable.
 </details>
