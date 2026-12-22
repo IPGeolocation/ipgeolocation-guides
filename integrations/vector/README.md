@@ -15,7 +15,7 @@ The files sit next to Vector, so enrichment adds no network round trip and no pe
 
 ---
 
-## At a glance
+## At a Glance
 
 | Topic | Details |
 | --- | --- |
@@ -25,7 +25,7 @@ The files sit next to Vector, so enrichment adds no network round trip and no pe
 | What leaves Vector | Clean, typed fields, such as `geo`, `security` and `network` objects |
 | Tested with | Vector 0.58.0 |
 
-## Why Vector suits IPGeolocation.io data
+## Why Vector Suits IPGeolocation.io Data
 
 - **One lookup, the whole record.** Each call returns every field for the address. Copy one value, a group of values, or the entire record.
 - **Real types before storage.** VRL turns the `"true"` and `"false"` flags into booleans and the coordinate strings into floats, so your sink stores typed values.
@@ -34,7 +34,7 @@ The files sit next to Vector, so enrichment adds no network round trip and no pe
 - **Tests live with the config.** `vector test` checks your enrichment logic before you deploy it.
 - **Updates without a restart.** A `SIGHUP` makes Vector reload the database files.
 
-## Where it helps
+## Where It Helps
 
 - **Maps in Elasticsearch and OpenSearch.** Build a `geo.location` object with numeric `lat` and `lon`, ready for a `geo_point` field.
 - **A separate stream for risky traffic.** Route events from VPNs, proxies and Tor to your SIEM, and send everything else to cheaper storage.
@@ -43,7 +43,7 @@ The files sit next to Vector, so enrichment adds no network round trip and no pe
 
 ---
 
-## What is Vector?
+## What Is Vector?
 
 [Vector](https://vector.dev) is an open source tool for building observability pipelines, written in Rust. It collects logs and metrics from sources such as files, Kubernetes, syslog and Kafka, reshapes them with VRL (Vector Remap Language), and delivers them to dozens of sinks.
 
@@ -51,14 +51,14 @@ An enrichment table lets a VRL program look up reference data, such as an IPGeol
 
 ---
 
-## How the lookup works
+## How the Lookup Works
 
 1. At startup, Vector loads each `mmdb` enrichment table into memory.
 2. In a `remap` transform, `get_enrichment_table_record` looks up the event's IP address.
 3. The call returns the record for the address, or an error when the address is not in the file or is not a valid IP.
 4. VRL copies and converts the fields you want onto the event, and the event moves on to its sinks.
 
-### The record Vector returns
+### The Record Vector Returns
 
 This is the complete IP Security Database record for `37.120.202.92`, a VPN exit, as VRL receives it:
 
@@ -110,11 +110,11 @@ Flags are strings, scores are integers, and provider names are lists. In VRL, yo
 
 ---
 
-## Quick start
+## Quick Start
 
 Pipe one JSON event through Vector in Docker and watch it come out enriched. No log files or sinks are needed.
 
-### Step 1: Collect the database files
+### Step 1: Collect the Database Files
 
 From your account, download the three MMDB files into a folder named `databases`:
 
@@ -125,7 +125,7 @@ databases/
 └── db-ip-security.mmdb
 ```
 
-### Step 2: Write the pipeline
+### Step 2: Write the Pipeline
 
 Save this as `vector.yaml` next to the `databases` folder:
 
@@ -187,7 +187,7 @@ sinks:
       codec: json
 ```
 
-### Step 3: Send an event through it
+### Step 3: Send an Event through It
 
 ```sh
 echo '{"remote_addr":"37.120.202.92","path":"/login"}' | docker run --rm -i \
@@ -196,7 +196,7 @@ echo '{"remote_addr":"37.120.202.92","path":"/login"}' | docker run --rm -i \
   timberio/vector:0.58.0-alpine --config /etc/vector/vector.yaml
 ```
 
-### Step 4: Read the result
+### Step 4: Read the Result
 
 Vector prints the event as one JSON line. Formatted, and without the `host`, `source_type` and `timestamp` fields that Vector adds, it looks like this:
 
@@ -238,9 +238,9 @@ To go to production, replace the `stdin` source with your real source, such as `
 
 ---
 
-## Configuration reference
+## Configuration Reference
 
-### Enrichment table settings
+### Enrichment Table Settings
 
 | Setting | Value |
 | --- | --- |
@@ -249,7 +249,7 @@ To go to production, replace the `stdin` source with your real source, such as `
 
 The table name, such as `ipgeo_security`, is the name you pass to `get_enrichment_table_record`.
 
-### The lookup call
+### The Lookup Call
 
 ```bash
 record, err = get_enrichment_table_record("<table name>", {"ip": <field with the IP>})
@@ -263,7 +263,7 @@ record, err = get_enrichment_table_record("<table name>", {"ip": <field with the
 
 Always use the two-value form and check `err`, as in the [quick start](#quick-start). Vector rejects a configuration that ignores the error.
 
-### Field paths in each database
+### Field Paths in Each Database
 
 Every IPGeolocation.io IP database can be an enrichment table. With the record stored in `rec`, these are typical paths:
 
@@ -289,7 +289,7 @@ Names come in several languages. Replace `en` with `cs`, `de`, `es`, `fa`, `fr`,
 
 For the meaning of each security field, see the [IP Security Database documentation](https://ipgeolocation.io/documentation/ip-security-database.html).
 
-### Keeping the whole record
+### Keeping the Whole Record
 
 To keep every field instead of picking some, assign the record. This copies the full security record and turns every `"true"` and `"false"` into a boolean in one step, while scores, dates and lists stay as they are:
 
@@ -302,7 +302,7 @@ if err == null {
 }
 ```
 
-### Reading a combined database
+### Reading a Combined Database
 
 A combined database holds the data of several databases, such as location, company and ASN, in a single file. Declare it once, and one lookup returns all of it:
 
@@ -327,7 +327,7 @@ if err == null {
 
 ## Recipes
 
-### Send anonymous traffic to its own sink
+### Send Anonymous Traffic to Its Own Sink
 
 Add a `route` transform after the enrichment. Events from VPNs, proxies and Tor go to one sink, and everything else to another:
 
@@ -356,7 +356,7 @@ sinks:
 
 Because the [quick start](#quick-start) already turned the flags into booleans, the condition compares with `true`, not `"true"`. To route on a single signal, use `.security.is_tor == true` or `.security.is_vpn == true`.
 
-### Enrich an Nginx access log
+### Enrich an Nginx Access Log
 
 VRL parses the standard Nginx log format itself, so no regular expression is needed. `parse_nginx_log` puts the client address in `.client`. Keep the `enrichment_tables` section from the [quick start](#quick-start), and change the source and transform:
 
@@ -385,7 +385,7 @@ After `parse_nginx_log`, VRL knows the exact shape of the event, so assign `.geo
 
 For the line `37.120.202.92 - - [06/Oct/2026:10:15:32 +0000] "POST /login HTTP/1.1" 401 512 "-" "Mozilla/5.0"`, the event gets `client`, `request`, `status` (`401`) and `size` (`512`) from the parser, plus `geo.country_code` (`"US"`) and `geo.city` (`"Secaucus"`).
 
-### Use the visitor's address from `X-Forwarded-For`
+### Use the Visitor's Address from `X-Forwarded-For`
 
 Behind a load balancer or CDN, the connecting address belongs to the proxy. If your events carry an `X-Forwarded-For` value, take its first entry before the lookup:
 
@@ -400,7 +400,7 @@ For `37.120.202.92, 10.0.0.1`, this sets `.remote_addr` to `37.120.202.92`. Only
 
 ---
 
-## Testing the enrichment with `vector test`
+## Testing the Enrichment with `vector test`
 
 Vector can unit-test a transform against the real database files. Add a `tests` section to the configuration from the route recipe:
 
@@ -436,7 +436,7 @@ A failed assertion prints the expected and actual values and exits with a non-ze
 
 ---
 
-## Keeping the databases up to date
+## Keeping the Databases Up to Date
 
 IPGeolocation.io publishes new databases daily or weekly, depending on your plan. Vector keeps each table in memory, so a new file takes effect when Vector reloads. Downloads come as ZIP archives that contain the MMDB files of your plan together with a `checksum.txt` of SHA-256 hashes, so an update has three parts:
 
@@ -481,7 +481,7 @@ Because every release uses the same file names, the `path` of each enrichment ta
 
 ---
 
-## Production notes
+## Production Notes
 
 - **Memory.** Vector keeps each database file in memory. Budget RAM for at least the combined size of the files you load.
 - **Only what you need.** Load only the databases your pipeline reads, and copy only the fields your dashboards and alerts use.
@@ -518,32 +518,32 @@ Because every release uses the same file names, the `path` of each enrichment ta
 ## FAQ
 
 <details>
-<summary><strong>Which enrichment table type should I use?</strong></summary>
+<summary><strong>Which Enrichment Table Type Should I Use?</strong></summary>
 `mmdb`. It returns the full record and works with every IPGeolocation.io IP database. The `geoip` type rejects these files.
 </details>
 
 <details>
-<summary><strong>Can Vector use more than one IPGeolocation.io database at once?</strong></summary>
+<summary><strong>Can Vector Use More than One IPGeolocation.io Database at Once?</strong></summary>
 Yes. Declare one enrichment table per file and call each one from the same `remap` transform, as the [quick start](#quick-start) does with three databases.
 </details>
 
 <details>
-<summary><strong>Are IP addresses sent to IPGeolocation.io?</strong></summary>
+<summary><strong>Are IP Addresses Sent to IPGeolocation.io?</strong></summary>
 No. Vector reads the files on its own host. No API key or network access is needed at runtime.
 </details>
 
 <details>
-<summary><strong>Does it handle IPv6?</strong></summary>
+<summary><strong>Does It Handle IPv6?</strong></summary>
 Yes. Each database covers both IPv4 and IPv6 addresses, and the lookup accepts either.
 </details>
 
 <details>
-<summary><strong>Can I store the security flags as booleans?</strong></summary>
+<summary><strong>Can I Store the Security Flags as Booleans?</strong></summary>
 Yes. Compare each flag with `"true"`, as in the [quick start](#quick-start), or convert all of them at once with `map_values`, as shown under "Keeping the whole record".
 </details>
 
 <details>
-<summary><strong>How do I load a new database without downtime?</strong></summary>
+<summary><strong>How Do I Load a New Database without Downtime?</strong></summary>
 Rename the new file over the old one and send Vector a `SIGHUP`. Vector reloads the tables without stopping.
 </details>
 

@@ -220,61 +220,61 @@ The selector allows users to manually switch markets (e.g., in the Footer or Hea
 ## Frequently Asked Questions
 
 <details>
-<summary><strong>Is the IPGeolocation.io Shopify app really free?</strong></summary>
+<summary><strong>Is the IPGeolocation.io Shopify App Really Free?</strong></summary>
 Yes, it is completely free. You can connect up to three stores, create unlimited translations, and use all features at no cost. There are no hidden fees or premium tiers.
 </details>
 
 <details>
-<summary><strong>Does it work with Shopify Markets?</strong></summary>
+<summary><strong>Does It Work with Shopify Markets?</strong></summary>
 Yes, IPGeolocation.io is fully compatible with Shopify Markets. If you manage multiple markets within one store, the app detects them automatically and handles the redirection logic.
 </details>
 
 <details>
-<summary><strong>Can I use IPGeolocation.io with separate Shopify stores?</strong></summary>
+<summary><strong>Can I Use IPGeolocation.io with Separate Shopify Stores?</strong></summary>
 Yes, the Connect Stores feature allows you to link up to three separate Shopify stores together. Visitors are redirected to the connected store that serves their country.
 </details>
 
 <details>
-<summary><strong>How accurate is the country detection?</strong></summary>
+<summary><strong>How Accurate Is the Country Detection?</strong></summary>
 The app uses the IPGeolocation.io API, which builds every location in its own multi-step pipeline, including active measurement.
 </details>
 
 <details>
-<summary><strong>What happens if a visitor uses a VPN?</strong></summary>
+<summary><strong>What Happens If a Visitor Uses a VPN?</strong></summary>
 The app will detect the location of the VPN server, not the visitor's physical home. This may result in the wrong market being suggested. However, visitors can always use the **Market Selector** to manually correct this.
 </details>
 
 <details>
-<summary><strong>Do I need to add translations?</strong></summary>
+<summary><strong>Do I Need to Add Translations?</strong></summary>
 No, translations are optional. If you don't add custom translations, the app will use the default text you configure in the app embeds settings for all visitors.
 </details>
 
 <details>
-<summary><strong>What's the difference between language-only and country-language translations?</strong></summary>
+<summary><strong>What's the Difference between Language-Only and Country-Language Translations?</strong></summary>
 Language-only translations match visitors based solely on their browser language. Country-language translations match visitors based on both their country and language, allowing you to create separate text for French speakers in France versus French speakers in Canada, for example.
 </details>
 
 <details>
-<summary><strong>Do all connected stores need to be owned by the same person?</strong></summary>
+<summary><strong>Do All Connected Stores Need to Be Owned by the Same Person?</strong></summary>
 Yes. All connected stores must belong to the same owner.
 </details>
 
 <details>
-<summary><strong>Will this slow down my store?</strong></summary>
+<summary><strong>Will This Slow Down My Store?</strong></summary>
 No. The app loads asynchronously, meaning it runs in the background and does not block your page content from loading. Most visitors will not notice any performance impact.
 </details>
 
 <details>
-<summary><strong>Does this impact SEO?</strong></summary>
+<summary><strong>Does This Impact SEO?</strong></summary>
 The app uses client-side redirects and does not interfere with `hreflang` tags or your sitemap. Search engine bots can still crawl and index your localized store versions correctly.
 </details>
 
 <details>
-<summary><strong>What if I need to connect more than 3 stores?</strong></summary>
+<summary><strong>What If I Need to Connect More than 3 Stores?</strong></summary>
 Currently, the free plan supports up to three connected stores. If you have a complex enterprise setup requiring more, please contact support.
 </details>
 
 <details>
-<summary><strong>How do I exclude the popup from my privacy policy page?</strong></summary>
+<summary><strong>How Do I Exclude the Popup from My Privacy Policy Page?</strong></summary>
 Go to the Rules tab in the dashboard. Under "URL Exclusion Rules," add the path to your policy page (e.g., `/policies/privacy-policy`).
 </details>

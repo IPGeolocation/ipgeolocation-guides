@@ -2,9 +2,9 @@
 
 ## Overview
 
-IP addresses are often the first lead in an investigation — but Maltego's out-of-the-box data only gets you so far. The **IPGeolocation.io transform set** closes that gap by turning any IPv4 entity into a structured intelligence profile, directly inside your Maltego graph.
+IP addresses are often the first lead in an investigation, but Maltego's out-of-the-box data only gets you so far. The **IPGeolocation.io transform set** closes that gap by turning any IPv4 entity into a structured intelligence profile, directly inside your Maltego graph.
 
-Five transforms are included, covering threat scoring, VPN and proxy detection, geographic enrichment, ASN resolution, company ownership attribution, and abuse contact lookup. No external tooling required — everything runs from within the Maltego UI and pipes results back into your graph as linked entities.
+Five transforms are included, covering threat scoring, VPN and proxy detection, geographic enrichment, ASN resolution, company ownership attribution, and abuse contact lookup. No external tooling required. Everything runs from within the Maltego UI and pipes results back into your graph as linked entities.
 
 It includes a complete setup and workflow guide for security analysts, threat hunters, and OSINT investigators.
 
@@ -33,15 +33,15 @@ Five transforms are registered against IPv4 entities. Each maps to a specific st
 
 Install the full transform set in one step using the seed URL below.
 
-**Step 1 — Open the Maltego Graph UI**
+**Step 1: Open the Maltego Graph UI**
 
 Launch Maltego and navigate to the **Transforms** tab in the top menu bar.
 
-**Step 2 — Open the Maltego Data Hub**
+**Step 2: Open the Maltego Data Hub**
 
 Click the **Maltego Data Hub** icon to open the transform marketplace panel.
 
-**Step 3 — Add an internal hub item**
+**Step 3: Add an internal hub item**
 
 Scroll to the **Internal Hub Items** section and click the **+** icon.
 
@@ -49,7 +49,7 @@ Scroll to the **Internal Hub Items** section and click the **+** icon.
 
 
 
-**Step 4 — Enter the seed URL**
+**Step 4: Enter the seed URL**
 
 Paste the following URL into the **Seed URL** field:
 
@@ -59,7 +59,7 @@ https://ptds.maltego.com/runner/showseed/zRM8hg0zBOj1Xq2kjQZvRA7P
 
 ![ Enter the seed URL ](https://static.ipgeolocation.io/web-assets/images/integrations/maltego/installation-step-4.png)
 
-**Step 5 — Install and confirm**
+**Step 5: Install and confirm**
 
 Click **Install** and follow the prompts. All five transforms will be registered and available on IPv4 entities immediately.
 
@@ -67,13 +67,13 @@ Click **Install** and follow the prompts. All five transforms will be registered
 
 ![Finish Installation](https://static.ipgeolocation.io/web-assets/images/integrations/maltego/installation-step-5-ii.png)
 
-**Step 6 — Open New Graph**
+**Step 6: Open New Graph**
 
 Click **New +** under the **Investigate** tab, then drag an IPv4 Address entity onto the canvas and right-click to view the available transforms.
 
 ![Open New Graph and Add IPv4 Entity](https://static.ipgeolocation.io/web-assets/images/integrations/maltego/installation-step-6.png)
 
-**Step 7 — Run the transforms**
+**Step 7: Run the transforms**
 
 Run the transform with the API key and watch the results appear in the Maltego graph.
 
@@ -81,7 +81,7 @@ Run the transform with the API key and watch the results appear in the Maltego g
 
 ---
 
-## Transforms Availability across our Plans
+## Transforms Availability across Our Plans
 
 We offer a **free Developer plan** and **paid plans**. The transform availability depends on the plan you are subscribed to, as shown in the following table.
 
@@ -121,7 +121,7 @@ The threat profile transform is your first line of defense during IP triage. It 
 
 ![IP to Threat Profile](https://static.ipgeolocation.io/web-assets/images/integrations/maltego/ip-to-threat-profile.png)
 
-**When to use:** Any time you add an unfamiliar IP to your graph. Run this first — it tells you whether to dig deeper or move on.
+**When to use:** Any time you add an unfamiliar IP to your graph. Run this first. It tells you whether to dig deeper or move on.
 
 ### Enrich IPv4 Address
 
@@ -162,7 +162,7 @@ Autonomous System data provides full network-level context that's essential for 
 
 ![IP to ASN](https://static.ipgeolocation.io/web-assets/images/integrations/maltego/ip-to-asn.png)
 
-**When to use:** When grouping IPs by infrastructure provider or analyzing network topology. One ASN may host thousands of IPs — identifying the ASN early helps you understand the scale of what you're looking at.
+**When to use:** When grouping IPs by infrastructure provider or analyzing network topology. One ASN may host thousands of IPs. Identifying the ASN early helps you understand the scale of what you're looking at.
 
 ### IP to Abuse Contact
 
@@ -177,7 +177,7 @@ When you need to report malicious activity, this transform gives you the exact c
 
 ![IP to Abuse Contact](https://static.ipgeolocation.io/web-assets/images/integrations/maltego/ip-to-abuse.png)
 
-**When to use:** At the conclusion of an investigation that requires reporting — DDoS sources, phishing hosts, compromised infrastructure, or any confirmed malicious activity.
+**When to use:** At the conclusion of an investigation that requires reporting, such as DDoS sources, phishing hosts, compromised infrastructure, or any confirmed malicious activity.
 
 ---
 
@@ -220,34 +220,34 @@ These workflows show how to chain transforms together for real investigative sce
 
 ## Troubleshooting
 
-### Transform returns no results
+### Transform Returns No Results
 
 This is the most common issue and has a few distinct causes.
 
-**Plan restriction** — Four transforms (IP to Threat Profile, IP to ASN, IP to Abuse Contact, IP to Company Intel) are unavailable on the free plan. When called, they fail silently — no error is shown and no entities are added to the graph. Check the [plan comparison table](#transforms-availability-across-our-plans) and verify your subscription in the [dashboard](https://app.ipgeolocation.io/dashboard).
+**Plan restriction**: Four transforms (IP to Threat Profile, IP to ASN, IP to Abuse Contact, IP to Company Intel) are unavailable on the free plan. When called, they fail silently: no error is shown and no entities are added to the graph. Check the [plan comparison table](#transforms-availability-across-our-plans) and verify your subscription in the [dashboard](https://app.ipgeolocation.io/dashboard).
 
-**Invalid or missing API key** — If your API key is not configured correctly in Maltego's transform settings, all transforms will return empty results with 401 status code; you can see this in the output window of the transform.
+**Invalid or missing API key**: If your API key is not configured correctly in Maltego's transform settings, all transforms will return empty results with 401 status code; you can see this in the output window of the transform.
 
-**No credits left** — The free Developer plan includes 1,000 credits a day. Paid plans include monthly or annual credits, and overage is on by default on all paid plans, up to the plan's cap. There are no per-second or per-minute rate limits. When no credits are left (the free plan's daily credits, or a paid plan's credits with overage off or at its cap), transforms return no data. On the free plan, wait for the daily reset at 00:00 UTC or move to a paid plan; on a paid plan, check the Allow Surcharge Usage toggle on your [dashboard](https://app.ipgeolocation.io/dashboard). See [Pricing](https://ipgeolocation.io/pricing.html) for credit details.
+**No credits left**: The free Developer plan includes 1,000 credits a day. Paid plans include monthly or annual credits, and overage is on by default on all paid plans, up to the plan's cap. There are no per-second or per-minute rate limits. When no credits are left (the free plan's daily credits, or a paid plan's credits with overage off or at its cap), transforms return no data. On the free plan, wait for the daily reset at 00:00 UTC or move to a paid plan; on a paid plan, check the Allow Surcharge Usage toggle on your [dashboard](https://app.ipgeolocation.io/dashboard). See [Pricing](https://ipgeolocation.io/pricing.html) for credit details.
 
-**Private or reserved IP** — Transforms will return no results for private IP ranges (`10.x.x.x`, `192.168.x.x`, `172.16.x.x`) and other reserved addresses. These are not routable on the public internet and cannot be enriched.
+**Private or reserved IP**: Transforms will return no results for private IP ranges (`10.x.x.x`, `192.168.x.x`, `172.16.x.x`) and other reserved addresses. These are not routable on the public internet and cannot be enriched.
 
 ---
 
-### Transform runs but data is incomplete
+### Transform Runs but Data Is Incomplete
 
 Some fields may return empty even on a successful call. This is expected in certain cases:
 
-- **Abuse phone numbers** are not always registered — many organizations only provide an email contact.
+- **Abuse phone numbers** are not always registered; many organizations only provide an email contact.
 - **City-level geolocation** can be unavailable for IPs allocated to large ISPs or anycast networks.
 - **Company domain** is omitted when the IP is assigned to an ISP rather than an end-organization.
-- **VPN provider name** is only returned when the provider is in the detection database — the VPN flag may still be set without a name.
+- **VPN provider name** is only returned when the provider is in the detection database. The VPN flag may still be set without a name.
 
 Incomplete results are not a bug. Treat missing fields as "not available" rather than "not applicable."
 
 ---
 
-### Transform throws an error in the Maltego UI
+### Transform Throws an Error in the Maltego UI
 
 If you see an explicit error (red icon or transform failure notification), check the following:
 
@@ -260,7 +260,7 @@ If you see an explicit error (red icon or transform failure notification), check
 
 ---
 
-### Transforms not appearing on IPv4 entities
+### Transforms Not Appearing on IPv4 Entities
 
 If you right-click an IPv4 entity and the IPGeolocation.io transforms are not listed, the installation did not complete successfully.
 
@@ -274,36 +274,36 @@ If you right-click an IPv4 entity and the IPGeolocation.io transforms are not li
 ## Frequently Asked Questions
 
 <details>
-<summary><strong>Do these transforms work on IPv6 addresses?</strong></summary>
+<summary><strong>Do These Transforms Work on IPv6 Addresses?</strong></summary>
 No. All five transforms are registered against IPv4 entities only. IPv6 support is planned for a future release.
 </details>
 
 <details>
-<summary><strong>Can I run transforms in bulk across multiple IPs?</strong></summary>
-Yes. Select multiple IPv4 entities in your graph, right-click, and run the transform — Maltego will execute it against each selected entity. Be mindful of your plan's credit quota when running bulk enrichment; using up the quota mid-run will cause remaining transforms to return empty results silently.
+<summary><strong>Can I Run Transforms in Bulk across Multiple IPs?</strong></summary>
+Yes. Select multiple IPv4 entities in your graph, right-click, and run the transform. Maltego will execute it against each selected entity. Be mindful of your plan's credit quota when running bulk enrichment; using up the quota mid-run will cause remaining transforms to return empty results silently.
 </details>
 
 <details>
-<summary><strong>Why does IP to Threat Profile return a score of 0?</strong></summary>
-A score of 0 means no threat signals were detected for that IP at the time of the query. It does not mean the IP is definitively safe — it means it has no current reputation data. Treat low-score IPs with unknown ISPs or unusual geographic locations with appropriate caution regardless.
+<summary><strong>Why Does IP to Threat Profile Return a Score of 0?</strong></summary>
+A score of 0 means no threat signals were detected for that IP at the time of the query. It does not mean the IP is definitively safe; it means it has no current reputation data. Treat low-score IPs with unknown ISPs or unusual geographic locations with appropriate caution regardless.
 </details>
 
 <details>
-<summary><strong>Are transform results cached?</strong></summary>
+<summary><strong>Are Transform Results Cached?</strong></summary>
 Maltego does not cache transform results by default. Each run makes a live API call. If you need point-in-time snapshots, export your graph data after running transforms.
 </details>
 
 <details>
-<summary><strong>The transform ran, but the threat score seems wrong for a known-malicious IP.</strong></summary>
-Threat intelligence data is time-sensitive. An IP that was flagged last week may have rotated or been cleaned up since. Conversely, a newly malicious IP may not yet have reputation signals. Use the threat score as one signal among several — not as the sole indicator.
+<summary><strong>The Transform Ran, but the Threat Score Seems Wrong for a Known-Malicious IP.</strong></summary>
+Threat intelligence data is time-sensitive. An IP that was flagged last week may have rotated or been cleaned up since. Conversely, a newly malicious IP may not yet have reputation signals. Use the threat score as one signal among several, not as the sole indicator.
 </details>
 
 <details>
-<summary><strong>How do I update the transforms after a new version is released?</strong></summary>
+<summary><strong>How Do I Update the Transforms After a New Version Is Released?</strong></summary>
 Open <strong>Maltego Data Hub → Internal Hub Items</strong>, locate the IPGeolocation.io seed entry, and click <strong>Refresh</strong> if available. If no update prompt appears, uninstall and reinstall using the same seed URL.
 </details>
 
 <details>
-<summary><strong>Who do I contact for support?</strong></summary>
+<summary><strong>Who Do I Contact for Support?</strong></summary>
 For API or transform issues, contact <a href="mailto:support@ipgeolocation.io">support@ipgeolocation.io</a>. Include your API key (partially redacted), the transform name, and the IP you were querying if applicable.
 </details>

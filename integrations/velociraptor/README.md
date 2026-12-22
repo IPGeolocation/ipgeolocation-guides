@@ -10,7 +10,7 @@ The databases sit on your server, so lookups make no API calls, cost nothing per
 
 ---
 
-## At a glance
+## At a Glance
 
 | Topic | Details |
 | --- | --- |
@@ -21,7 +21,7 @@ The databases sit on your server, so lookups make no API calls, cost nothing per
 | Reuse | Helper functions for your own artifacts and notebooks, such as `IPGeoThreatScore(IP=...)` |
 | Tested with | Velociraptor 0.77.4 |
 
-## Where it helps
+## Where It Helps
 
 - **Triage remote connections.** Enrich the remote IPs of a netstat hunt and see at once which endpoints talk to Tor, VPNs or known attackers.
 - **Check suspicious logins.** Add country, ASN and residential proxy data to the source IPs of RDP, SSH or VPN logins.
@@ -30,7 +30,7 @@ The databases sit on your server, so lookups make no API calls, cost nothing per
 
 ---
 
-## How it works
+## How It Works
 
 1. You copy the `.mmdb` files into one folder on the Velociraptor server and enter that folder in one setting.
 2. When the artifact runs, Velociraptor's `geoip()` function looks up each IP in every `.mmdb` file in the folder.
@@ -48,7 +48,7 @@ The databases sit on your server, so lookups make no API calls, cost nothing per
 
 ---
 
-## Step 1: Copy the databases to the server
+## Step 1: Copy the Databases to the Server
 
 Download the MMDB archives of your databases from IPGeolocation.io. Each archive contains the `.mmdb` file(s), a `README.md` and a `checksum.txt` with SHA-256 hashes.
 
@@ -68,7 +68,7 @@ Do the same for each database you have. Separate and combined databases all go i
 
 ---
 
-## Step 2: Add the artifact
+## Step 2: Add the Artifact
 
 1. Open [`Server.Enrichment.IPGeolocation.yaml`](https://github.com/IPGeolocation/ipgeolocation-guides/blob/main/integrations/velociraptor/Server.Enrichment.IPGeolocation.yaml) and copy its contents.
 2. In the Velociraptor GUI, open **View Artifacts** and click **Add an Artifact**.
@@ -80,7 +80,7 @@ To find it later, set the artifact list filter to **Server Artifacts** and searc
 
 ---
 
-## Step 3: Tell the artifact where your files are
+## Step 3: Tell the Artifact Where Your Files Are
 
 Add one setting to the server metadata, the list of settings on the Velociraptor server:
 
@@ -108,7 +108,7 @@ Instead of a folder, the value can be a list of `.mmdb` files, separated by comm
 
 ---
 
-## Step 4: Look up IP addresses
+## Step 4: Look Up IP Addresses
 
 1. Open **Server Artifacts** and click **New Collection** (**+**).
 2. Search for `IPGeolocation`, select **Server.Enrichment.IPGeolocation** and click **Configure Parameters**.
@@ -123,7 +123,7 @@ Open the collection's **Results** tab to see one row per IP:
 
 ![Results of the collection: country, state, city, coordinates, time zone and ASN for five IP addresses](https://static.ipgeolocation.io/web-assets/images/integrations/velociraptor/velociraptor_collection_results.png)
 
-### Output columns
+### Output Columns
 
 | Column | Comes from |
 | --- | --- |
@@ -143,9 +143,9 @@ The `Is...` flags are `true` or `false` only when the security database has a re
 
 ---
 
-## Practical examples
+## Practical Examples
 
-### Show the risky IPs first
+### Show the Risky IPs First
 
 Every collection has a **Notebook** tab. Edit its cell to keep only the security columns and sort by threat score:
 
@@ -158,7 +158,7 @@ ORDER BY ThreatScore DESC
 
 ![Notebook cell listing five IPs with country, AS organization, threat score and Tor, VPN, residential proxy and known attacker flags](https://static.ipgeolocation.io/web-assets/images/integrations/velociraptor/velociraptor_notebook_security_view.png)
 
-### Enrich the remote IPs of a netstat hunt
+### Enrich the Remote IPs of a Netstat Hunt
 
 After a hunt with `Windows.Network.Netstat`, open the hunt's **Notebook** tab and replace the cell with this query. It imports the artifact's helper functions, adds four columns to every connection, and keeps only connections to IPs with a threat score of 80 or more, or to Tor:
 
@@ -177,7 +177,7 @@ WHERE IPGeoThreatScore(IP=`Raddr.IP`) >= 80
 
 The backticks are needed because the netstat column names contain a dot.
 
-### Use the helpers in your own artifact
+### Use the Helpers in Your Own Artifact
 
 List the artifact under `imports:` and call its functions in your queries. They read the `IPGeolocationDatabases` setting from the server metadata:
 
@@ -214,7 +214,7 @@ For every field inside the records, see the [MMDB field reference](https://githu
 
 ---
 
-## Large databases
+## Large Databases
 
 `geoip()` memory-maps each file and reads only the parts a lookup needs, so the file size does not set the memory use. Tested on Velociraptor 0.77.4 with a folder of 8 database files, including the full IP Security Database (`db-ip-security.mmdb`, 13,778,518,648 bytes):
 
@@ -226,7 +226,7 @@ Linux also keeps the parts of the files that lookups touch in its page cache, an
 
 ---
 
-## Keeping the databases up to date
+## Keeping the Databases Up to Date
 
 IPGeolocation.io publishes new database releases daily or weekly, depending on your plan, with the same file names. To install a release:
 
@@ -253,7 +253,7 @@ New collections and notebook cells open the new files. You don't need to restart
 
 ---
 
-## Support and resources
+## Support and Resources
 
 | Resource | Link |
 | --- | --- |

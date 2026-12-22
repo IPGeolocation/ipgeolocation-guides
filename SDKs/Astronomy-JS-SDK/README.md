@@ -26,7 +26,7 @@ Get sunrise, sunset, moonrise, moonset, moon phases with precise twilight period
 ## How to Get Your API Key
 
 1. **Sign up** here: [https://app.ipgeolocation.io/signup](https://app.ipgeolocation.io/signup)
-2. If you signed up with an email address, verify it with the link we email you. Google and GitHub sign-ups skip this step.
+2. If you signed up with an email address, verify it with the link we email you. Google and GitHub signups skip this step.
 3. **Log in** to your account: [https://app.ipgeolocation.io/login](https://app.ipgeolocation.io/login)
 4. After logging in, navigate to your **Dashboard** to find your API key: [https://app.ipgeolocation.io/dashboard](https://app.ipgeolocation.io/dashboard)
 
@@ -64,9 +64,9 @@ The plugin also sends a background GET to `https://us-central1-ipgeolocation-414
 Use `getAstronomy()` for a single-date lookup. Use `getAstronomyTimeSeries()` with `dateStart` and `dateEnd` for a date range.
 
 ## Code Examples
-On a paid plan, register your site as a Request Origin in the dashboard before using this example. On the Free plan, make the lookup on your server with a key stored in an environment variable.
+On a paid plan, register your site as a Request Origin in the dashboard before using this example. On the free plan, make the lookup on your server with a key stored in an environment variable.
 
-### Get Astronomical Information for a specific location
+### Get Astronomical Information for a Specific Location
 ```html
 <script>
     (async () => {

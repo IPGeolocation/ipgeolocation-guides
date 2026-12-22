@@ -1,7 +1,7 @@
 # IPGeolocation.io JavaScript Client-Side Plugin
 
 ## Overview
-This document provides a comprehensive guide for setting up and using the IPGeolocation.io JavaScript Client-Side Plugin. It includes detailed descriptions of configuration options, example usage, and error handling. The plugin lets you use two APIs: the [IP Geolocation API](https://ipgeolocation.io/documentation/ip-location-api.html) and the [IP Security API](https://ipgeolocation.io/documentation/ip-security-api.html), so you can add geolocation and IP threat detection features to your website or app.
+This guide covers setting up and using the IPGeolocation.io JavaScript Client-Side Plugin. It includes detailed descriptions of configuration options, example usage, and error handling. The plugin lets you use two APIs: the [IP Geolocation API](https://ipgeolocation.io/documentation/ip-location-api.html) and the [IP Security API](https://ipgeolocation.io/documentation/ip-security-api.html), so you can add geolocation and IP threat detection features to your website or app.
 
 This plugin provides accurate geolocation details for any IPv4 or IPv6 address. It provides important information such as country, state, city, postal code, latitude, longitude, accuracy radius, confidence level, DMA code, connection type, ISP/company information, and ASN data. These details help you show location-based content or understand where your users are coming from. You can also get abuse contact information, which helps you report suspicious or malicious activity.
 
@@ -11,7 +11,7 @@ The plugin further offers extra features like time zone details, currency inform
 
 ## Client-Side Plugin Purpose
 
-With our **Free plan**, you get basic location details like country, state, city, postal code, currency, basic ASN, and time zone. Paid plans include the same features and add network details (ASN type, domain, RIR, company), user-agent parsing, hostname resolution, security threat detection, abuse contact data, geo accuracy fields, and DMA codes.
+With our **free plan**, you get basic location details like country, state, city, postal code, currency, basic ASN, and time zone. Paid plans include the same features and add network details (ASN type, domain, RIR, company), user-agent parsing, hostname resolution, security threat detection, abuse contact data, geo accuracy fields, and DMA codes.
 
 > [!IMPORTANT]
 > For a side-by-side comparison of features in each plan, please see the table on our [Pricing page](https://ipgeolocation.io/pricing.html).
@@ -78,7 +78,7 @@ This plugin lets developers integrate and use IP geolocation data in their web p
 ## How to Get Your API Key
 
 1. **Sign up** here: [https://app.ipgeolocation.io/signup](https://app.ipgeolocation.io/signup)
-2. If you signed up with an email address, verify it with the link we email you. Google and GitHub sign-ups skip this step.
+2. If you signed up with an email address, verify it with the link we email you. Google and GitHub signups skip this step.
 3. **Log in** to your account: [https://app.ipgeolocation.io/login](https://app.ipgeolocation.io/login)
 4. After logging in, navigate to your **Dashboard** to find your API key: [https://app.ipgeolocation.io/dashboard](https://app.ipgeolocation.io/dashboard)
 
@@ -115,7 +115,7 @@ By default, the plugin waits up to 2 minutes for an API response and accepts res
 | `includeAll`                  | boolean | Include all optional modules in a single request (`include=*`).      |  ✖   |  ✔   |
 
 > [!NOTE]
-> No `include` options are available on the Free plan. Time zone data (`time_zone` object) is included by default in the response on Free and Paid plans without requiring a separate include option.
+> No `include` options are available on the free plan. Time zone data (`time_zone` object) is included by default in the response on free and paid plans without requiring a separate include option.
 
 > [!NOTE]
 > Only one of `includeHostname`, `includeLiveHostname`, or `includeHostnameFallbackLive` should be set to `true` at a time. If multiple are passed, the API applies precedence: `liveHostname` → `hostname` → `hostnameFallbackLive`.
@@ -165,7 +165,7 @@ To access this service, add the following JavaScript tag (usually within the `<h
 ## API Key Usage Example
 Demonstrates how to use the plugin with and without an API key. The API key is optional if the request comes from a registered Request Origin (available only on paid plans).
 
-On a paid plan, register your site as a Request Origin in the dashboard before using this example. On the Free plan, make the lookup on your server with a key stored in an environment variable.
+On a paid plan, register your site as a Request Origin in the dashboard before using this example. On the free plan, make the lookup on your server with a key stored in an environment variable.
 
 ### No API Key (Registered Request Origin)
 ```html
@@ -208,7 +208,7 @@ On a paid plan, register your site as a Request Origin in the dashboard before u
 
 ## Free Plan Examples
 
-These examples request only fields that the Free plan returns. Without an API key, they run only from a registered Request Origin, which needs a paid plan.
+These examples request only fields that the free plan returns. Without an API key, they run only from a registered Request Origin, which needs a paid plan.
 
 ### Get Default Geolocation Fields
 ```html
@@ -400,7 +400,9 @@ Sample Response:
   "network": {
     "connection_type": "wired",
     "route": "8.8.8.0/24",
-    "is_anycast": true
+    "is_anycast": true,
+    "is_cdn": true,
+    "cdn_provider_name": "Cloudflare"
   },
   "currency": {
     "code": "USD",
@@ -732,19 +734,30 @@ Sample Response:
     "proxy_provider_names": ["Zyte Proxy"],
     "proxy_confidence_score": 80,
     "proxy_last_seen": "2025-12-12",
+    "proxy_days_seen_30d": 0,
+    "proxy_days_seen_7d": 0,
+    "proxy_provider_count_30d": 0,
     "is_residential_proxy": true,
     "is_vpn": true,
     "vpn_provider_names": ["Nord VPN"],
-    "vpn_confidence_score": 80,
+    "vpn_confidence_score": 70,
     "vpn_last_seen": "2026-01-19",
     "is_relay": false,
     "relay_provider_name": "",
     "is_anonymous": true,
     "is_known_attacker": true,
-    "is_bot": false,
+    "is_bot": true,
+    "bot_confidence_score": 70,
+    "bot_operator_name": "OpenAI",
+    "bot_type": "ai_crawler",
+    "is_known_good_bot": true,
+    "bot_last_seen": "2026-12-18",
     "is_spam": false,
     "is_cloud_provider": true,
-    "cloud_provider_name": "Packethub S.A."
+    "cloud_provider_name": "Clouvider Limited",
+    "is_corporate_gateway": true,
+    "corporate_gateway_type": "secure_web_gateway",
+    "corporate_gateway_provider_name": "Zscaler"
   }
 }
 ```
@@ -777,7 +790,7 @@ Pass `includeAll: true` to request every available optional module (`security`, 
 > Using `includeAll` costs **4 API credits** per request: 1 for the base lookup, 2 for the `security` module, and 1 for the `abuse` module.
 
 > [!NOTE]
-> All features available on the Free plan are also included on paid plans.
+> All features available on the free plan are also included on paid plans.
 
 ---
 
@@ -814,19 +827,30 @@ Sample Response:
     "proxy_provider_names": ["Zyte Proxy"],
     "proxy_confidence_score": 80,
     "proxy_last_seen": "2025-12-12",
+    "proxy_days_seen_30d": 0,
+    "proxy_days_seen_7d": 0,
+    "proxy_provider_count_30d": 0,
     "is_residential_proxy": true,
     "is_vpn": true,
     "vpn_provider_names": ["Nord VPN"],
-    "vpn_confidence_score": 80,
+    "vpn_confidence_score": 70,
     "vpn_last_seen": "2026-01-19",
     "is_relay": false,
     "relay_provider_name": "",
     "is_anonymous": true,
     "is_known_attacker": true,
-    "is_bot": false,
+    "is_bot": true,
+    "bot_confidence_score": 70,
+    "bot_operator_name": "OpenAI",
+    "bot_type": "ai_crawler",
+    "is_known_good_bot": true,
+    "bot_last_seen": "2026-12-18",
     "is_spam": false,
     "is_cloud_provider": true,
-    "cloud_provider_name": "Packethub S.A."
+    "cloud_provider_name": "Clouvider Limited",
+    "is_corporate_gateway": true,
+    "corporate_gateway_type": "secure_web_gateway",
+    "corporate_gateway_provider_name": "Zscaler"
   }
 }
 ```
@@ -895,18 +919,29 @@ Sample Response (`is_tor` and `is_cloud_provider` omitted):
     "proxy_provider_names": ["Zyte Proxy"],
     "proxy_confidence_score": 80,
     "proxy_last_seen": "2025-12-12",
+    "proxy_days_seen_30d": 0,
+    "proxy_days_seen_7d": 0,
+    "proxy_provider_count_30d": 0,
     "is_residential_proxy": true,
     "is_vpn": true,
     "vpn_provider_names": ["Nord VPN"],
-    "vpn_confidence_score": 80,
+    "vpn_confidence_score": 70,
     "vpn_last_seen": "2026-01-19",
     "is_relay": false,
     "relay_provider_name": "",
     "is_anonymous": true,
     "is_known_attacker": true,
-    "is_bot": false,
+    "is_bot": true,
+    "bot_confidence_score": 70,
+    "bot_operator_name": "OpenAI",
+    "bot_type": "ai_crawler",
+    "is_known_good_bot": true,
+    "bot_last_seen": "2026-12-18",
     "is_spam": false,
-    "cloud_provider_name": "Packethub S.A."
+    "cloud_provider_name": "Clouvider Limited",
+    "is_corporate_gateway": true,
+    "corporate_gateway_type": "secure_web_gateway",
+    "corporate_gateway_provider_name": "Zscaler"
   }
 }
 ```

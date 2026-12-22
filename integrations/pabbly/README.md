@@ -66,7 +66,7 @@ Follow these steps to add IPGeolocation.io as an action in a Pabbly Connect work
 4. Open the **App Event** dropdown and select the action you want to run, for example **Get IP Geolocation**.
 5. Switch to the **Connections** tab and select **Add New Connection**.
 6. Enter a **New Connection Name** to identify this connection.
-7. Paste the **API Key** you copied from your IPGeolocation.io dashboard into the **API Key** field.
+7. Paste the **API key** you copied from your IPGeolocation.io dashboard into the **API Key** field.
 8. Click **Save** to store the connection.
 
    ![Pabbly Connect connection window with the IPGeolocation.io API Key field](https://static.ipgeolocation.io/web-assets/images/integrations/pabbly/add-connection.png)
@@ -368,15 +368,15 @@ If the problem continues, contact IPGeolocation.io support at [support@ipgeoloca
 
 ## FAQ
 
-### Is the IPGeolocation.io integration free on Pabbly Connect?
+### Is the IPGeolocation.io Integration Free on Pabbly Connect?
 
 Yes, both sides have a free tier. Pabbly Connect lets you add IPGeolocation.io on its free plan, and the IPGeolocation.io Developer plan gives 1,000 API credits per day with no credit card. A free key runs 5 of the 12 actions: Get IP Geolocation, Lookup Timezone Information, Time Conversion, Lookup Astronomy, and Lookup Astronomy Timeseries.
 
-### Does IPGeolocation.io have triggers in Pabbly Connect?
+### Does IPGeolocation.io Have Triggers in Pabbly Connect?
 
 No. IPGeolocation.io is an action-only app in Pabbly Connect, with 12 action events and 0 trigger events. Start the workflow with another app's trigger, such as Catch Webhook in Webhook by Pabbly or New or Updated Spreadsheet Row in Google Sheets, then add an IPGeolocation.io action to enrich the data it receives.
 
-### How do I run bulk IP geolocation in Pabbly Connect?
+### How Do I Run Bulk IP Geolocation in Pabbly Connect?
 
 On a paid plan, send the whole list to Find Bulk IP Geolocation in one step, up to 50,000 IPs or domains, then add Iterator (Pabbly) with the Process Arrays event to handle each result. The lookup counts as 1 Pabbly task. On the free plan, run Get IP Geolocation once per IP instead.
 
