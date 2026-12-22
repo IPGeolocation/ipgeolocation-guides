@@ -235,7 +235,7 @@ Threat intelligence for each IP in `ips`. Requires a paid plan and costs 2 credi
 | `bot_confidence_score` | integer | Bot detection confidence |
 | `bot_operator_name` | text | Who runs the bot |
 | `bot_type` | text | Bot classification |
-| `is_known_good_bot` | boolean | Declared, well-behaved crawler |
+| `is_known_good_bot` | boolean | Declared, verifiable bot |
 | `bot_last_seen` | text | Date last seen as a bot |
 | `is_spam` | boolean | On spam block lists |
 | `is_cloud_provider` | boolean | Cloud or hosting infrastructure |
