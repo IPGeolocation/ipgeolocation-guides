@@ -8,7 +8,7 @@ There is no pipeline code to write. You list the IP addresses, AS numbers or use
 
 ---
 
-## What Is CloudQuery?
+## What is CloudQuery?
 
 [CloudQuery](https://cloudquery.io) is an open-source data movement tool. It reads from APIs through source plugins and writes to databases and object stores through destination plugins, handling schema creation, batching, retries and incremental state along the way.
 
@@ -355,14 +355,14 @@ ORDER BY type;
 
 ## Query Examples
 
-### Where Are These IPs?
+### Where are these IPs?
 
 ```sql
 SELECT ip, country_name, state_prov, city, latitude, longitude, timezone_name
 FROM ipgeolocation_ip_geolocation;
 ```
 
-### Which IPs Are Hiding behind Anonymization?
+### Which IPs are hiding behind anonymization?
 
 ```sql
 SELECT ip, is_vpn, is_proxy, is_tor, is_relay, vpn_provider_names, threat_score
@@ -371,7 +371,7 @@ WHERE is_anonymous = true
 ORDER BY threat_score DESC;
 ```
 
-### Which IPs Belong to Cloud Infrastructure Rather than End Users?
+### Which IPs belong to cloud infrastructure rather than end users?
 
 ```sql
 SELECT ip, cloud_provider_name, threat_score
@@ -379,7 +379,7 @@ FROM ipgeolocation_ip_security
 WHERE is_cloud_provider = true;
 ```
 
-### Which Automation Is Undeclared?
+### Which automation is undeclared?
 
 Good crawlers identify themselves. This finds traffic that behaves like a bot without doing so.
 
@@ -390,7 +390,7 @@ WHERE is_bot = true AND is_known_good_bot = false
 ORDER BY bot_confidence_score DESC;
 ```
 
-### Which IPs Are Corporate Gateways?
+### Which IPs are corporate gateways?
 
 A gateway can front an entire company, so blocking one is much wider than blocking a single user.
 
@@ -400,7 +400,7 @@ FROM ipgeolocation_ip_security
 WHERE is_corporate_gateway = true;
 ```
 
-### Country Breakdown across Everything You Synced
+### Country breakdown across everything you synced
 
 ```sql
 SELECT country_name, COUNT(*) AS ip_count
@@ -409,7 +409,7 @@ GROUP BY country_name
 ORDER BY ip_count DESC;
 ```
 
-### Who Provides Transit to Each Network?
+### Who provides transit to each network?
 
 Requires `asn_include: ["upstreams"]`.
 
@@ -425,7 +425,7 @@ WHERE upstreams IS NOT NULL AND upstreams != '';
 
 Because everything lands in one database, joins are ordinary SQL and cost nothing extra at query time. The API calls happened during the sync.
 
-### Location Plus Threat Data
+### Location plus threat data
 
 ```sql
 SELECT
@@ -443,7 +443,7 @@ WHERE s.threat_score >= 20
 ORDER BY s.threat_score DESC;
 ```
 
-### Everything Needed to File an Abuse Report
+### Everything needed to file an abuse report
 
 ```sql
 SELECT
@@ -462,7 +462,7 @@ JOIN ipgeolocation_abuse_contact a ON g.ip = a.ip
 WHERE s.is_known_attacker = true;
 ```
 
-### Joining against Your Own Tables
+### Joining against your own tables
 
 This is the part that makes a warehouse worth the trouble. Once IP intelligence is a table, it joins to anything else you already have:
 
@@ -623,13 +623,13 @@ Size the interval against your credits. Geolocation data for a given IP changes 
 
 ## Troubleshooting
 
-### The Sync Succeeds but a Table Is Empty
+### The sync succeeds but a table is empty
 
 Failed lookups are logged as warnings and skipped so one bad address cannot abort a run. An empty table usually means every lookup failed the same way. Re-run with `--log-level debug` and look for `failed to fetch` lines, which name the IP and the error.
 
 The usual causes: a paid table on a free key, an `ips` list made up entirely of private ranges, or `user_agents` left empty, which skips the user agent table silently.
 
-### Columns Are NULL When You Expected Values
+### Columns are NULL when you expected values
 
 NULL means the module was never requested. Check the matching flag: `include_security`, `include_abuse`, `include_geo_accuracy`, `include_dma_code`, `include_hostname`, or `asn_include`.
 
@@ -637,7 +637,7 @@ An empty string means something different. It means the module ran and the API h
 
 Because of this, write filters positively. `WHERE is_vpn = true` works whether or not the module ran, while `WHERE is_vpn != true` drops NULL rows in most SQL engines.
 
-### HTTP Status Codes
+### HTTP status codes
 
 | Status | Meaning |
 |---|---|
@@ -652,7 +652,7 @@ Because of this, write filters positively. `WHERE is_vpn = true` works whether o
 
 5xx responses are retried with backoff of 1 second, then 2, then 4. 4xx responses, including 429, are returned immediately, since a retry cannot add credits.
 
-### Rate Limits
+### Rate limits
 
 `rate_limit` is a token bucket in requests per second. Lower it if other systems share the key; the API itself has no per-second limit. `concurrency` controls parallel table syncs and does not raise the request rate, since the limiter applies across the whole sync.
 
@@ -698,66 +698,66 @@ The repository also ships eight example configs under `example/`, covering the f
 ## Frequently Asked Questions
 
 <details>
-<summary><strong>Do I Need a Paid Plan to Use This Plugin?</strong></summary>
+<summary><strong>Do I need a paid plan to use this plugin?</strong></summary>
 No. The free Developer plan allows 1,000 credits per day and covers the `ipgeolocation_ip_geolocation` table with its base fields, and you can use it in production for syncs within that daily limit. The security, abuse, ASN and user agent tables need a paid plan, as do the optional modules such as `include_security` and `include_abuse`.
 </details>
 
 <details>
-<summary><strong>How Is This Different from the Steampipe Plugin?</strong></summary>
+<summary><strong>How is this different from the Steampipe plugin?</strong></summary>
 Steampipe queries the API live, so every `SELECT` makes API calls and the results are always current but never stored. CloudQuery syncs data into a database you own, so queries are free and fast afterward but reflect the last sync. Use Steampipe for ad hoc investigation, CloudQuery for enrichment tables other systems join against.
 </details>
 
 <details>
-<summary><strong>Which Destinations Does It Support?</strong></summary>
+<summary><strong>Which destinations does it support?</strong></summary>
 Every CloudQuery destination, including PostgreSQL, SQLite, BigQuery, Snowflake, ClickHouse, DuckDB, S3 and GCS. Source plugins do not care where rows are written, so switching destinations is a change to one YAML block.
 </details>
 
 <details>
-<summary><strong>Does It Support IPv6?</strong></summary>
+<summary><strong>Does it support IPv6?</strong></summary>
 Yes. Put IPv6 addresses in `ips` exactly as you would IPv4. Coverage varies by prefix, and some IPv6 blocks return less location detail than comparable IPv4 space.
 </details>
 
 <details>
-<summary><strong>Can I Look Up a Domain Name Instead of an IP Address?</strong></summary>
+<summary><strong>Can I look up a domain name instead of an IP address?</strong></summary>
 For the `ipgeolocation_ip_geolocation` table, yes, on a paid plan: the plugin sends each `ips` entry to the API as it is, the IP Geolocation API accepts a domain name, and the `domain` column holds the name you sent. A free API key gets an error for a domain. The security, abuse contact and ASN tables need IP addresses, so if the same `ips` list feeds them, resolve names to addresses first.
 </details>
 
 <details>
-<summary><strong>What Happens If One IP in My List Is Invalid?</strong></summary>
+<summary><strong>What happens if one IP in my list is invalid?</strong></summary>
 It is logged as a warning and skipped, and the sync continues with the rest. Malformed addresses, private ranges and unsupported prefixes will not abort a run.
 </details>
 
 <details>
-<summary><strong>How Do I Look Up the Machine's Own Public IP?</strong></summary>
+<summary><strong>How do I look up the machine's own public IP?</strong></summary>
 Leave `ips` out of the spec. The geolocation, security and abuse tables then query whatever public address the syncing machine egresses from, which is a quick way to check what a network looks like from outside.
 </details>
 
 <details>
-<summary><strong>Why Are My Security Columns NULL Rather than False?</strong></summary>
+<summary><strong>Why are my security columns NULL rather than false?</strong></summary>
 NULL means the module was never requested, while false means the API checked and found nothing. Keeping the two distinct stops an unfetched IP from looking like a clean one. Set `include_security: true` to populate them.
 </details>
 
 <details>
-<summary><strong>Why Is the ASN Table Missing Peers and Routes?</strong></summary>
+<summary><strong>Why is the ASN table missing peers and routes?</strong></summary>
 Those modules are opt-in through `asn_include`. The default keeps rows compact, because large transit networks return peer and route lists in the thousands. Add only the modules you query, or `"*"` for all of them.
 </details>
 
 <details>
-<summary><strong>How Many Credits Will a Sync Cost?</strong></summary>
+<summary><strong>How many credits will a sync cost?</strong></summary>
 Count the lookups: 1 credit for geolocation, 2 for security, 1 for abuse, 1 for ASN, 1 for a user agent string, multiplied by the number of entries in each input list. Enabling `include_security` and `include_abuse` raises a geolocation lookup to as many as 4 credits.
 </details>
 
 <details>
-<summary><strong>Can I Run Syncs on a Schedule?</strong></summary>
+<summary><strong>Can I run syncs on a schedule?</strong></summary>
 Yes. `cloudquery sync` is a single command, so cron, systemd timers, GitHub Actions, Airflow and similar tools all work. Keep the plugin binary serving while the sync runs, and size the interval against your daily credit allowance.
 </details>
 
 <details>
-<summary><strong>Does the Plugin Cache Results between Syncs?</strong></summary>
+<summary><strong>Does the plugin cache results between syncs?</strong></summary>
 No. Every sync makes fresh API calls. To spend less, sync less often or shorten the `ips` list. Geolocation data changes slowly for most addresses, so daily is enough for many uses.
 </details>
 
 <details>
-<summary><strong>Which Go Version Do I Need?</strong></summary>
+<summary><strong>Which Go version do I need?</strong></summary>
 Use Go 1.27.5 or Go 1.26.12, or a later patch release. Those releases carry the `net/http` security fixes, and the plugin binary includes the standard library of the Go version that builds it.
 </details>

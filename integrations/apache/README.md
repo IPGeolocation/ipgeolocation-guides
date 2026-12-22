@@ -15,7 +15,7 @@ Every lookup reads a file on the web server itself, so it costs no API call and 
 
 ---
 
-## What Apache Can Do with the Variables
+## What Apache can do with the variables
 
 | Goal | Apache feature | Example in this guide |
 | --- | --- | --- |
@@ -24,9 +24,9 @@ Every lookup reads a file on the web server itself, so it costs no API call and 
 | Restrict | `Require expr` | Refuse VPN, proxy and Tor traffic on `/login`, and high-risk addresses everywhere |
 | Route | `mod_rewrite` | Send visitors from Germany, Austria and Switzerland to `/de/` |
 
-## Where It Pays Off
+## Where it pays off
 
-- **Credential stuffing and fake signups.** Turn away anonymized connections at the sign-in page before they reach your login code.
+- **Credential stuffing and fake sign-ups.** Turn away anonymized connections at the sign-in page before they reach your login code.
 - **Localized landing pages.** Redirect by country in one rewrite rule, with no JavaScript and no extra request.
 - **Older applications.** Give a legacy PHP or CGI application country and risk data through variables it can already read.
 - **Log analysis.** Write location and network data into the access log, where existing log tools pick it up.
@@ -41,7 +41,7 @@ The module adds five directives. `MaxMindDBFile` opens a database, `MaxMindDBEnv
 
 ---
 
-## How a Request Gets Its Variables
+## How a request gets its variables
 
 1. If [`mod_remoteip`](https://httpd.apache.org/docs/2.4/mod/mod_remoteip.html) is set up, it replaces a trusted proxy's address with the visitor's address.
 2. Early in request processing, `mod_maxminddb` looks that address up in every file declared with `MaxMindDBFile`.
@@ -50,7 +50,7 @@ The module adds five directives. `MaxMindDBFile` opens a database, `MaxMindDBEnv
 
 `mod_maxminddb` runs before `mod_rewrite` and `mod_setenvif`, so rewrite conditions and `SetEnvIf` rules can already see the values.
 
-### From Record to Variable
+### From record to variable
 
 A database record is a set of nested keys. This is the IP to ASN Database record for `37.120.202.92`:
 
@@ -104,7 +104,7 @@ sudo dnf install -y mod_maxminddb
 
 Put the configuration from the next section in a file under `/etc/httpd/conf.d/`.
 
-### Check That the Module Is Loaded
+### Check that the module is loaded
 
 ```sh
 apachectl -M | grep maxminddb
@@ -116,11 +116,11 @@ apachectl -M | grep maxminddb
 
 ---
 
-## Quick Start
+## Quick start
 
 These steps add location, security and network variables to every request on a Debian or Ubuntu server, then show them with a test request.
 
-### Step 1: Store the Databases
+### Step 1: Store the databases
 
 Copy the three MMDB files from your account to `/usr/local/share/ipgeolocation`:
 
@@ -131,7 +131,7 @@ Copy the three MMDB files from your account to `/usr/local/share/ipgeolocation`:
 └── db-ip-security.mmdb
 ```
 
-### Step 2: Configure the Lookups
+### Step 2: Configure the lookups
 
 Save this as `/etc/apache2/conf-available/ipgeolocation.conf`:
 
@@ -175,7 +175,7 @@ sudo a2enconf ipgeolocation
 sudo apachectl configtest && sudo systemctl reload apache2
 ```
 
-### Step 3: Make a Test Request
+### Step 3: Make a test request
 
 Temporarily echo a few values back as response headers by adding these lines to the same file, and reload Apache again:
 
@@ -194,7 +194,7 @@ From the server, pretend to be a visitor at `37.120.202.92`:
 curl -s -o /dev/null -D - -H 'X-Forwarded-For: 37.120.202.92' http://localhost/ | grep -i '^x-ipgeo'
 ```
 
-### Step 4: Read the Response
+### Step 4: Read the response
 
 ```text
 X-IPGeo-Country: US
@@ -210,7 +210,7 @@ Delete the `Header set X-IPGeo-*` lines when you are done, so visitors do not se
 
 ---
 
-## Configuration Reference
+## Configuration reference
 
 ### Directives
 
@@ -222,14 +222,14 @@ Delete the `Header set X-IPGeo-*` lines when you are done, so visitors do not se
 | `MaxMindDBNetworkEnv` | `MaxMindDBNetworkEnv NAME VARIABLE` | Sets `VARIABLE` to the network block that matched, such as `37.120.202.92/32`. |
 | `MaxMindDBSetNotes` | `MaxMindDBSetNotes On` | Also stores every value as a request note, readable in `LogFormat` as `%{VARIABLE}n`. |
 
-### Variables the Module Always Sets
+### Variables the module always sets
 
 | Variable | Value |
 | --- | --- |
 | `MMDB_ADDR` | The address that was looked up. |
 | `MMDB_INFO` | `result found` when a database had a record for the address, `lookup success` when it did not. |
 
-### A Variable for Each Database
+### A variable for each database
 
 Every IPGeolocation.io IP database can be opened with `MaxMindDBFile`. This table shows one sample path per database, using the name in the first part of the path as the `MaxMindDBFile` name:
 
@@ -251,7 +251,7 @@ Every IPGeolocation.io IP database can be opened with `MaxMindDBFile`. This tabl
 
 The IP to ISP Database is laid out flat: `ISP/asn` is the AS number itself, and the country code sits at `ISP/country/code2`. ISP names and AS owners can differ for the same address; [ISP versus ASN explained](https://ipgeolocation.io/guides/what-is-an-isp-and-how-is-it-different-from-an-asn) covers why.
 
-### More Security Variables
+### More security variables
 
 The quick start reads five security values. These lines add the remaining flags, the confidence scores and the first VPN provider name:
 
@@ -270,7 +270,7 @@ MaxMindDBEnv IPGEO_VPN_PROVIDER         SECURITY/vpn_provider_names/0
 
 What each signal means, from relay services to [residential proxies](https://ipgeolocation.io/residential-proxy-database.html), is described in the [IP Security Database documentation](https://ipgeolocation.io/documentation/ip-security-database.html).
 
-### A Combined Database
+### A combined database
 
 When one file holds several datasets, open it once and read every part of it:
 
@@ -290,7 +290,7 @@ MaxMindDBEnv IPGEO_COMPANY      CITY_COMPANY_ASN/company/name/en
 
 Each recipe builds on the quick start configuration.
 
-### Add Location and VPN Data to the Access Log
+### Add location and VPN data to the access log
 
 ```apache
 LogFormat "%a %t \"%r\" %>s country=%{IPGEO_COUNTRY_CODE}e city=\"%{IPGEO_CITY}e\" vpn=%{IPGEO_IS_VPN}e threat=%{IPGEO_THREAT_SCORE}e asn=%{IPGEO_ASN}e" ipgeo
@@ -305,7 +305,7 @@ A request from the VPN address above is logged as:
 
 An address with no record logs `-` in each field. For what this extra context does for investigations, see [why logs need IP enrichment](https://ipgeolocation.io/guides/what-is-ip-enrichment-and-why-logs-need-it).
 
-### Pass the Data to Your Application
+### Pass the data to your application
 
 With `mod_php`, every variable is already in `$_SERVER`:
 
@@ -325,7 +325,7 @@ RequestHeader set X-IPGeo-Country "%{IPGEO_COUNTRY_CODE}e" env=IPGEO_COUNTRY_COD
 
 In testing, a request that arrived with a forged `X-IPGeo-Country: ZZ` header reached the application with `US`, the value from the database.
 
-### Block Anonymous and High-Risk Traffic
+### Block anonymous and high-risk traffic
 
 This refuses any request with a threat score of 80 or more, and on `/login` also refuses VPN, proxy and Tor connections:
 
@@ -360,7 +360,7 @@ Results from a test run:
 | Clean address, threat score 0 | `200` | `200` |
 | Address with no security record | `200` | `200` |
 
-### Redirect Visitors by Country
+### Redirect visitors by country
 
 ```apache
 RewriteEngine On
@@ -372,7 +372,7 @@ Place it in the server or virtual host configuration. A visitor from Frankfurt w
 
 ---
 
-## Working with the Values
+## Working with the values
 
 | Value | Example | Notes |
 | --- | --- | --- |
@@ -390,7 +390,7 @@ Place it in the server or virtual host configuration. A visitor from Frankfurt w
 
 ---
 
-## Keeping the Databases Up to Date
+## Keeping the databases up to date
 
 IPGeolocation.io issues new database releases daily or weekly, depending on your plan. Apache opens each file when it reads its configuration, so a replaced file is used only after a graceful restart. `apachectl graceful` lets current requests finish while new workers pick up the new files.
 
@@ -440,7 +440,7 @@ Run it as root from cron, on the same schedule as your plan's releases. If any c
 
 ---
 
-## Production Checklist
+## Production checklist
 
 - **Trust only your own proxies.** `RemoteIPInternalProxy` and `RemoteIPTrustedProxy` decide whose `X-Forwarded-For` header Apache believes. A proxy missing from the list makes every visitor look like the proxy; an address that should not be on it lets clients choose their own location.
 - **Never forward client-supplied copies.** Always `RequestHeader unset` an `X-IPGeo-*` header before setting it.
@@ -479,32 +479,32 @@ mmdbio read --db /usr/local/share/ipgeolocation/db-ip-location.mmdb --ip 37.120.
 ## FAQ
 
 <details>
-<summary><strong>Does This Work behind a CDN or Load Balancer?</strong></summary>
+<summary><strong>Does this work behind a CDN or load balancer?</strong></summary>
 Yes. Configure `mod_remoteip` with the header your proxy sets and list the proxy addresses as trusted. `mod_maxminddb` then looks up the visitor's address instead of the proxy's.
 </details>
 
 <details>
-<summary><strong>Can PHP Applications Read the Values?</strong></summary>
+<summary><strong>Can PHP applications read the values?</strong></summary>
 Yes. With `mod_php`, each variable appears in `$_SERVER`, for example `$_SERVER['IPGEO_COUNTRY_CODE']`. For applications behind `ProxyPass`, forward the values as request headers.
 </details>
 
 <details>
-<summary><strong>Is an IPGeolocation.io API Key Involved?</strong></summary>
+<summary><strong>Is an IPGeolocation.io API key involved?</strong></summary>
 No. Apache reads the downloaded files directly and makes no outgoing requests. Your database plan only matters when you download new releases.
 </details>
 
 <details>
-<summary><strong>Are Visitors on IPv6 Covered?</strong></summary>
+<summary><strong>Are visitors on IPv6 covered?</strong></summary>
 Yes. IPv6 addresses are looked up the same way as IPv4 addresses, and the databases hold data for both.
 </details>
 
 <details>
-<summary><strong>Which IPGeolocation.io Databases Can Apache Use?</strong></summary>
+<summary><strong>Which IPGeolocation.io databases can Apache use?</strong></summary>
 All of the IP databases, in their MMDB edition, including combined files. [A variable for each database](#a-variable-for-each-database) above has a sample path for every one.
 </details>
 
 <details>
-<summary><strong>Does Installing a New Database Release Need a Full Restart?</strong></summary>
+<summary><strong>Does installing a new database release need a full restart?</strong></summary>
 No. A graceful restart with `apachectl graceful` loads the new file while current requests finish.
 </details>
 
