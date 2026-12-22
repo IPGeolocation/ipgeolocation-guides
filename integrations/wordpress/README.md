@@ -5,7 +5,7 @@ IPGeolocation.io Geo Redirects & Content Control is a free WordPress plugin that
 - [Download the geo redirect plugin from WordPress.org](https://wordpress.org/plugins/ipgeolocation-geo-redirects-content-control/)
 - [Create a free IPGeolocation.io API key](https://app.ipgeolocation.io/signup)
 
-## Features at a glance
+## Features at a Glance
 
 | What you want to do | Feature | Requires API key |
 | --- | --- | --- |
@@ -25,15 +25,15 @@ IPGeolocation.io Geo Redirects & Content Control is a free WordPress plugin that
 - Logged-in users and search engine crawlers are never redirected, so [geo redirects stay safe for SEO](#geo-redirects-and-seo).
 - New here? Start with [installing and setting up the plugin](#install-and-set-up-the-plugin), then pick a recipe from the [common use cases](#common-use-cases).
 
-## What's new in version 1.5.0
+## What's New in Version 1.5.0
 
-**Turn off security data to use fewer credits.** On a Paid plan, a new **Include security data** setting under **Plan Type** controls whether lookups include proxy, VPN and Tor details. If you only need location, for redirects, country blocking or location shortcodes, turn it off and each new lookup costs 1 API credit instead of 3. Sites updating from an earlier version keep it on until they change it. See [location lookups and API credits](#location-lookups-and-api-credits).
+**Turn off security data to use fewer credits.** On a paid plan, a new **Include security data** setting under **Plan Type** controls whether lookups include proxy, VPN and Tor details. If you only need location, for redirects, country blocking or location shortcodes, turn it off and each new lookup costs 1 API credit instead of 3. Sites updating from an earlier version keep it on until they change it. See [location lookups and API credits](#location-lookups-and-api-credits).
 
 **Country access control keeps its countries.** Before this version, the first save of [country access control](#country-access-control) discarded its country list. If your blocked or allowed countries are empty, enter them again and save.
 
 **A new filter for developers.** `ipgeo_api_args` changes the request sent to the location API. See [for developers](#for-developers).
 
-## What's new in version 1.4.0
+## What's New in Version 1.4.0
 
 **Choose how often visitors are redirected.** Redirect the same visitor on every visit, once per browser session, once per hour or once per day. Set it once for the whole site and override it for any rule. New installs redirect on every visit, while sites updating from an earlier version keep redirecting once per hour until they change it. Read more about [how often visitors are redirected](#how-often-visitors-are-redirected).
 
@@ -51,68 +51,68 @@ Every change is listed in the [changelog](#changelog).
 - PHP 7.4 or newer
 - An IPGeolocation.io API key for anything country-based. [Blocking visitors by IP address](#block-visitors-by-ip-address) works without one.
 
-## Install and set up the plugin
+## Install and Set Up the Plugin
 
-### Get a free IPGeolocation.io API key
+### Get a Free IPGeolocation.io API Key
 
 Sign up at [IPGeolocation.io](https://app.ipgeolocation.io/signup), then copy the API key from your account dashboard. The free Developer plan gives you 1,000 credits a day, and you can use it on a live site.
 
-### Install the plugin from WordPress.org
+### Install the Plugin from WordPress.org
 
 In your WordPress dashboard go to **Plugins → Add New**, search for **IPGeolocation.io Geo Redirects & Content Control**, then click **Install Now** and **Activate**.
 
 ![Installing the IPGeolocation.io geo redirect plugin from the WordPress plugin directory](https://static.ipgeolocation.io/web-assets/images/integrations/wordpress/add-plugin-1.1.0.png)
 
-### Enter your API key and plan
+### Enter Your API Key and Plan
 
-Paste the key into the plugin settings and select your plan type: **Developer** (free) or **Paid**. On a Paid plan, also choose whether to **Include security data**. Leave it on only if you use the proxy, VPN or Tor shortcode fields. Turn it off to fetch location only, which costs 1 API credit per lookup instead of 3. Country redirects and country access control work either way. On the Developer plan the option is grayed out, because the free plan does not include security data.
+Paste the key into the plugin settings and select your plan type: **Developer** (free) or **Paid**. On a paid plan, also choose whether to **Include security data**. Leave it on only if you use the proxy, VPN or Tor shortcode fields. Turn it off to fetch location only, which costs 1 API credit per lookup instead of 3. Country redirects and country access control work either way. On the Developer plan the option is grayed out, because the free plan does not include security data.
 
 ![API key and plan type settings in the IPGeolocation.io WordPress plugin](https://static.ipgeolocation.io/web-assets/images/integrations/wordpress/api-config-1.5.0.png)
 
 > [!IMPORTANT]
 > Select the plan type that matches your account. Choosing the wrong one can stop location lookups from working.
 
-### Check the API status
+### Check the API Status
 
 Below the API key, the settings page shows whether location lookups are working and when the last one succeeded. If the key is invalid or your plan's limit is reached, it shows the error instead, and the plugin pauses lookups for five minutes rather than failing on every page view. Saving a new key resumes them straight away.
 
-## Common use cases
+## Common Use Cases
 
 Each of these takes about a minute once your API key is in place.
 
-### Redirect visitors to a country store on another domain
+### Redirect Visitors to a Country Store on Another Domain
 
 Create a [country redirect rule](#country-redirect-rules) with **Country code** set to `GR, CY`, **Apply to** set to Entire site, **Redirect URL** set to your local store, for example `https://gr.example.com/`, **Redirect type** set to 302 and **Redirect method** set to Automatic. Keep [how often visitors are redirected](#how-often-visitors-are-redirected) on every visit, so returning visitors land on their local store each time. Then add a "Visit our international store" link on the local store that points to your main site with [`?geo_bypass=1`, so visitors can choose to stay](#let-visitors-choose-to-stay-on-your-site).
 
-### Send shoppers to a regional page on the same site
+### Send Shoppers to a Regional Page on the Same Site
 
 Create a rule with **Country code** set to `CA`, **Apply to** set to Entire site and **Redirect URL** set to a path such as `/ca/`. The destination page itself is never redirected, so there is no loop, and WooCommerce cart, checkout and account pages are [never redirected](#pages-that-are-never-redirected), so nobody is bounced mid-purchase.
 
-### Ask visitors before redirecting them
+### Ask Visitors before Redirecting Them
 
 Set **Redirect method** to Popup when a visitor might reasonably want to stay, such as a currency or storefront switch. The [redirect popup remembers the visitor's answer](#popup-confirmation) for 30 days.
 
-### Stop brute force login attempts
+### Stop Brute Force Login Attempts
 
 Under [question 2](#the-two-questions), choose **Only the addresses I list** and enter your office or home IP address. Password-guessing bots never reach the login form, and your public pages stay open to everyone. If your IP address changes often, use **Anyone except the addresses I list** and block the offenders instead.
 
-### Block a scraper or a spam source
+### Block a Scraper or a Spam Source
 
 Under [question 1](#the-two-questions), choose **Anyone except the addresses I list** and paste the offending IP address or range, one per line. Blocked requests stop before any location lookup, so a hostile crawler costs you nothing in API credits.
 
-### Keep a staging or unfinished site private
+### Keep a Staging or Unfinished Site Private
 
 Under [question 1](#the-two-questions), choose **Only the addresses I list** and add your team's IP addresses. Everyone else lands on the page you nominate, or gets a 403.
 
-### Restrict a product or service by country
+### Restrict a Product or Service by Country
 
 Use [country access control](#country-access-control) in **Block mode**, list the country codes, and point the redirect URL at a page that explains why, on your site or on another one. This is the usual choice for licensing and regulatory restrictions, because it covers every front-end page in one rule. Visitors whose country cannot be determined are let in, so add a server or CDN rule if they must be kept out too. On a cached site, make sure you [keep country and IP blocking effective on cached pages](#keep-country-and-ip-blocking-effective-on-cached-sites).
 
-### Show a shipping notice only where it applies
+### Show a Shipping Notice Only Where It Applies
 
 Drop `[ipgeo_if country_code="US"]Free shipping across the US.[/ipgeo_if]` into a header or widget. There is no redirect and no duplicate page, so search engines still crawl one version of your content. See [geo-targeted content with shortcodes](#geo-targeted-content-with-shortcodes).
 
-## How the plugin decides what each visitor sees
+## How the Plugin Decides What Each Visitor Sees
 
 Each request runs through these checks in order, and the first one that applies decides.
 
@@ -128,13 +128,13 @@ Each request runs through these checks in order, and the first one that applies 
 
 Logged-in users and search engine crawlers are excluded from country redirects. IP rules apply to everyone, including crawlers. On a cached page, the same decision is made by a quick request from the visitor's browser, as explained in [how cached page support works](#how-cached-page-support-works).
 
-## Country redirect rules
+## Country Redirect Rules
 
 Send visitors from one or more countries to another page on your site, or to another website such as a local store.
 
 ![Country redirect rules settings in the IPGeolocation.io WordPress plugin](https://static.ipgeolocation.io/web-assets/images/integrations/wordpress/redirect-rules.png)
 
-### Redirect rule settings
+### Redirect Rule Settings
 
 | Field | Description |
 | --- | --- |
@@ -150,7 +150,7 @@ Rules are checked from top to bottom, and the first rule that matches the visito
 > [!TIP]
 > Use 302 for country redirects. Browsers remember a 301 indefinitely, so a visitor who later travels or uses a VPN keeps being redirected, and it cannot be undone from the settings page.
 
-### How often visitors are redirected
+### How Often Visitors Are Redirected
 
 Above the redirect rules, choose how often the same visitor is redirected:
 
@@ -165,7 +165,7 @@ Each rule can override the site-wide choice with its own **How often** setting, 
 
 New installs start with every visit. Sites that update from an earlier version keep once per hour until they choose otherwise, so an automatic update never changes who gets redirected. A change takes effect immediately, including for visitors who were redirected before it. For popups, the setting counts from when the visitor answers "Yes".
 
-### Popup confirmation
+### Popup Confirmation
 
 A popup asks before redirecting. You can edit the message, both button labels, and the text and background colors, with a live preview beside the fields. Use `{{country}}` in the message to insert the visitor's country code.
 
@@ -183,13 +183,13 @@ If you change the destination of a rule, its visitors are asked again. The popup
 
 Use a popup when a visitor might reasonably want to decline, such as a currency or storefront switch. Use automatic for country-specific pages where staying makes no sense.
 
-### Let visitors choose to stay on your site
+### Let Visitors Choose to Stay on Your Site
 
 Add `?geo_bypass=1` to any link to your site, and visitors who follow it are not redirected for 30 days. The usual place is a "Visit our international store" link on your local store. Answering "No" to a popup has the same effect.
 
 To forget everything the plugin remembers about a visitor, including earlier redirects, popup answers and choices to stay, add `?geo_reset=1` to the address. Both parameters are removed from the address bar once they have been read, so they never end up in shared links.
 
-### Redirect loop protection between your sites
+### Redirect Loop Protection between Your Sites
 
 When a rule sends a visitor to another site, the plugin adds `?ipgeo_from=1` to the address, for example `https://gr.example.com/?ipgeo_from=1`. If that site also runs this plugin, the marker stops it from sending the visitor straight back, and the visitor stays there for the rest of their browser session. The plugin on the receiving site then removes the marker from the address bar, even when that site has no redirect rules of its own.
 
@@ -197,7 +197,7 @@ If the other site does not run this plugin, the marker has no use there and noth
 
 Redirects to a page on your own site never carry the marker.
 
-### Pages that are never redirected
+### Pages That Are Never Redirected
 
 Some requests are never redirected, whatever the rules say:
 
@@ -209,7 +209,7 @@ Some requests are never redirected, whatever the rules say:
 - The destination page of the rule itself
 - Pages listed under [page exclusions](#page-exclusions)
 
-## Country access control
+## Country Access Control
 
 Block visitors from some countries, or allow visitors from only a few, across your whole site.
 
@@ -224,27 +224,27 @@ Country access control runs on front-end pages only. The admin area, the REST AP
 
 On a site with page caching, also [keep country and IP blocking effective on cached pages](#keep-country-and-ip-blocking-effective-on-cached-sites).
 
-### Search engine crawlers and link previews
+### Search Engine Crawlers and Link Previews
 
 Blocking a country does not stop search engines from indexing your site. A crawler is let through only after a reverse DNS check confirms it really belongs to the search engine it claims, so a browser that pretends to be Googlebot is blocked like anyone else. The check covers Googlebot, Bingbot, Yahoo, Baidu, Yandex, Applebot, and the Facebook and X link preview crawlers, and each result is remembered for a day. DuckDuckBot cannot be verified this way, so it is treated as an ordinary visitor.
 
 If a crawler or link preview service you rely on is still blocked, add its IP ranges to the [safe list](#safe-list).
 
-## Block visitors by IP address
+## Block Visitors by IP Address
 
 This section is a purely local check. No API key, no credits, no lookup.
 
 ![IP access control settings for blocking IP addresses in WordPress](https://ps.w.org/ipgeolocation-geo-redirects-content-control/assets/screenshot-5.png)
 
-### Your IP address
+### Your IP Address
 
 The top of the section shows the IP address your server currently sees for you, with a button that adds it to your safe list. If that IP address is not yours, your site is behind a proxy or CDN. Fix that under [advanced settings](#advanced-settings) before writing any rules.
 
-### Safe list
+### Safe List
 
 IP addresses listed here are never blocked, whatever the rules below say. They skip your country rules too. Add your own IP address first.
 
-### The two questions
+### The Two Questions
 
 **1. Who can visit your website?** Covers your public pages.
 
@@ -262,7 +262,7 @@ An empty list blocks nobody, in either mode. That stops a half-finished allow li
 
 Locking the login page to your office IP address is the strongest option here. Password-guessing bots never reach the form, and ordinary visitors are unaffected.
 
-### IP address formats
+### IP Address Formats
 
 Every IP address box accepts one entry per line, in any of these formats:
 
@@ -277,13 +277,13 @@ Every IP address box accepts one entry per line, in any of these formats:
 
 Lines that cannot be read are skipped and reported back to you when you save.
 
-### What a blocked visitor sees
+### What a Blocked Visitor Sees
 
 Set **Send blocked people to this page** to a path on your site, for example `/access-denied`, or to a full address on another site. Leave it empty and they get a plain 403 page instead. The page you choose always stays reachable, so there is no redirect loop.
 
 Requests to the REST API, `admin-ajax.php` and `xmlrpc.php` always receive a 403 status rather than a redirect, so scripts get a clear answer.
 
-### Lockout protection
+### Lockout Protection
 
 The plugin refuses to save a login rule that would block your own IP address, and tells you what that IP address is so you can add it and save again. To save the rule anyway, check the confirmation box.
 
@@ -293,7 +293,7 @@ If you do get locked out, add this line to `wp-config.php`, log in, fix the rule
 define( 'IPGEO_DISABLE_IP_ACCESS', true );
 ```
 
-### Advanced settings
+### Advanced Settings
 
 **How your visitor's IP address is read**
 
@@ -313,7 +313,7 @@ Two optional extras. Leave `admin-ajax.php` off unless you are sure, because man
 
 Off by default, so an unusual request is let through rather than turning a real visitor away.
 
-## Page exclusions
+## Page Exclusions
 
 Excluded pages skip the country redirect rules. Use them for pages that must always stay on your site, such as a contact page or a campaign landing page.
 
@@ -330,9 +330,9 @@ One match is enough to exclude a page. Matching ignores case and trailing slashe
 > [!TIP]
 > WooCommerce cart, checkout and account pages are already among the [pages that are never redirected](#pages-that-are-never-redirected), so they need no exclusion.
 
-## Geo-targeted content with shortcodes
+## Geo-Targeted Content with Shortcodes
 
-### Show a single value
+### Show a Single Value
 
 `[ipgeo field]` prints one piece of information about the current visitor. Values are escaped, so they are always safe to print.
 
@@ -347,12 +347,12 @@ One match is enough to exclude a page. Matching ignores case and trailing slashe
 
 Available fields: `ip`, `city`, `state`, `country`, `country_code`, `zipcode`, `continent`, `latitude`, `longitude`, `currency`, `currency_name`, `currency_symbol`, `calling_code`, `languages`.
 
-On a Paid plan with **Include security data** turned on: `is_proxy`, `is_tor`, `is_anonymous`, `is_cloud_provider`, `cloud_provider`, `threat_score`.
+On a paid plan with **Include security data** turned on: `is_proxy`, `is_tor`, `is_anonymous`, `is_cloud_provider`, `cloud_provider`, `threat_score`.
 
 > [!TIP]
 > If you only need to change a banner, a price or a notice, reach for a shortcode instead of a redirect. The visitor stays on one URL, search engines index one version of the page, and nothing breaks if the location lookup fails.
 
-### Show or hide content
+### Show or Hide Content
 
 `[ipgeo_if]` shows the content when the conditions match. `[ipgeo_if_not]` hides it when they match. Both accept the same attributes, and shortcodes can be nested.
 
@@ -372,11 +372,11 @@ Welcome, California visitors. Check out our local deals.
 
 Attributes: `country`, `country_code`, `state`, `city`, `continent`, `is_proxy`, `is_tor`, `is_cloud_provider`, `is_anonymous`.
 
-`is_proxy`, `is_tor`, `is_cloud_provider` and `is_anonymous` need a Paid plan with **Include security data** turned on.
+`is_proxy`, `is_tor`, `is_cloud_provider` and `is_anonymous` need a paid plan with **Include security data** turned on.
 
 Use `logic="AND"` (the default) to require every condition, or `logic="OR"` to accept any one of them. Within a single attribute, comma separated values always mean "any of these". For yes or no attributes such as `is_tor`, the values `yes`, `true` and `1` mean yes, and `no`, `false` and `0` mean no. Without location data, neither `[ipgeo_if]` nor `[ipgeo_if_not]` content is shown.
 
-### Shortcodes on cached pages
+### Shortcodes on Cached Pages
 
 A page cache stores one copy of a page for everyone, so location shortcodes need a choice. Under **Conditional content shortcodes** in the [page caching settings](#page-caching-cdns-and-performance), pick one of two modes:
 
@@ -387,33 +387,33 @@ A page cache stores one copy of a page for everyone, so location shortcodes need
 
 In browser mode every variant is in the page source and revealed only where it applies, so never use it for content that must stay hidden. Override the mode for a single shortcode with `render="server"` or `render="browser"`.
 
-## Page caching, CDNs and performance
+## Page Caching, CDNs and Performance
 
 A page cache serves a stored copy of a page without running WordPress, so anything decided per visitor has to happen somewhere else. The plugin takes care of this with WP Rocket, LiteSpeed Cache, W3 Total Cache, WP Super Cache, WP Fastest Cache, Cache Enabler, SiteGround, Breeze, Hummingbird, Nginx Helper, WP Engine, Pantheon, Cloudflare and other CDNs. The settings are under **Page caching** on the settings page, which also shows which cache plugin was detected on your site.
 
-### How cached page support works
+### How Cached Page Support Works
 
 With **Cached page support** turned on, which is the default, every page carries a small script. On a cached page it asks your site what to do for this visitor, then redirects them, shows the popup, or does nothing. The answer is remembered, so a visitor that no rule applies to is not checked again on every page. Visitors on uncached pages are still redirected instantly by the server. Popups and country-specific content are never stored in the cache, so one visitor's popup is never shown to another.
 
-### Hide cached pages until the location is checked
+### Hide Cached Pages Until the Location Is Checked
 
 Optional. It keeps the page hidden while the script checks the visitor's location, so visitors who are about to be redirected do not glimpse your site first. Only the first page of a visit is affected, and never for longer than the time you set, from 200 to 3000 milliseconds (1000 by default).
 
-### Keep country and IP blocking effective on cached sites
+### Keep Country and IP Blocking Effective on Cached Sites
 
 A blocked visitor who is served a cached copy of a page is not blocked. While country or IP blocking rules are active, this setting stops public pages from being cached, so there is never a copy to serve. It is on by default. Turn it off only if you enforce blocking at your CDN instead, for example with a Cloudflare WAF rule.
 
 Sites that already had blocking rules when they updated to version 1.3.0 keep their caching as it was, and see a notice with a one-click button to turn the protection on.
 
-### Clear the page cache when settings change
+### Clear the Page Cache When Settings Change
 
 When you save the settings, the plugin clears the cache of the supported cache plugins, so pages cached before the change do not keep the old behavior. Clear any CDN cache yourself.
 
-### Script optimization plugins
+### Script Optimization Plugins
 
 The cached page script is marked so that optimization features leave it alone, including WP Rocket's delayed JavaScript, Cloudflare Rocket Loader, LiteSpeed Cache, Jetpack Boost and WP Meteor. If you use another optimization plugin, exclude `ipgeo-gate.js` from its delay, defer and combine settings.
 
-### Location lookups and API credits
+### Location Lookups and API Credits
 
 - A lookup costs 1 API credit, or 3 with **Include security data** turned on. Turn it off under **Plan Type** if you do not use the proxy, VPN or Tor fields.
 - Each visitor's location is looked up once and cached for 24 hours per IP address by default. A longer cache time, set with the `ipgeo_cache_ttl` filter, helps returning visitors, but every new visitor still needs one lookup. If credits rise faster than your visitor count, see [why credits can run ahead of visitors](https://ipgeolocation.io/help/api-credits-rising-faster-than-visitors).
@@ -422,7 +422,7 @@ The cached page script is marked so that optimization features leave it alone, i
 - If the API key is invalid or your limit is reached, lookups pause for five minutes instead of failing on every page view, and the [API status](#check-the-api-status) shows the error.
 - IP rules are a local check and use no credits.
 
-## Geo redirects and SEO
+## Geo Redirects and SEO
 
 Location-based redirects can hurt search rankings when they are set up badly. These practices keep your country pages visible, and match Google's advice for sites with country versions:
 
@@ -432,9 +432,9 @@ Location-based redirects can hurt search rankings when they are set up badly. Th
 - **Add hreflang tags.** Tell search engines which country or language each version is for with `hreflang` tags, usually through your SEO plugin.
 - **Prefer shortcodes for small changes.** If only a banner, a price or a notice changes, [geo-targeted content shortcodes](#geo-targeted-content-with-shortcodes) keep one address and one indexed version of the page.
 
-## Test and troubleshoot
+## Test and Troubleshoot
 
-### Test a visitor from any country
+### Test a Visitor from Any Country
 
 At the bottom of the settings page, **Test a visitor** shows what a visitor from any country or IP address would see on any page of your site: redirected, shown a popup, or not redirected, with the rule that matched and the reason. It also shows whether country or IP access control would block them.
 
@@ -442,7 +442,7 @@ At the bottom of the settings page, **Test a visitor** shows what a visitor from
 
 Log out first, because logged-in users are never redirected. Then use a private browser window, and open a new one each time you change location, because the plugin remembers visitors. You can also add `?geo_reset=1` to the address to clear everything the plugin remembers about you.
 
-### See why a visitor was or was not redirected
+### See Why a Visitor Was or Was Not Redirected
 
 Add this line to `wp-config.php`:
 
@@ -470,7 +470,7 @@ Every page then carries an `X-IPGeo-Decision` response header with the decision,
 | `no_country` | The location lookup failed, so nothing was changed |
 | `invalid_target` | The rule's redirect URL is not usable |
 
-### Nothing is being redirected
+### Nothing Is Being Redirected
 
 Work through these in order, or use [Test a visitor](#test-a-visitor-from-any-country) to see the reason directly:
 
@@ -480,43 +480,43 @@ Work through these in order, or use [Test a visitor](#test-a-visitor-from-any-co
 4. The page is covered by a [page exclusion](#page-exclusions), or is one of the [pages that are never redirected](#pages-that-are-never-redirected).
 5. Your site uses page caching and an optimization plugin delays the plugin's script. See [script optimization plugins](#script-optimization-plugins).
 
-### Visitors are redirected only once
+### Visitors Are Redirected Only Once
 
 Before version 1.4.0, the plugin always left a redirected visitor alone for an hour, and sites that update keep that behavior. Set [how often visitors are redirected](#how-often-visitors-are-redirected) to every visit.
 
-### A marker appears in the address after a redirect
+### A Marker Appears in the Address after a Redirect
 
 That is `?ipgeo_from=1`, the [redirect loop protection between your sites](#redirect-loop-protection-between-your-sites). Install this plugin on the other site to have it removed automatically, or switch the marker off if the other site does not use the plugin.
 
-### Visitors see the site briefly before the redirect
+### Visitors See the Site Briefly before the Redirect
 
 On a cached page the redirect happens as the page starts to load. Turn on [hide cached pages until the location is checked](#hide-cached-pages-until-the-location-is-checked).
 
-### The page keeps reloading
+### The Page Keeps Reloading
 
 The plugin never redirects a page to itself, and the [loop protection marker](#redirect-loop-protection-between-your-sites) stops two sites from sending a visitor back and forth. If a page still reloads, check that no other rule sends visitors from the destination back again, and that the marker is switched on when both sites run the plugin.
 
-### Everyone is blocked after I saved an IP rule
+### Everyone Is Blocked After I Saved an IP Rule
 
 Check that the IP address shown at the top of the IP section is really yours. If it is not, your site is behind a proxy or CDN and every visitor looks like the same IP address, so one rule catches all of them. Fix the detection mode under [advanced settings](#advanced-settings). To get back in meanwhile, add `define( 'IPGEO_DISABLE_IP_ACCESS', true );` to `wp-config.php`.
 
-### My contact form or checkout stopped working
+### My Contact Form or Checkout Stopped Working
 
 Turn off `admin-ajax.php` under **Also apply the login rule to**. Many forms, shop features and page builders use that file, so applying a login rule to it blocks ordinary visitors.
 
-### Search engine crawlers are being blocked
+### Search Engine Crawlers Are Being Blocked
 
 Verified crawlers pass [country access control](#search-engine-crawlers-and-link-previews), but IP rules apply to everyone, because any browser can claim to be a crawler. If an IP rule is catching a crawler you want, add its IP ranges to the [safe list](#safe-list).
 
-### A shortcode prints nothing
+### A Shortcode Prints Nothing
 
-`[ipgeo ...]` returns an empty string when no location data is available: a missing or invalid key, or a field your plan does not include. Check the [API status](#check-the-api-status). `is_proxy`, `is_tor`, `is_anonymous`, `is_cloud_provider`, `cloud_provider` and `threat_score` need a Paid plan with **Include security data** turned on.
+`[ipgeo ...]` returns an empty string when no location data is available: a missing or invalid key, or a field your plan does not include. Check the [API status](#check-the-api-status). `is_proxy`, `is_tor`, `is_anonymous`, `is_cloud_provider`, `cloud_provider` and `threat_score` need a paid plan with **Include security data** turned on.
 
-### My blocked or allowed countries disappeared after saving
+### My Blocked or Allowed Countries Disappeared after Saving
 
 Before version 1.5.0, the first save of [country access control](#country-access-control) discarded the country list. Update the plugin, enter the countries again and save.
 
-## For developers
+## For Developers
 
 | Hook | Type | Use |
 | --- | --- | --- |
@@ -607,84 +607,84 @@ Before version 1.5.0, the first save of [country access control](#country-access
 
 - Initial public release with country redirects, popup support, country allow and block rules, conditional shortcodes, bot detection and caching
 
-## Frequently asked questions
+## Frequently Asked Questions
 
 <details>
-<summary><strong>Can I redirect WordPress visitors to another domain by country?</strong></summary>
+<summary><strong>Can I Redirect WordPress Visitors to Another Domain by Country?</strong></summary>
 Yes. Since version 1.3.0 a redirect URL can be a full address on another site, such as `https://gr.example.com/`, as well as a path on your own site. See [redirect rule settings](#redirect-rule-settings).
 </details>
 
 <details>
-<summary><strong>How often is the same visitor redirected?</strong></summary>
+<summary><strong>How Often Is the Same Visitor Redirected?</strong></summary>
 You choose: every visit, once per browser session, once per hour or once per day, for the whole site and for each rule. See [how often visitors are redirected](#how-often-visitors-are-redirected).
 </details>
 
 <details>
-<summary><strong>Does the plugin work with WP Rocket, LiteSpeed Cache and other caching plugins?</strong></summary>
+<summary><strong>Does the Plugin Work with WP Rocket, LiteSpeed Cache and Other Caching Plugins?</strong></summary>
 Yes. Redirects, popups, conditional content and blocking all work on cached pages, and the plugin clears the cache of supported cache plugins when you save its settings. See [how cached page support works](#how-cached-page-support-works).
 </details>
 
 <details>
-<summary><strong>Why does ?ipgeo_from=1 appear in the address after a redirect?</strong></summary>
+<summary><strong>Why Does ?ipgeo_from=1 Appear in the Address after a Redirect?</strong></summary>
 It stops two sites that both run this plugin from sending a visitor back and forth, and the plugin on the receiving site removes it from the address bar. If the other site does not run the plugin, you can switch it off. See [redirect loop protection between your sites](#redirect-loop-protection-between-your-sites).
 </details>
 
 <details>
-<summary><strong>How can visitors choose to stay on my site?</strong></summary>
+<summary><strong>How Can Visitors Choose to Stay on My Site?</strong></summary>
 Link to your site with `?geo_bypass=1`, for example from a "Visit our international store" link, or let them answer "No" to a popup. Either way they stay for 30 days. See [letting visitors choose to stay](#let-visitors-choose-to-stay-on-your-site).
 </details>
 
 <details>
-<summary><strong>Can one redirect rule cover several countries?</strong></summary>
+<summary><strong>Can One Redirect Rule Cover Several Countries?</strong></summary>
 Yes. Enter the country codes separated by commas, for example `GR, CY`.
 </details>
 
 <details>
-<summary><strong>How do I test country redirects with a VPN?</strong></summary>
+<summary><strong>How Do I Test Country Redirects with a VPN?</strong></summary>
 Log out, use a private browser window, and open a new one each time you change location, or add `?geo_reset=1` to the address. The [Test a visitor tool](#test-a-visitor-from-any-country) shows the result for any country without a VPN.
 </details>
 
 <details>
-<summary><strong>Do I need an API key to block IP addresses?</strong></summary>
+<summary><strong>Do I Need an API Key to Block IP Addresses?</strong></summary>
 No. Blocking by IP address is a local check. Only the country features need a key.
 </details>
 
 <details>
-<summary><strong>The plugin shows the wrong IP address for me. Why?</strong></summary>
+<summary><strong>The Plugin Shows the Wrong IP Address for Me. Why?</strong></summary>
 Your site is behind a CDN or proxy, which replaces the IP address your server sees. Open [advanced settings](#advanced-settings), choose the option that matches your setup, save, then check the IP address again.
 </details>
 
 <details>
-<summary><strong>I locked myself out of my login page. How do I get back in?</strong></summary>
+<summary><strong>I Locked Myself Out of My Login Page. How Do I Get Back In?</strong></summary>
 Add `define( 'IPGEO_DISABLE_IP_ACCESS', true );` to your `wp-config.php`, log in, fix the rule, then remove the line.
 </details>
 
 <details>
-<summary><strong>Are logged-in users affected?</strong></summary>
+<summary><strong>Are Logged-In Users Affected?</strong></summary>
 Logged-in users are never redirected, and administrators are never blocked by country. By default administrators are not blocked by IP rules either, which you can change under [advanced settings](#advanced-settings).
 </details>
 
 <details>
-<summary><strong>Does the plugin work with Cloudflare?</strong></summary>
+<summary><strong>Does the Plugin Work with Cloudflare?</strong></summary>
 Yes. Choose the Cloudflare option under [advanced settings](#advanced-settings), so visitor IP addresses are read correctly. The plugin only trusts Cloudflare's headers when the request genuinely came from a Cloudflare server, and its cached page support works with Cloudflare's page cache.
 </details>
 
 <details>
-<summary><strong>What happens if my API key is missing or wrong?</strong></summary>
+<summary><strong>What Happens If My API Key Is Missing or Wrong?</strong></summary>
 Country redirects, country access control and the shortcodes stop working, because the plugin cannot determine a visitor's location, so visitors see your default content. The [API status](#check-the-api-status) on the settings page shows the problem. IP rules keep working.
 </details>
 
 <details>
-<summary><strong>Can I detect VPN, proxy or Tor users?</strong></summary>
-Yes, on a Paid plan with **Include security data** turned on under **Plan Type**. Use `is_proxy`, `is_tor`, `is_anonymous`, `is_cloud_provider` or `cloud_provider` in the display or the conditional shortcodes.
+<summary><strong>Can I Detect VPN, Proxy or Tor Users?</strong></summary>
+Yes, on a paid plan with **Include security data** turned on under **Plan Type**. Use `is_proxy`, `is_tor`, `is_anonymous`, `is_cloud_provider` or `cloud_provider` in the display or the conditional shortcodes.
 </details>
 
 <details>
-<summary><strong>How can I lower the API credits the plugin uses?</strong></summary>
+<summary><strong>How Can I Lower the API Credits the Plugin Uses?</strong></summary>
 If you only need location, turn off **Include security data** under **Plan Type**, so each lookup costs 1 credit instead of 3. Lookups are cached per IP address, private IP addresses are never sent to the API, and visitors blocked by IP rules are stopped before any lookup.
 </details>
 
 <details>
-<summary><strong>Will geo redirects hurt my SEO?</strong></summary>
+<summary><strong>Will Geo Redirects Hurt My SEO?</strong></summary>
 Not when set up well. Search engine crawlers are never redirected, so every country version can be indexed. Use 302 redirects, let visitors choose their version, and add hreflang tags. See [geo redirects and SEO](#geo-redirects-and-seo).
 </details>

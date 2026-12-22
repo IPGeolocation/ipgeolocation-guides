@@ -15,14 +15,14 @@ DuckDB runs inside your process, and the databases are local files, so analysis 
 
 ---
 
-## Two ways to query a database
+## Two Ways to Query a Database
 
 | Function | Kind | Use it to |
 | --- | --- | --- |
 | `mmdb_record(file, ip, key)` | Scalar | Add data for the address in each row of your own table or file. |
 | `read_mmdb(file)` | Table | Read the database itself, one row per network, to filter, count, or export it. |
 
-## Questions you can answer
+## Questions You Can Answer
 
 - **Where do our sign-in attempts come from?** Group a login log by country and network owner.
 - **How much of our traffic is anonymized?** Count requests from VPN, proxy, and Tor addresses, per day or per endpoint.
@@ -32,7 +32,7 @@ DuckDB runs inside your process, and the databases are local files, so analysis 
 
 ---
 
-## About DuckDB and the extension
+## About DuckDB and the Extension
 
 [DuckDB](https://duckdb.org/) is an in-process analytical database. It reads CSV, Parquet and JSON files directly, runs in a command-line shell or inside Python, R, Java, and other languages, and needs no server.
 
@@ -40,7 +40,7 @@ The IPGeolocation.io lookups come from the open-source community extension named
 
 ---
 
-## How a lookup comes back
+## How a Lookup Comes Back
 
 `mmdb_record` returns one top-level key of the record, wrapped in a JSON object. These are real results for `37.120.202.92`:
 
@@ -64,11 +64,11 @@ DuckDB's `->>` operator reads a value out of that JSON as text. `mmdb_record(...
 
 ---
 
-## Quick start
+## Quick Start
 
 Enrich a six-line access log in the DuckDB shell.
 
-### Step 1: Lay out the files
+### Step 1: Lay Out the Files
 
 Create a working folder with the three MMDB files in a `databases` subfolder:
 
@@ -80,7 +80,7 @@ databases/
 access_log.csv
 ```
 
-### Step 2: Create a sample log
+### Step 2: Create a Sample Log
 
 Save this as `access_log.csv`:
 
@@ -94,7 +94,7 @@ ts,client_ip,method,path,status
 2026-10-06 10:16:21,203.0.113.10,GET,/,200
 ```
 
-### Step 3: Run the query
+### Step 3: Run the Query
 
 Start `duckdb` in the working folder and run:
 
@@ -119,7 +119,7 @@ FROM read_csv('access_log.csv')
 ORDER BY threat_score DESC NULLS LAST;
 ```
 
-### Step 4: Read the result
+### Step 4: Read the Result
 
 ```text
 ┌───────────────┬──────────┬─────────┬─────────────┬───────────┬──────────────┬─────────────────────┐
@@ -150,7 +150,7 @@ This direct form is fine for small files. For large ones, use the pattern in "[E
 | `mmdb_record` | Database file, IP address, top-level key | The key and its value as JSON text, or `NULL` |
 | `read_mmdb` | Database file; optional `network := 'CIDR'` | A table with `network` and `record` (the full record as JSON text) |
 
-### What `mmdb_record` returns
+### What `mmdb_record` Returns
 
 | Situation | Result |
 | --- | --- |
@@ -160,7 +160,7 @@ This direct form is fine for small files. For large ones, use the pattern in "[E
 | The IP argument is `NULL`, empty, a list such as `203.0.113.7, 10.0.0.1`, or has a port | `NULL` |
 | The file cannot be found | `Invalid Input Error: FileNotFound` |
 
-### Reading values out of the JSON
+### Reading Values Out of the JSON
 
 | Need | Expression |
 | --- | --- |
@@ -173,7 +173,7 @@ This direct form is fine for small files. For large ones, use the pattern in "[E
 
 Names are stored in several languages. Change `en` in a path to `cs`, `de`, `es`, `fa`, `fr`, `it`, `ja`, `ko`, `pt`, `ru` or `zh`; a name without a translation is an empty string.
 
-### An expression for each database
+### An Expression for Each Database
 
 Here `f` is the database file and `ip` the address column:
 
@@ -197,7 +197,7 @@ In the IP to ISP Database, the AS number is a top-level key of its own (`mmdb_re
 
 The [IP Security Database documentation](https://ipgeolocation.io/documentation/ip-security-database.html) describes every security key, including the [residential proxy](https://ipgeolocation.io/residential-proxy-database.html) and relay flags and the confidence scores.
 
-### Reusable macros
+### Reusable Macros
 
 Macros keep long queries readable. Define them once per session, or put them in a file and load it with `.read`:
 
@@ -230,7 +230,7 @@ Relative file paths resolve from the folder DuckDB runs in. In scripts and sched
 
 ## Recipes
 
-### Enrich a large log file
+### Enrich a Large Log File
 
 Logs repeat the same addresses many times. Look each distinct address up once, store the results in a table, and join them back. This uses the macros above:
 
@@ -256,7 +256,7 @@ The `LEFT JOIN` keeps rows whose address has no record. Swap `read_parquet` for 
 > [!IMPORTANT]
 > In testing with extension v0.10.0, calling `mmdb_record` on every row of a large file read directly with `read_csv` or `read_parquet` sometimes ended the DuckDB process with a segmentation fault. The distinct-addresses pattern above never crashed in repeated runs, with up to 747,071 distinct addresses. Use it for anything bigger than a quick check.
 
-### Summarize traffic by country
+### Summarize Traffic by Country
 
 Once the data is enriched, ordinary SQL answers the questions:
 
@@ -271,7 +271,7 @@ ORDER BY requests DESC
 LIMIT 10;
 ```
 
-### Scan a whole database
+### Scan a Whole Database
 
 `read_mmdb` returns one row per network, with the full record as JSON in the `record` column.
 
@@ -327,7 +327,7 @@ With the quick start files, it prints `37.120.202.92 US`, `5.45.96.188 DE` and s
 
 ---
 
-## Keeping the databases up to date
+## Keeping the Databases Up to Date
 
 Depending on your plan, IPGeolocation.io publishes new releases every day or every week. DuckDB needs no reload: in testing, the next query after a file was replaced already returned the new data, even in the same session.
 
@@ -392,32 +392,32 @@ mmdbio read --db databases/db-ip-location.mmdb --ip 37.120.202.92
 ## FAQ
 
 <details>
-<summary><strong>Does DuckDB need a server to do this?</strong></summary>
+<summary><strong>Does DuckDB Need a Server to Do This?</strong></summary>
 No. DuckDB runs inside the shell or your program, and the databases are ordinary files next to it.
 </details>
 
 <details>
-<summary><strong>Do the addresses in my data leave my machine?</strong></summary>
+<summary><strong>Do the Addresses in My Data Leave My Machine?</strong></summary>
 No. Lookups read the local MMDB files. The only network access is the one-time extension download from DuckDB's community repository, which does not include your data.
 </details>
 
 <details>
-<summary><strong>Which IPGeolocation.io databases can I query?</strong></summary>
+<summary><strong>Which IPGeolocation.io Databases Can I Query?</strong></summary>
 All IP databases in their MMDB edition, and combined databases too. [An expression for each database](#an-expression-for-each-database) above has a starting point for each.
 </details>
 
 <details>
-<summary><strong>Can my data contain IPv6 addresses?</strong></summary>
+<summary><strong>Can My Data Contain IPv6 Addresses?</strong></summary>
 Yes. The quick start includes one, and the databases cover IPv6 alongside IPv4.
 </details>
 
 <details>
-<summary><strong>Can I list every network with a given property?</strong></summary>
+<summary><strong>Can I List Every Network with a Given Property?</strong></summary>
 Yes. `read_mmdb` turns a database into a table, so a `WHERE` clause can find, for example, every Tor exit network.
 </details>
 
 <details>
-<summary><strong>Do I need to restart anything after a database update?</strong></summary>
+<summary><strong>Do I Need to Restart Anything after a Database Update?</strong></summary>
 No. The next query reads the new file. Rebuild any tables or files you enriched earlier.
 </details>
 

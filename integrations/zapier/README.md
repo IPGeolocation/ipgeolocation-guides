@@ -28,26 +28,26 @@ The integration includes **12 actions**, grouped into 6 core categories:
 
 ## API Key & Connection Setup
 
-To use IPGeolocation.io with **Zapier**, you need a valid **API Key**. Follow these steps carefully:
+To use IPGeolocation.io with **Zapier**, you need a valid **API key**. Follow these steps carefully:
 
-### Create or log in to your IPGeolocation.io account
+### Create or Log In to Your IPGeolocation.io Account
 
 - Go to [IPGeolocation.io](https://ipgeolocation.io/).
 - If you don’t have an account, click [**Sign Up**](https://app.ipgeolocation.io/signup) and complete the registration.
 - If you already have an account, click [**Sign in**](https://app.ipgeolocation.io/login) and enter your credentials.
 
-### Obtain your API Key
+### Obtain Your API Key
 
 - After logging in, go to your [dashboard](https://app.ipgeolocation.io/dashboard).
-- Copy your **API Key** — you’ll need it to connect Zapier with IPGeolocation.io.
+- Copy your **API key**. You’ll need it to connect Zapier with IPGeolocation.io.
 
-### Open Zapier and create a zap
+### Open Zapier and Create a Zap
 
 - Go to [zapier.com](https://www.zapier.com/) and log in.
 - Click **Create a new zap** from your dashboard.
 - You will see the Zap editor, where you add a trigger and the action steps that run after it.
 
-### Add an IPGeolocation.io action
+### Add an IPGeolocation.io Action
 
 - In the Zap editor, add an **Action** step.
 - Search for **IPGeolocation.io** and select the app.
@@ -55,30 +55,30 @@ To use IPGeolocation.io with **Zapier**, you need a valid **API Key**. Follow th
 
 ![Adding IPGeolocation.io to a Zap in Zapier](https://static.ipgeolocation.io/web-assets/images/integrations/zapier/add-ipgeolocation.png)
 
-### Set up the connection
+### Set Up the Connection
 
 - In the **Account** field, sign in or select your connected IPGeolocation.io account.
-- Paste the **API Key** you copied earlier into the required field.
+- Paste the **API key** you copied earlier into the required field.
 - Click **Yes, Continue to IPGeolocation.io** to authenticate the connection.
 
 ![API key connection setup in Zapier](https://static.ipgeolocation.io/web-assets/images/integrations/zapier/setup-connection.png)
 
-### Test the connection
+### Test the Connection
 
-- Zapier will attempt to connect using your API Key.
+- Zapier will attempt to connect using your API key.
 - If successful, the popup will close and you may proceed with the actions.
-- If there’s an error, double-check your API Key and make sure it’s active and valid for the plan you’re using.
+- If there’s an error, double-check your API key and make sure it’s active and valid for the plan you’re using.
 
 ![Connection test in Zapier](https://static.ipgeolocation.io/web-assets/images/integrations/zapier/test-connection.png)
 
-### Use your connection
+### Use Your Connection
 
-- Once connected, this API Key is available for **all IPGeolocation.io actions** in your Zaps.
+- Once connected, this API key is available for **all IPGeolocation.io actions** in your Zaps.
 - You can now use it to perform actions like **Find Geolocation Information**, **Find User Agent**, or **Find** **Bulk IP Geolocation**, depending on your API plan.
 
 ---
 
-## Actions Availability across our Plans
+## Actions Availability across Our Plans
 
 We offer a **free Developer plan** and **paid plans**.
 

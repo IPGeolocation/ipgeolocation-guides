@@ -17,7 +17,7 @@ The lookups run against files on your own machine. There are no API calls and no
 
 ---
 
-## Why use IPGeolocation.io databases with Fluent Bit
+## Why Use IPGeolocation.io Databases with Fluent Bit
 
 - **Location and security in one pass.** Country and city sit next to VPN, proxy, residential proxy, Tor, relay and bot flags and a threat score in the same record.
 - **Every IP database works.** Geolocation, security, ASN, company, ISP, abuse contact, hosting and residential proxy data all come in MMDB format and use the same filter. IP WHOIS works too once you request it in MMDB format; its standard download is NDJSON.
@@ -26,17 +26,17 @@ The lookups run against files on your own machine. There are no API calls and no
 - **Fresh data without downtime.** Databases are updated daily or weekly, depending on your plan, and Fluent Bit can load a new file without a restart.
 - **Private and predictable.** Lookups happen locally. IP addresses in your logs never leave your network, and there is no per-request cost.
 
-## Common use cases
+## Common Use Cases
 
 - **Security monitoring.** Flag logins and API calls from VPNs, proxies and Tor, and send them to your SIEM.
-- **Fraud and abuse prevention.** Spot sign-ups and checkouts from anonymizing networks or hosting providers.
+- **Fraud and abuse prevention.** Spot signups and checkouts from anonymizing networks or hosting providers.
 - **Traffic analytics.** Chart requests by country, region and city in Grafana, Kibana or OpenSearch Dashboards.
 - **Incident response.** See which network an attacking address belongs to, and who to contact about it.
 - **Compliance reporting.** Show where your traffic comes from, using data that never leaves your infrastructure.
 
 ---
 
-## What is Fluent Bit?
+## What Is Fluent Bit?
 
 [Fluent Bit](https://fluentbit.io) is a lightweight, open source log and metrics processor and forwarder, and a graduated project of the Cloud Native Computing Foundation. It collects data from files, containers, systemd and network inputs, transforms it with filters, and sends it to destinations such as Elasticsearch, OpenSearch, Grafana Loki, Splunk, Kafka and Amazon S3. It often runs as a DaemonSet in Kubernetes or as an agent on each server.
 
@@ -44,7 +44,7 @@ The lookups run against files on your own machine. There are no API calls and no
 
 ---
 
-## How it works
+## How It Works
 
 1. When Fluent Bit starts, each `geoip2` filter opens one MMDB file.
 2. For each record that matches the filter, it reads the IP address from the field named in `lookup_key`.
@@ -53,7 +53,7 @@ The lookups run against files on your own machine. There are no API calls and no
 
 Each filter reads one file, so you add one `geoip2` filter per database file.
 
-### What is a path?
+### What Is a Path?
 
 An MMDB file stores a nested record for each IP range. A path names one value inside that record, with a dot between each level. Here is part of the record for `37.120.202.92` in the IP Geolocation Database:
 
@@ -100,11 +100,11 @@ The path `location.country.code2` leads to `"US"`, and `location.city.name.en` l
 
 ---
 
-## Quick start
+## Quick Start
 
 This walkthrough runs Fluent Bit in Docker with a test record, so you can see the enrichment working in a few minutes. It uses the IP Geolocation, IP Security and IP to ASN databases.
 
-### Step 1: Put the databases in a folder
+### Step 1: Put the Databases in a Folder
 
 Download the MMDB files from your account and place them in a folder named `databases`:
 
@@ -115,7 +115,7 @@ databases/
 └── db-ip-security.mmdb
 ```
 
-### Step 2: Create the configuration
+### Step 2: Create the Configuration
 
 Save this as `fluent-bit.yaml` next to the `databases` folder. It creates one test record and adds location, security and ASN data to it:
 
@@ -179,7 +179,7 @@ docker run --rm \
   fluent/fluent-bit:5.1.3 -c /fluent-bit/etc/fluent-bit.yaml
 ```
 
-### Step 4: Check the output
+### Step 4: Check the Output
 
 Fluent Bit prints one JSON line per record. Here it is formatted for readability:
 
@@ -212,9 +212,9 @@ Once this works, replace the `dummy` input and `stdout` output with your real in
 
 ---
 
-## Configuration reference
+## Configuration Reference
 
-### Filter settings
+### Filter Settings
 
 | Setting | What it does |
 | --- | --- |
@@ -224,7 +224,7 @@ Once this works, replace the `dummy` input and `stdout` output with your real in
 | `lookup_key` | The record field that holds the IP address. |
 | `record` | One rule per new key. A filter can have as many rules as you need. |
 
-### Record rules
+### Record Rules
 
 Each `record` rule has three parts:
 
@@ -234,7 +234,7 @@ Each `record` rule has three parts:
 
 For example, `country_code remote_addr %{location.country.code2}` reads the IP from `remote_addr`, looks up `location.country.code2`, and stores the result in a new key named `country_code`. The field in the rule is normally the same as `lookup_key`.
 
-### Paths in each database
+### Paths in Each Database
 
 Every IPGeolocation.io IP database works with the filter. Each one stores its values under its own paths, and location data uses the same paths in every database that includes it.
 
@@ -261,7 +261,7 @@ Two details to watch with ISP data:
 
 ISP and ASN fields describe different things. See [how an ISP differs from an ASN](https://ipgeolocation.io/guides/what-is-an-isp-and-how-is-it-different-from-an-asn).
 
-### More security fields
+### More Security Fields
 
 The IP Security Database has more fields than the quick start uses. Add any of these to the security filter in the same way:
 
@@ -279,7 +279,7 @@ The IP Security Database has more fields than the quick start uses. Add any of t
 
 See the [field reference](https://github.com/IPGeolocation/ipgeolocation-guides/blob/main/integrations/mmdb-field-reference/README.md) for every path, and the [IP Security Database documentation](https://ipgeolocation.io/documentation/ip-security-database.html) for what each field means.
 
-### Reading a combined database
+### Reading a Combined Database
 
 Some plans deliver several databases in one file, such as location, company and ASN data together. The file keeps each database's paths, so one filter can read all of them:
 
@@ -295,7 +295,7 @@ Some plans deliver several databases in one file, such as location, company and 
         - company remote_addr %{company.name.en}
 ```
 
-### Classic configuration format
+### Classic Configuration Format
 
 If you use the classic `.conf` format, the same filter looks like this:
 
@@ -311,7 +311,7 @@ If you use the classic `.conf` format, the same filter looks like this:
 
 ---
 
-## Enriching a web server access log
+## Enriching a Web Server Access Log
 
 In production, Fluent Bit usually reads a log file. This configuration tails an Nginx access log, parses it with Fluent Bit's built-in `nginx` parser, and enriches each request. The parser puts the client address in a field named `remote`, so that is the `lookup_key`.
 
@@ -374,7 +374,7 @@ If your server sits behind a load balancer or CDN, the first field in the log is
 
 ---
 
-## Routing VPN, proxy and Tor traffic
+## Routing VPN, Proxy and Tor Traffic
 
 Enrichment becomes more useful when you act on it. This example sends records from anonymizing networks to their own destination, such as your SIEM, and leaves the rest of the traffic on its normal path. Add the `rewrite_tag` filter after the security filter:
 
@@ -399,7 +399,7 @@ The flags are strings, so match them with the `^true$` pattern shown above.
 
 ---
 
-## Working with the values
+## Working with the Values
 
 | Value | Type | Example | Notes |
 | --- | --- | --- | --- |
@@ -427,7 +427,7 @@ The flags are strings, so match them with the `^true$` pattern shown above.
 
 ---
 
-## Running in production
+## Running in Production
 
 - **Enrich only what you need.** Set `match` to the tags that carry client IP addresses, and add only the fields your dashboards and alerts use.
 - **Use the real client IP.** Behind a proxy, load balancer or CDN, look up the visitor's address, not the proxy's.
@@ -437,7 +437,7 @@ The flags are strings, so match them with the `^true$` pattern shown above.
 
 ---
 
-## Keeping the databases up to date
+## Keeping the Databases Up to Date
 
 IPGeolocation.io updates the databases daily or weekly, depending on your plan. Fluent Bit opens each file when it starts and keeps reading that copy, so a new file on disk takes effect only after a reload or restart.
 
@@ -514,32 +514,32 @@ mmdbio read --db /usr/local/share/ipgeolocation/db-ip-location.mmdb --ip 37.120.
 ## FAQ
 
 <details>
-<summary><strong>Do I need an API key?</strong></summary>
+<summary><strong>Do I Need an API Key?</strong></summary>
 No. Fluent Bit reads the database files directly. You only need an IPGeolocation.io database plan to download the files.
 </details>
 
 <details>
-<summary><strong>Does Fluent Bit send IP addresses to IPGeolocation.io?</strong></summary>
+<summary><strong>Does Fluent Bit Send IP Addresses to IPGeolocation.io?</strong></summary>
 No. Every lookup happens on your own machine, and nothing is sent over the network.
 </details>
 
 <details>
-<summary><strong>Which IPGeolocation.io databases work with Fluent Bit?</strong></summary>
+<summary><strong>Which IPGeolocation.io Databases Work with Fluent Bit?</strong></summary>
 All IP databases in MMDB format, including combined databases. The [Paths in each database](#paths-in-each-database) table above lists the paths to use with each one.
 </details>
 
 <details>
-<summary><strong>Does it work with IPv6 addresses?</strong></summary>
+<summary><strong>Does It Work with IPv6 Addresses?</strong></summary>
 Yes. Each database covers IPv4 and IPv6, and the filter looks up both.
 </details>
 
 <details>
-<summary><strong>How often are the databases updated?</strong></summary>
+<summary><strong>How Often Are the Databases Updated?</strong></summary>
 Daily or weekly, depending on your plan. Fluent Bit picks up a new file after a reload or restart.
 </details>
 
 <details>
-<summary><strong>Can I use more than one database in the same pipeline?</strong></summary>
+<summary><strong>Can I Use More than One Database in the Same Pipeline?</strong></summary>
 Yes. Add one `geoip2` filter per database file, as in the quick start, or use a combined database and read every value with one filter.
 </details>
 
