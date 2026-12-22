@@ -98,7 +98,7 @@ Four fields, meant to be read together:
 | Field | Type | Meaning |
 |---|---|---|
 | `is_anonymous` | boolean | **The headline answer.** `true` means the connection is anonymized through a VPN or a proxy. It does not say which; the two scores below do. |
-| `confidence_score` | up to 100 | **How much to trust that yes or no.** `100` with `is_anonymous: false` means confidently clean; a low value is weak evidence either way. |
+| `confidence_score` | up to 100 | **How much to trust that yes or no.** `100` with `is_anonymous: false` means no VPN or proxy was found, not that the visitor is safe; a low value is weak evidence either way. |
 | `proxy_score` | 0 to 100 | **Looks like a proxy**, including residential and rotating proxies. |
 | `vpn_score` | 0 to 100 | **Looks like a VPN.** |
 
@@ -394,7 +394,7 @@ Both, where you can. The IP Security API gives broader IP-level context and know
 
 <details>
 <summary><strong>Is <code>confidence_score</code> a risk score?</strong></summary>
-No. It measures certainty about the verdict it sits next to, in either direction: <code>100</code> with <code>is_anonymous: false</code> means confidently clean. Risk lives in <code>proxy_score</code>, <code>vpn_score</code>, and <code>ip_security.threat_score</code>.
+No. It measures certainty about the verdict it sits next to, in either direction: <code>100</code> with <code>is_anonymous: false</code> means no VPN or proxy was found, not that the visitor is safe. Risk lives in <code>proxy_score</code>, <code>vpn_score</code>, and <code>ip_security.threat_score</code>.
 </details>
 
 <details>
