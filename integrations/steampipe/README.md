@@ -6,7 +6,7 @@ Query IP geolocation, threat intelligence, ASN details, and abuse contact data u
 
 ---
 
-## What Is Steampipe?
+## What is Steampipe?
 
 [Steampipe](https://steampipe.io/) is an open-source tool that lets you query cloud, SaaS, and API data using SQL. It acts as a Postgres-compatible query engine and maps external APIs to tables that you can filter, join, and aggregate with standard SQL syntax.
 
@@ -327,7 +327,7 @@ where
 
 ## Query Examples
 
-### Look Up Basic Geolocation for a Single IP
+### Look up basic geolocation for a single IP
 
 ```sql
 select
@@ -346,7 +346,7 @@ where
 
 ---
 
-### Check Whether an IP Is behind a VPN or Proxy
+### Check whether an IP is behind a VPN or proxy
 
 ```sql
 select
@@ -365,7 +365,7 @@ where
 
 ---
 
-### Get the ISP and Network Details for an IP
+### Get the ISP and network details for an IP
 
 ```sql
 select
@@ -383,7 +383,7 @@ where
 
 ---
 
-### Find the Abuse Contact for a Suspicious IP
+### Find the abuse contact for a suspicious IP
 
 ```sql
 select
@@ -400,7 +400,7 @@ where
 
 ---
 
-### Look Up ASN Routing Details
+### Look up ASN routing details
 
 ```sql
 select
@@ -419,7 +419,7 @@ where
 
 ---
 
-### Filter by Country Code
+### Filter by country code
 
 ```sql
 select
@@ -435,7 +435,7 @@ where
 
 ---
 
-### Check High-Risk Signals across Multiple IPs Using a Subquery
+### Check high-risk signals across multiple IPs using a subquery
 
 Steampipe supports querying a list of IPs by using a `UNION ALL` subquery:
 
@@ -642,7 +642,7 @@ The `timezone_name` column returns a valid IANA time zone string that you can pa
 
 The plugin's tables all use `ip` as their key column, which means you can join them to pull data from multiple endpoints in a single query.
 
-### Join Geolocation and Security Data
+### Join geolocation and security data
 
 ```sql
 select
@@ -660,7 +660,7 @@ where
   g.ip = '185.220.101.1';
 ```
 
-### Join Geolocation, Security, and Abuse Data
+### Join geolocation, security, and abuse data
 
 ```sql
 select
@@ -750,41 +750,41 @@ The test suite runs Go unit tests and validates that the tables and columns are 
 ## Frequently Asked Questions
 
 <details>
-<summary><strong>What IP Address Formats Does the Plugin Support?</strong></summary>
+<summary><strong>What IP address formats does the plugin support?</strong></summary>
 The plugin accepts any valid IPv4 address (for example, `8.8.8.8`) or IPv6 address (for example, `2001:4860:4860::8888`). Domain names are not supported directly, so you must resolve the domain to an IP address before querying it.
 </details>
 
 <details>
-<summary><strong>Do I Need a Paid Plan to Use This Plugin?</strong></summary>
+<summary><strong>Do I need a paid plan to use this plugin?</strong></summary>
 No. The free Developer plan gives you 1,000 credits a day, and you can use it in production. For more than 1,000 credits a day or large batch enrichment, use a paid plan.
 </details>
 
 <details>
-<summary><strong>Why Does My Query Return No Rows?</strong></summary>
+<summary><strong>Why does my query return no rows?</strong></summary>
 The most common cause is a missing `WHERE ip = '...'` filter or an incorrectly configured API key. Every table query requires an `ip` filter (`ipgeolocation_asn` also accepts an `asn` filter). Also verify that your API key is configured in `~/.steampipe/config/ipgeolocation.spc` or through the `IPGEOLOCATION_API_KEY` environment variable.
 </details>
 
 <details>
-<summary><strong>Can I Query Multiple IP Addresses in One Statement?</strong></summary>
+<summary><strong>Can I query multiple IP addresses in one statement?</strong></summary>
 Steampipe does not support batch IP lookups directly. To query multiple IPs, combine individual queries with `UNION ALL` or use a script to iterate through a list of IP addresses. Keep your daily API request limits in mind when processing large datasets.
 </details>
 
 <details>
-<summary><strong>Can I Join IPGeolocation.io Data with My Own Database Tables?</strong></summary>
+<summary><strong>Can I join IPGeolocation.io data with my own database tables?</strong></summary>
 Yes. Steampipe provides a PostgreSQL-compatible query engine, allowing you to join IP geolocation data with your own tables or with data from other Steampipe plugins, such as AWS, GCP, or GitHub, using standard SQL.
 </details>
 
 <details>
-<summary><strong>Does This Plugin Support IPv6?</strong></summary>
+<summary><strong>Does this plugin support IPv6?</strong></summary>
 Yes. You can query any valid IPv6 address by specifying it in the `WHERE ip = '...'` clause. Coverage depends on the availability of data for the requested IPv6 prefix in the IPGeolocation.io database.
 </details>
 
 <details>
-<summary><strong>Where Can I Find the Full Table Schema?</strong></summary>
+<summary><strong>Where can I find the full table schema?</strong></summary>
 Complete documentation for all available tables and columns is available in the plugin repository under `docs/tables/` and on Steampipe Hub.
 </details>
 
 <details>
-<summary><strong>How Do I Get an API Key?</strong></summary>
+<summary><strong>How do I get an API key?</strong></summary>
 Create an account through the IPGeolocation.io dashboard and retrieve your API key from your account dashboard. A free plan is available and does not require a credit card.
 </details>

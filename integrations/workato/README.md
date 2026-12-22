@@ -35,7 +35,7 @@ You need a valid IPGeolocation.io API key to use this connector. Follow these st
 
 ---
 
-### Create or Log In to Your IPGeolocation.io Account
+### Create or log in to your IPGeolocation.io account
 
 - Go to [IPGeolocation.io](https://ipgeolocation.io/).
 - New to IPGeolocation.io? Click [Sign Up](https://app.ipgeolocation.io/signup) and complete the registration.
@@ -43,14 +43,14 @@ You need a valid IPGeolocation.io API key to use this connector. Follow these st
 
 ---
 
-### Get Your API Key
+### Get your API key
 
 - Once logged in, open your [dashboard](https://app.ipgeolocation.io/dashboard).
-- Copy your **API key**. You will paste this into Workato in a later step.
+- Copy your **API Key**. You will paste this into Workato in a later step.
 
 ---
 
-### Open Workato and Start a Recipe
+### Open Workato and start a recipe
 
 - Log in to your [Workato](https://www.workato.com/) workspace.
 - Create a new recipe, or open an existing one where you want to add IP intelligence.
@@ -60,17 +60,17 @@ You need a valid IPGeolocation.io API key to use this connector. Follow these st
 
 ---
 
-### Add a New Connection
+### Add a new connection
 
 - On the connection screen, click to add a new connection.
 - Give the connection a name so it is easy to identify if you connect multiple API keys later.
-- Paste the **API key** you copied from your IPGeolocation.io dashboard into the required field.
+- Paste the **API Key** you copied from your IPGeolocation.io dashboard into the required field.
 
 ![Add a new IPGeolocation.io connection in Workato](https://static.ipgeolocation.io/web-assets/images/integrations/workato/add-connection.png)
 
 ---
 
-### Confirm the Connection
+### Confirm the connection
 
 - Click to save and connect.
 - Workato validates the API key against IPGeolocation.io and confirms the connection is active.
@@ -80,7 +80,7 @@ You need a valid IPGeolocation.io API key to use this connector. Follow these st
 
 ---
 
-### Reuse the Connection across Recipes
+### Reuse the connection across recipes
 
 - Any action step that uses IPGeolocation.io in this workspace can reuse the same connection.
 - Configure the action inputs, such as an IP address, IP array, or user agent string, using data pills from earlier steps or static values.
@@ -344,7 +344,7 @@ Returns a collection of parsed user agent objects. See the [User Agent API respo
 
 Most connection issues in Workato come down to one of two causes. Both are easy to fix.
 
-### Invalid Credentials
+### Invalid credentials
 
 If Workato shows an invalid credentials error when you save the connection, the API key was not accepted.
 
@@ -356,7 +356,7 @@ If Workato shows an invalid credentials error when you save the connection, the 
 
 ---
 
-### Paid Action Requested with a Free API Key
+### Paid action requested with a free API key
 
 If a recipe step fails on an action such as Get IP Security, Get Bulk IP Geolocation, or Parse User Agent, and your key is on the free plan, you will see an error stating the action requires a paid plan.
 
@@ -413,32 +413,32 @@ Use **Get IP Geolocation** to identify the customer's location, then use **Find 
 ## Frequently Asked Questions
 
 <details>
-<summary><strong>Is There a Free Way to Try the IPGeolocation.io Workato Integration?</strong></summary>
+<summary><strong>Is there a free way to try the IPGeolocation.io Workato integration?</strong></summary>
 Yes. IPGeolocation.io's free <strong>Developer</strong> plan gives you an API key that works with <strong>Get IP Geolocation</strong>, <strong>Find Timezone Information</strong>, <strong>Convert Timezone</strong>, <strong>Lookup Astronomy Data</strong>, and <strong>Lookup Astronomy Timeseries</strong> in Workato. No credit card is required to start.
 </details>
 
 <details>
-<summary><strong>How Many Actions Does the IPGeolocation.io Workato Connector Include?</strong></summary>
+<summary><strong>How many actions does the IPGeolocation.io Workato connector include?</strong></summary>
 The connector includes <strong>12 actions</strong> across geolocation, IP security, network intelligence, time services, astronomy, and user agent parsing. See the [Actions Reference](#actions-reference) for the complete list.
 </details>
 
 <details>
-<summary><strong>Do I Need to Write Code to Use IPGeolocation.io in a Workato Recipe?</strong></summary>
+<summary><strong>Do I need to write code to use IPGeolocation.io in a Workato recipe?</strong></summary>
 No. Each action is available as a <strong>pre-built step</strong> in the Workato recipe editor. Connect your API key and configure the action inputs using <strong>data pills</strong>. You do not need to make manual API requests or parse JSON responses.
 </details>
 
 <details>
-<summary><strong>Can I Look Up Multiple IP Addresses in a Single Workato Action?</strong></summary>
+<summary><strong>Can I look up multiple IP addresses in a single Workato action?</strong></summary>
 Yes. <strong>Get Bulk IP Geolocation</strong> and <strong>Get Bulk IP Security</strong> accept an array of IP addresses and return a collection of results in a single action. <strong>Parse Bulk User Agents</strong> also accepts multiple user agent strings and returns a collection of parsed results.
 </details>
 
 <details>
-<summary><strong>Why Is My Workato Connection to IPGeolocation.io Failing?</strong></summary>
+<summary><strong>Why is my Workato connection to IPGeolocation.io failing?</strong></summary>
 Check that your <strong>API key is correct and active</strong>. Also check that the action you are using is available on your API plan. Actions that require a <strong>paid</strong> plan will not work with an API key on the <strong>free</strong> plan. See [Troubleshooting Connection Errors](#troubleshooting-connection-errors) for more information.
 </details>
 
 <details>
-<summary><strong>Does the Workato Integration Support Time Zone Conversion?</strong></summary>
+<summary><strong>Does the Workato integration support time zone conversion?</strong></summary>
 Yes. <strong>Find Timezone Information</strong> retrieves time zone data, including the current time and offset, for supported locations. <strong>Convert Timezone</strong> converts a specific date and time using time zone names, locations, coordinates, IATA codes, ICAO codes, or UN/LOCODEs. To convert using an IP address, first look up that IP's IANA time zone with <strong>Find Timezone Information</strong>, then pass the returned zone to <strong>Convert Timezone</strong>. The conversion action itself does not accept an IP-address parameter.
 </details>
 
@@ -446,7 +446,7 @@ Yes. <strong>Find Timezone Information</strong> retrieves time zone data, includ
 
 ## Related Integrations
 
-IPGeolocation.io has more than 40 [integrations](https://ipgeolocation.io/integrations.html) besides Workato. If your stack includes one of these, the same API key works everywhere.
+IPGeolocation.io connects to more than 20 platforms beyond Workato. If your stack includes one of these, the same API key works everywhere.
 
 - [Zapier Integration Documentation](https://ipgeolocation.io/documentation/zapier-integration)
 - [Make Integration Documentation](https://ipgeolocation.io/documentation/make-integration)

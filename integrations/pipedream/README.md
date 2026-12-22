@@ -2,9 +2,9 @@
 
 ## Overview
 
-Automate IP intelligence workflows using IPGeolocation.io's full suite of APIs directly inside [Pipedream](https://pipedream.com/apps/ipgeolocation). No custom HTTP requests, no glue code: just configure an action and go.
+Automate IP intelligence workflows using IPGeolocation.io's full suite of APIs directly inside [Pipedream](https://pipedream.com/apps/ipgeolocation). No custom HTTP requests, no glue code — just configure an action and go.
 
-[IPGeolocation.io](https://ipgeolocation.io) is an enterprise-grade IP intelligence platform used by 700,000+ developers. It provides real-time data on geolocation, security threats, ASN details, time zone, astronomy, abuse contacts, and user-agent parsing, all through a single, fast API with a 99.99% uptime SLA.
+[IPGeolocation.io](https://ipgeolocation.io) is an enterprise-grade IP intelligence platform used by 700,000+ developers. It provides real-time data on geolocation, security threats, ASN details, time zone, astronomy, abuse contacts, and user-agent parsing — all through a single, fast API with a 99.99% uptime SLA.
 
 The Pipedream integration exposes **12 ready-to-use actions** that map directly to IPGeolocation.io's API v3 endpoints. You can drop these actions into any Pipedream workflow to enrich data, detect fraud, personalize experiences, automate security responses, and more.
 
@@ -14,10 +14,10 @@ The Pipedream integration exposes **12 ready-to-use actions** that map directly 
 
 ## Getting Started
 
-### Get Your API Key
+### Get your API key
 
 1. Sign up at [IPGeolocation.io](https://app.ipgeolocation.io/signup). A free plan is available with 1,000 credits a day, reset at 00:00 UTC.
-2. After logging in, copy your **API key** from the dashboard.
+2. After logging in, copy your **API Key** from the dashboard.
 
 ### Connect IPGeolocation.io to Pipedream
 
@@ -33,7 +33,7 @@ The Pipedream integration exposes **12 ready-to-use actions** that map directly 
 
 **4.** Your account is now linked and ready to use across all 12 actions.
 
-### Add an Action
+### Add an action
 
 Select any of the actions listed below, configure the required fields, and deploy your workflow. Each action returns a structured JSON response that can be referenced by downstream steps using Pipedream's `steps` object.
 
@@ -41,7 +41,7 @@ Select any of the actions listed below, configure the required fields, and deplo
 
 ---
 
-## Actions Availability across Our Plans
+## Actions Availability across our Plans
 
 We offer a **free Developer plan** and **paid plans**.
 
@@ -89,7 +89,7 @@ Looks up geolocation data for a single IPv4 or IPv6 address (or domain). Returns
 > [!NOTE]
 > For more information, see [IP Geolocation API Documentation](https://ipgeolocation.io/documentation/ip-location-api.html).
 
-**Example use case:** Enrich a new signup event with the user's country and time zone before writing to your CRM.
+**Example use case:** Enrich a new sign-up event with the user's country and time zone before writing to your CRM.
 
 ```javascript
 // Reference the result in a downstream step
@@ -262,7 +262,7 @@ Looks up time zone data for a location specified by IP address, coordinates, tim
 > [!NOTE]
 > For more information, see [Time Zone API Documentation](https://ipgeolocation.io/documentation/timezone-api.html). 
 
-**Example use case:** Detect a user's local time zone from their IP on signup and pre-fill it in their account preferences.
+**Example use case:** Detect a user's local time zone from their IP on sign-up and pre-fill it in their account preferences.
 
 ---
 
@@ -277,29 +277,29 @@ Converts a date/time from one time zone (or location) to another. Accepts time z
 | Field | API Parameter | Required | Description |
 |-------|--------------|----------|-------------|
 | Time to Convert | `time` | No | Datetime to convert, in `yyyy-MM-dd HH:mm` or `yyyy-MM-dd HH:mm:ss` format. Omit to convert the current time |
-| **Mode 1: Timezone Names** | | | |
+| **Mode 1 — Timezone Names** | | | |
 | From Timezone | `tz_from` | Conditional | Source IANA time zone name (e.g., `America/Argentina/Catamarca`) |
 | To Timezone | `tz_to` | Conditional | Destination IANA time zone name (e.g., `Asia/Kabul`) |
-| **Mode 2: Coordinates** | | | |
+| **Mode 2 — Coordinates** | | | |
 | From Latitude | `lat_from` | Conditional | Source latitude (-90 to 90) |
 | From Longitude | `long_from` | Conditional | Source longitude (-180 to 180) |
 | To Latitude | `lat_to` | Conditional | Destination latitude (-90 to 90) |
 | To Longitude | `long_to` | Conditional | Destination longitude (-180 to 180) |
-| **Mode 3: Location Addresses** | | | |
+| **Mode 3 — Location Addresses** | | | |
 | From Location | `location_from` | Conditional | Source city/address string (e.g., `New York, USA`) |
 | To Location | `location_to` | Conditional | Destination city/address string (e.g., `Lahore, Pakistan`) |
-| **Mode 4: IATA Codes** | | | |
+| **Mode 4 — IATA Codes** | | | |
 | From IATA | `iata_from` | Conditional | Source 3-letter airport IATA code (e.g., `DXB`) |
 | To IATA | `iata_to` | Conditional | Destination 3-letter airport IATA code (e.g., `LHR`) |
-| **Mode 5: ICAO Codes** | | | |
+| **Mode 5 — ICAO Codes** | | | |
 | From ICAO | `icao_from` | Conditional | Source 4-letter airport ICAO code (e.g., `YSSY`) |
 | To ICAO | `icao_to` | Conditional | Destination 4-letter airport ICAO code (e.g., `ZBAA`) |
-| **Mode 6: UN/LOCODEs** | | | |
+| **Mode 6 — UN/LOCODEs** | | | |
 | From LOCODE | `locode_from` | Conditional | Source 5-character UN/LOCODE (e.g., `PKISB`) |
 | To LOCODE | `locode_to` | Conditional | Destination 5-character UN/LOCODE (e.g., `USNYC`) |
 
 > [!NOTE]
-> You must provide exactly one complete mode pair: both the `_from` and `_to` fields for the chosen mode. Providing only one side of a pair (e.g., `tz_from` without `tz_to`) will return a `400 Bad Request` error. For coordinates mode, all four fields (`lat_from`, `long_from`, `lat_to`, `long_to`) are required together.
+> You must provide exactly one complete mode pair — both the `_from` and `_to` fields for the chosen mode. Providing only one side of a pair (e.g., `tz_from` without `tz_to`) will return a `400 Bad Request` error. For coordinates mode, all four fields (`lat_from`, `long_from`, `lat_to`, `long_to`) are required together.
 
 
 
@@ -448,28 +448,28 @@ Every action's JSON response is accessible in downstream steps via `steps.<actio
 
 ## Example Workflows
 
-### Fraud Detection on New Signups
+### Fraud detection on new sign-ups
 
 **Trigger:** New row in database (e.g., Supabase, Airtable)  
 **Steps:**
-1. **Get IP Geolocation**: enrich with country and city
-2. **Get IP Security**: check threat score, proxy/VPN flags
-3. **Conditional branch**: if `threat_score >= 45`, send a Slack alert and flag the record; otherwise continue onboarding
+1. **Get IP Geolocation** — enrich with country and city
+2. **Get IP Security** — check threat score, proxy/VPN flags
+3. **Conditional branch** — if `threat_score >= 45`, send a Slack alert and flag the record; otherwise continue onboarding
 
-### Nightly Log Enrichment
+### Nightly log enrichment
 
 **Trigger:** Schedule (daily at midnight)  
 **Steps:**
 1. Fetch raw IP list from your data warehouse (e.g., BigQuery, Snowflake)
-2. **Get Bulk IP Geolocation**: enrich all IPs with location and ASN
+2. **Get Bulk IP Geolocation** — enrich all IPs with location and ASN
 3. Write enriched records back to the warehouse
 
-### Localized Email Scheduling
+### Localized email scheduling
 
 **Trigger:** New subscriber added to mailing list  
 **Steps:**
-1. **Get Timezone** (by IP): detect subscriber's local time zone
-2. **Convert Timezone**: convert your send time from UTC to local time
+1. **Get Timezone** (by IP) — detect subscriber's local time zone
+2. **Convert Timezone** — convert your send time from UTC to local time
 3. Schedule the email send via your ESP (e.g., Mailchimp, SendGrid)
 
 ---
@@ -488,15 +488,15 @@ Every action's JSON response is accessible in downstream steps via `steps.<actio
 
 ## Troubleshooting
 
-**`401 Unauthorized`**: Your API key is invalid or missing. Re-connect your IPGeolocation.io account in Pipedream's credentials settings and verify the key is active in your [dashboard](https://app.ipgeolocation.io/dashboard).
+**`401 Unauthorized`** — Your API key is invalid or missing. Re-connect your IPGeolocation.io account in Pipedream's credentials settings and verify the key is active in your [dashboard](https://app.ipgeolocation.io/dashboard).
 
-**`429 Too Many Requests`**: Your credits are used up (the free plan's daily limit, or a paid plan's credits with overage off or its cap reached). Upgrade your plan or wait until the next billing cycle. For more information, see [Pricing](https://ipgeolocation.io/pricing.html).
+**`429 Too Many Requests`** — Your credits are used up: the free plan's daily limit, or a paid plan's credits with overage off or its cap reached. Upgrade your plan or wait until the next billing cycle. For more information, see [Pricing](https://ipgeolocation.io/pricing.html).
 
-**`400 Bad Request`**: One or more inputs are invalid. Common causes include: providing only one of Latitude/Longitude, invalid IP address, specifying mismatched selector types in Convert Timezone, or passing an invalid date format (use `YYYY-MM-DD` where specified).
+**`400 Bad Request`** — One or more inputs are invalid. Common causes include: providing only one of Latitude/Longitude, invalid IP address, specifying mismatched selector types in Convert Timezone, or passing an invalid date format (use `YYYY-MM-DD` where specified).
 
-**Bulk limit exceeded**: The Pipedream action validates array size before sending the request. Ensure your input array does not exceed 50,000 entries.
+**Bulk limit exceeded** — The Pipedream action validates array size before sending the request. Ensure your input array does not exceed 50,000 entries.
 
-**Empty or unexpected response fields**: Some fields/modules (e.g., `security`, `hostname`, `abuse`, `user_agent`, `geo_accuracy`, `dma_code` for `Get IP Geolocation` action and `routes`, `peers`, `whois_response`, `downstreams`, `upstreams` for `Get ASN Details` action) are only available on paid plans. Check your plan tier and enable the relevant modules using the **Include Modules** field.
+**Empty or unexpected response fields** — Some fields/modules (e.g., `security`, `hostname`, `abuse`, `user_agent`, `geo_accuracy`, `dma_code` for `Get IP Geolocation` action and `routes`, `peers`, `whois_response`, `downstreams`, `upstreams` for `Get ASN Details` action) are only available on paid plans. Check your plan tier and enable the relevant modules using the **Include Modules** field.
 
 For additional help, contact [support](mailto:support@ipgeolocation.io) or visit the [IPGeolocation.io documentation](https://ipgeolocation.io/documentation.html).
 

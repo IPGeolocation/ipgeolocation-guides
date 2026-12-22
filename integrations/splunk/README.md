@@ -8,7 +8,7 @@ Version 4.2.0 also gives you a **Security Overview dashboard** and four ready-ma
 
 The app ships four custom SPL commands (`ipgeolocation`, `ipgeolocationbatch`, `ipsecurity`, `ipsecuritybatch`) and two lookup methods:
 
-- **API mode** queries the [IPGeolocation.io IP Geolocation API](https://ipgeolocation.io/documentation/ip-location-api.html) and [IP Security API](https://ipgeolocation.io/documentation/ip-security-api.html) over HTTPS. Each lookup uses API credits.
+- **API mode** queries the [IPGeolocation.io IP Location API](https://ipgeolocation.io/documentation/ip-location-api.html) and [IP Security API](https://ipgeolocation.io/documentation/ip-security-api.html) over HTTPS. Each lookup uses API credits.
 - **MMDB mode** reads IPGeolocation.io databases (`.mmdb` files) that the app downloads to your Splunk server. Lookups make no network call and use no API credits. You can use the [IP Geolocation Database](https://ipgeolocation.io/ip-geolocation-database.html), [IP to ASN Database](https://ipgeolocation.io/ip-asn-database.html), [IP to Company Database](https://ipgeolocation.io/ip-company-database.html), [IP Abuse Contact Database](https://ipgeolocation.io/ip-abuse-contact-database.html), [IP Security Database](https://ipgeolocation.io/ip-security-database.html), [Residential Proxy Database](https://ipgeolocation.io/residential-proxy-database.html), [IP to Hosting Database](https://ipgeolocation.io/ip-hosting-database.html) and the combined databases listed in [Database reference](#database-reference).
 
 Both methods are set up on one setup page inside Splunk. No scripting is needed. Get the app from [Splunkbase](https://splunkbase.splunk.com/app/7421).
@@ -58,7 +58,7 @@ Before installing the app, make sure you have the following:
 
 - A running **Splunk Enterprise** or **Splunk Cloud** instance on a version listed in the table above.
 - Use an app release tested for your Splunk version. Run `splunk cmd python3 --version` to check the Python runtime your Splunk instance uses.
-- An active **IPGeolocation.io account**. [Sign up free](https://app.ipgeolocation.io/signup), no credit card required for the free plan.
+- An active **IPGeolocation.io account**. [Sign up free](https://app.ipgeolocation.io/signup) -- no credit card required for the Free plan.
 - For **API mode**: your **API key** from the [IPGeolocation.io dashboard](https://app.ipgeolocation.io). Security data needs a Paid API plan.
 - For **MMDB mode**: a database subscription and the **database key** for each database, from the Databases section of your IPGeolocation.io account.
 
@@ -155,7 +155,7 @@ After the upgrade there is nothing to change: the removed setup fields (Download
 ![Setup page with REST API selected, the API key field and the Paid plan selected](https://static.ipgeolocation.io/web-assets/images/integrations/splunk/setup_api_v420.png)
 
 > [!IMPORTANT]
-> The app requests data based on the plan you choose here, not on your key. If you have a Paid key but choose **Free**, you get free plan data only: no security data, and `ipsecurity` returns nothing. Choose the plan that matches your key.
+> The app requests data based on the plan you choose here, not on your key. If you have a Paid key but choose **Free**, you get Free plan data only: no security data, and `ipsecurity` returns nothing. Choose the plan that matches your key.
 
 ### Proxy Settings
 
@@ -190,7 +190,7 @@ Set **Replicate MMDB on Indexers** to **Yes** to send the database files to your
 > [!NOTE]
 > In a search head cluster, every search head downloads its own copy of each enabled database.
 
-### Switching between API and MMDB
+### Switching Between API and MMDB
 
 When you choose **Fetch Details via REST API** and click **Submit**, the app switches off all database settings and their scheduled downloads. Your downloaded files and database keys are kept. When you switch back to **Use MMDB**, set **Enable** to **Yes** again for each database.
 
@@ -679,7 +679,7 @@ index=_internal source=*ipgeolocation.log
 
 Common log entries include API request counts, MMDB file paths opened, errors during parsing, and API usage stats tracked before and after each command run.
 
-### "Your Subscription Plan Must Be..." Warning
+### "Your subscription plan must be..." Warning
 
 You see a warning like:
 
@@ -687,27 +687,27 @@ You see a warning like:
 Your subscription plan must be 'PAID' to search IP details through `ipsecurity` command.
 ```
 
-**Cause:** In API mode, `ipsecurity` and `ipsecuritybatch` need the paid plan, and so do the `allinfo`, `security`, `abuseContact`, `geoAccuracy`, `dma` and `liveHostname` options. The app checks the **API Subscription Plan** chosen on the setup page, not your key.
+**Cause:** In API mode, `ipsecurity` and `ipsecuritybatch` need the Paid plan, and so do the `allinfo`, `security`, `abuseContact`, `geoAccuracy`, `dma` and `liveHostname` options. The app checks the **API Subscription Plan** chosen on the setup page, not your key.
 
 **Fix:** Log in to [app.ipgeolocation.io](https://app.ipgeolocation.io), confirm your plan and choose the same plan on the setup page. With **Free** chosen, `ipsecurity` passes your events through unchanged.
 
-### "No IP Security, Residential Proxy or IP Hosting Database Is Enabled"
+### "No IP Security, Residential Proxy or IP Hosting database is enabled"
 
 **Cause:** The lookup method is MMDB and you run `ipsecurity` or `ipsecuritybatch`, but none of these databases is enabled.
 
-**Fix:** Enable an IP Security, Residential Proxy or IP Hosting database on the setup page and download it (see [Database Downloads](#database-downloads)), or switch to API mode with a paid plan.
+**Fix:** Enable an IP Security, Residential Proxy or IP Hosting database on the setup page and download it (see [Database Downloads](#database-downloads)), or switch to API mode with a Paid plan.
 
-### "Only Admins Can Update the Databases."
+### "Only admins can update the databases."
 
 **Cause:** `refreshsinglemmdb` and the Force Refresh page need the Splunk **admin** role.
 
 **Fix:** Run the refresh as an admin, or let the scheduled downloads update the databases.
 
-### Security Overview Shows Everything under "No security data"
+### Security Overview Shows Everything Under "No security data"
 
 **Cause:** There is no security data: the API plan on the setup page is **Free**, or in MMDB mode no database with IP Security is enabled.
 
-**Fix:** Choose the paid plan (with a Paid key), or enable and download an IP Security database.
+**Fix:** Choose the Paid plan (with a Paid key), or enable and download an IP Security database.
 
 ### Security Overview or Security Searches Show No Results
 
