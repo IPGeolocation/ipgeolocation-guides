@@ -549,7 +549,7 @@ Before version 1.5.0, the first save of [country access control](#country-access
 
 ### 1.5.0
 
-- New: an Include security data setting for Paid plans. Turn it off to fetch location data only and use fewer API credits per lookup. Sites updating from 1.4.0 keep it on until they change it
+- New: an Include security data setting for paid plans. Turn it off to fetch location data only and use fewer API credits per lookup. Sites updating from 1.4.0 keep it on until they change it
 - New: `ipgeo_api_args` filter to change the query sent to the location API
 - Fixed: the first time Country access control was saved, its country list was discarded
 - Cached location lookups are kept when you update

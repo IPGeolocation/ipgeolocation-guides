@@ -280,12 +280,12 @@ No. All five transforms are registered against IPv4 entities only. IPv6 support 
 
 <details>
 <summary><strong>Can I Run Transforms in Bulk across Multiple IPs?</strong></summary>
-Yes. Select multiple IPv4 entities in your graph, right-click, and run the transform — Maltego will execute it against each selected entity. Be mindful of your plan's credit quota when running bulk enrichment; using up the quota mid-run will cause remaining transforms to return empty results silently.
+Yes. Select multiple IPv4 entities in your graph, right-click, and run the transform. Maltego will execute it against each selected entity. Be mindful of your plan's credit quota when running bulk enrichment; using up the quota mid-run will cause remaining transforms to return empty results silently.
 </details>
 
 <details>
 <summary><strong>Why Does IP to Threat Profile Return a Score of 0?</strong></summary>
-A score of 0 means no threat signals were detected for that IP at the time of the query. It does not mean the IP is definitively safe — it means it has no current reputation data. Treat low-score IPs with unknown ISPs or unusual geographic locations with appropriate caution regardless.
+A score of 0 means no threat signals were detected for that IP at the time of the query. It does not mean the IP is definitively safe; it means it has no current reputation data. Treat low-score IPs with unknown ISPs or unusual geographic locations with appropriate caution regardless.
 </details>
 
 <details>
@@ -295,7 +295,7 @@ Maltego does not cache transform results by default. Each run makes a live API c
 
 <details>
 <summary><strong>The Transform Ran, but the Threat Score Seems Wrong for a Known-Malicious IP.</strong></summary>
-Threat intelligence data is time-sensitive. An IP that was flagged last week may have rotated or been cleaned up since. Conversely, a newly malicious IP may not yet have reputation signals. Use the threat score as one signal among several — not as the sole indicator.
+Threat intelligence data is time-sensitive. An IP that was flagged last week may have rotated or been cleaned up since. Conversely, a newly malicious IP may not yet have reputation signals. Use the threat score as one signal among several, not as the sole indicator.
 </details>
 
 <details>

@@ -58,7 +58,7 @@ Before installing the app, make sure you have the following:
 
 - A running **Splunk Enterprise** or **Splunk Cloud** instance on a version listed in the table above.
 - Use an app release tested for your Splunk version. Run `splunk cmd python3 --version` to check the Python runtime your Splunk instance uses.
-- An active **IPGeolocation.io account**. [Sign up free](https://app.ipgeolocation.io/signup) -- no credit card required for the free plan.
+- An active **IPGeolocation.io account**. [Sign up free](https://app.ipgeolocation.io/signup), no credit card required for the free plan.
 - For **API mode**: your **API key** from the [IPGeolocation.io dashboard](https://app.ipgeolocation.io). Security data needs a Paid API plan.
 - For **MMDB mode**: a database subscription and the **database key** for each database, from the Databases section of your IPGeolocation.io account.
 

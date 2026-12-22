@@ -66,7 +66,7 @@ Follow these steps to add IPGeolocation.io as an action in a Pabbly Connect work
 4. Open the **App Event** dropdown and select the action you want to run, for example **Get IP Geolocation**.
 5. Switch to the **Connections** tab and select **Add New Connection**.
 6. Enter a **New Connection Name** to identify this connection.
-7. Paste the **API Key** you copied from your IPGeolocation.io dashboard into the **API Key** field.
+7. Paste the **API key** you copied from your IPGeolocation.io dashboard into the **API Key** field.
 8. Click **Save** to store the connection.
 
    ![Pabbly Connect connection window with the IPGeolocation.io API Key field](https://static.ipgeolocation.io/web-assets/images/integrations/pabbly/add-connection.png)
