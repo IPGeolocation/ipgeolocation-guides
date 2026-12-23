@@ -26,7 +26,7 @@ Every lookup reads a file on the web server itself, so it costs no API call and 
 
 ## Where it pays off
 
-- **Credential stuffing and fake sign-ups.** Turn away anonymized connections at the sign-in page before they reach your login code.
+- **Credential stuffing and fake signups.** Turn away anonymized connections at the sign-in page before they reach your login code.
 - **Localized landing pages.** Redirect by country in one rewrite rule, with no JavaScript and no extra request.
 - **Older applications.** Give a legacy PHP or CGI application country and risk data through variables it can already read.
 - **Log analysis.** Write location and network data into the access log, where existing log tools pick it up.

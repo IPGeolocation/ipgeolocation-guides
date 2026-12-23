@@ -2,9 +2,9 @@
 
 ## Overview
 
-IP addresses are often the first lead in an investigation — but Maltego's out-of-the-box data only gets you so far. The **IPGeolocation.io transform set** closes that gap by turning any IPv4 entity into a structured intelligence profile, directly inside your Maltego graph.
+IP addresses are often the first lead in an investigation, but Maltego's out-of-the-box data only gets you so far. The **IPGeolocation.io transform set** closes that gap by turning any IPv4 entity into a structured intelligence profile, directly inside your Maltego graph.
 
-Five transforms are included, covering threat scoring, VPN and proxy detection, geographic enrichment, ASN resolution, company ownership attribution, and abuse contact lookup. No external tooling required — everything runs from within the Maltego UI and pipes results back into your graph as linked entities.
+Five transforms are included, covering threat scoring, VPN and proxy detection, geographic enrichment, ASN resolution, company ownership attribution, and abuse contact lookup. No external tooling required. Everything runs from within the Maltego UI and pipes results back into your graph as linked entities.
 
 It includes a complete setup and workflow guide for security analysts, threat hunters, and OSINT investigators.
 
@@ -33,15 +33,15 @@ Five transforms are registered against IPv4 entities. Each maps to a specific st
 
 Install the full transform set in one step using the seed URL below.
 
-**Step 1 — Open the Maltego Graph UI**
+**Step 1: Open the Maltego Graph UI**
 
 Launch Maltego and navigate to the **Transforms** tab in the top menu bar.
 
-**Step 2 — Open the Maltego Data Hub**
+**Step 2: Open the Maltego Data Hub**
 
 Click the **Maltego Data Hub** icon to open the transform marketplace panel.
 
-**Step 3 — Add an internal hub item**
+**Step 3: Add an internal hub item**
 
 Scroll to the **Internal Hub Items** section and click the **+** icon.
 
@@ -49,7 +49,7 @@ Scroll to the **Internal Hub Items** section and click the **+** icon.
 
 
 
-**Step 4 — Enter the seed URL**
+**Step 4: Enter the seed URL**
 
 Paste the following URL into the **Seed URL** field:
 
@@ -59,7 +59,7 @@ https://ptds.maltego.com/runner/showseed/zRM8hg0zBOj1Xq2kjQZvRA7P
 
 ![ Enter the seed URL ](https://static.ipgeolocation.io/web-assets/images/integrations/maltego/installation-step-4.png)
 
-**Step 5 — Install and confirm**
+**Step 5: Install and confirm**
 
 Click **Install** and follow the prompts. All five transforms will be registered and available on IPv4 entities immediately.
 
@@ -67,13 +67,13 @@ Click **Install** and follow the prompts. All five transforms will be registered
 
 ![Finish Installation](https://static.ipgeolocation.io/web-assets/images/integrations/maltego/installation-step-5-ii.png)
 
-**Step 6 — Open New Graph**
+**Step 6: Open New Graph**
 
 Click **New +** under the **Investigate** tab, then drag an IPv4 Address entity onto the canvas and right-click to view the available transforms.
 
 ![Open New Graph and Add IPv4 Entity](https://static.ipgeolocation.io/web-assets/images/integrations/maltego/installation-step-6.png)
 
-**Step 7 — Run the transforms**
+**Step 7: Run the transforms**
 
 Run the transform with the API key and watch the results appear in the Maltego graph.
 
@@ -121,7 +121,7 @@ The threat profile transform is your first line of defense during IP triage. It 
 
 ![IP to Threat Profile](https://static.ipgeolocation.io/web-assets/images/integrations/maltego/ip-to-threat-profile.png)
 
-**When to use:** Any time you add an unfamiliar IP to your graph. Run this first — it tells you whether to dig deeper or move on.
+**When to use:** Any time you add an unfamiliar IP to your graph. Run this first. It tells you whether to dig deeper or move on.
 
 ### Enrich IPv4 Address
 
@@ -162,7 +162,7 @@ Autonomous System data provides full network-level context that's essential for 
 
 ![IP to ASN](https://static.ipgeolocation.io/web-assets/images/integrations/maltego/ip-to-asn.png)
 
-**When to use:** When grouping IPs by infrastructure provider or analyzing network topology. One ASN may host thousands of IPs — identifying the ASN early helps you understand the scale of what you're looking at.
+**When to use:** When grouping IPs by infrastructure provider or analyzing network topology. One ASN may host thousands of IPs. Identifying the ASN early helps you understand the scale of what you're looking at.
 
 ### IP to Abuse Contact
 
@@ -177,7 +177,7 @@ When you need to report malicious activity, this transform gives you the exact c
 
 ![IP to Abuse Contact](https://static.ipgeolocation.io/web-assets/images/integrations/maltego/ip-to-abuse.png)
 
-**When to use:** At the conclusion of an investigation that requires reporting — DDoS sources, phishing hosts, compromised infrastructure, or any confirmed malicious activity.
+**When to use:** At the conclusion of an investigation that requires reporting, such as DDoS sources, phishing hosts, compromised infrastructure, or any confirmed malicious activity.
 
 ---
 
@@ -224,13 +224,13 @@ These workflows show how to chain transforms together for real investigative sce
 
 This is the most common issue and has a few distinct causes.
 
-**Plan restriction** — Four transforms (IP to Threat Profile, IP to ASN, IP to Abuse Contact, IP to Company Intel) are unavailable on the free plan. When called, they fail silently — no error is shown and no entities are added to the graph. Check the [plan comparison table](#transforms-availability-across-our-plans) and verify your subscription in the [dashboard](https://app.ipgeolocation.io/dashboard).
+**Plan restriction**: Four transforms (IP to Threat Profile, IP to ASN, IP to Abuse Contact, IP to Company Intel) are unavailable on the free plan. When called, they fail silently: no error is shown and no entities are added to the graph. Check the [plan comparison table](#transforms-availability-across-our-plans) and verify your subscription in the [dashboard](https://app.ipgeolocation.io/dashboard).
 
-**Invalid or missing API key** — If your API key is not configured correctly in Maltego's transform settings, all transforms will return empty results with 401 status code; you can see this in the output window of the transform.
+**Invalid or missing API key**: If your API key is not configured correctly in Maltego's transform settings, all transforms will return empty results with 401 status code; you can see this in the output window of the transform.
 
-**No credits left** — The free Developer plan includes 1,000 credits a day. Paid plans include monthly or annual credits, and overage is on by default on all paid plans, up to the plan's cap. There are no per-second or per-minute rate limits. When no credits are left (the free plan's daily credits, or a paid plan's credits with overage off or at its cap), transforms return no data. On the free plan, wait for the daily reset at 00:00 UTC or move to a paid plan; on a paid plan, check the Allow Surcharge Usage toggle on your [dashboard](https://app.ipgeolocation.io/dashboard). See [Pricing](https://ipgeolocation.io/pricing.html) for credit details.
+**No credits left**: The free Developer plan includes 1,000 credits a day. Paid plans include monthly or annual credits, and overage is on by default on all paid plans, up to the plan's cap. There are no per-second or per-minute rate limits. When no credits are left (the free plan's daily credits, or a paid plan's credits with overage off or at its cap), transforms return no data. On the free plan, wait for the daily reset at 00:00 UTC or move to a paid plan; on a paid plan, check the Allow Surcharge Usage toggle on your [dashboard](https://app.ipgeolocation.io/dashboard). See [Pricing](https://ipgeolocation.io/pricing.html) for credit details.
 
-**Private or reserved IP** — Transforms will return no results for private IP ranges (`10.x.x.x`, `192.168.x.x`, `172.16.x.x`) and other reserved addresses. These are not routable on the public internet and cannot be enriched.
+**Private or reserved IP**: Transforms will return no results for private IP ranges (`10.x.x.x`, `192.168.x.x`, `172.16.x.x`) and other reserved addresses. These are not routable on the public internet and cannot be enriched.
 
 ---
 
@@ -238,10 +238,10 @@ This is the most common issue and has a few distinct causes.
 
 Some fields may return empty even on a successful call. This is expected in certain cases:
 
-- **Abuse phone numbers** are not always registered — many organizations only provide an email contact.
+- **Abuse phone numbers** are not always registered; many organizations only provide an email contact.
 - **City-level geolocation** can be unavailable for IPs allocated to large ISPs or anycast networks.
 - **Company domain** is omitted when the IP is assigned to an ISP rather than an end-organization.
-- **VPN provider name** is only returned when the provider is in the detection database — the VPN flag may still be set without a name.
+- **VPN provider name** is only returned when the provider is in the detection database. The VPN flag may still be set without a name.
 
 Incomplete results are not a bug. Treat missing fields as "not available" rather than "not applicable."
 

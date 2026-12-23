@@ -64,7 +64,7 @@ You need a valid IPGeolocation.io API key to use this connector. Follow these st
 
 - On the connection screen, click to add a new connection.
 - Give the connection a name so it is easy to identify if you connect multiple API keys later.
-- Paste the **API Key** you copied from your IPGeolocation.io dashboard into the required field.
+- Paste the **API key** you copied from your IPGeolocation.io dashboard into the required field.
 
 ![Add a new IPGeolocation.io connection in Workato](https://static.ipgeolocation.io/web-assets/images/integrations/workato/add-connection.png)
 
@@ -446,7 +446,7 @@ Yes. <strong>Find Timezone Information</strong> retrieves time zone data, includ
 
 ## Related Integrations
 
-IPGeolocation.io connects to more than 20 platforms beyond Workato. If your stack includes one of these, the same API key works everywhere.
+IPGeolocation.io has more than 40 integrations besides Workato. If your stack includes one of these, the same API key works everywhere.
 
 - [Zapier Integration Documentation](https://ipgeolocation.io/documentation/zapier-integration)
 - [Make Integration Documentation](https://ipgeolocation.io/documentation/make-integration)

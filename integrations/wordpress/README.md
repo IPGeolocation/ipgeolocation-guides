@@ -27,7 +27,7 @@ IPGeolocation.io Geo Redirects & Content Control is a free WordPress plugin that
 
 ## What's new in version 1.5.0
 
-**Turn off security data to use fewer credits.** On a Paid plan, a new **Include security data** setting under **Plan Type** controls whether lookups include proxy, VPN and Tor details. If you only need location, for redirects, country blocking or location shortcodes, turn it off and each new lookup costs 1 API credit instead of 3. Sites updating from an earlier version keep it on until they change it. See [location lookups and API credits](#location-lookups-and-api-credits).
+**Turn off security data to use fewer credits.** On a paid plan, a new **Include security data** setting under **Plan Type** controls whether lookups include proxy, VPN and Tor details. If you only need location, for redirects, country blocking or location shortcodes, turn it off and each new lookup costs 1 API credit instead of 3. Sites updating from an earlier version keep it on until they change it. See [location lookups and API credits](#location-lookups-and-api-credits).
 
 **Country access control keeps its countries.** Before this version, the first save of [country access control](#country-access-control) discarded its country list. If your blocked or allowed countries are empty, enter them again and save.
 
@@ -65,7 +65,7 @@ In your WordPress dashboard go to **Plugins → Add New**, search for **IPGeoloc
 
 ### Enter your API key and plan
 
-Paste the key into the plugin settings and select your plan type: **Developer** (free) or **Paid**. On a Paid plan, also choose whether to **Include security data**. Leave it on only if you use the proxy, VPN or Tor shortcode fields. Turn it off to fetch location only, which costs 1 API credit per lookup instead of 3. Country redirects and country access control work either way. On the Developer plan the option is grayed out, because the free plan does not include security data.
+Paste the key into the plugin settings and select your plan type: **Developer** (free) or **Paid**. On a paid plan, also choose whether to **Include security data**. Leave it on only if you use the proxy, VPN or Tor shortcode fields. Turn it off to fetch location only, which costs 1 API credit per lookup instead of 3. Country redirects and country access control work either way. On the Developer plan the option is grayed out, because the free plan does not include security data.
 
 ![API key and plan type settings in the IPGeolocation.io WordPress plugin](https://static.ipgeolocation.io/web-assets/images/integrations/wordpress/api-config-1.5.0.png)
 
@@ -347,7 +347,7 @@ One match is enough to exclude a page. Matching ignores case and trailing slashe
 
 Available fields: `ip`, `city`, `state`, `country`, `country_code`, `zipcode`, `continent`, `latitude`, `longitude`, `currency`, `currency_name`, `currency_symbol`, `calling_code`, `languages`.
 
-On a Paid plan with **Include security data** turned on: `is_proxy`, `is_tor`, `is_anonymous`, `is_cloud_provider`, `cloud_provider`, `threat_score`.
+On a paid plan with **Include security data** turned on: `is_proxy`, `is_tor`, `is_anonymous`, `is_cloud_provider`, `cloud_provider`, `threat_score`.
 
 > [!TIP]
 > If you only need to change a banner, a price or a notice, reach for a shortcode instead of a redirect. The visitor stays on one URL, search engines index one version of the page, and nothing breaks if the location lookup fails.
@@ -372,7 +372,7 @@ Welcome, California visitors. Check out our local deals.
 
 Attributes: `country`, `country_code`, `state`, `city`, `continent`, `is_proxy`, `is_tor`, `is_cloud_provider`, `is_anonymous`.
 
-`is_proxy`, `is_tor`, `is_cloud_provider` and `is_anonymous` need a Paid plan with **Include security data** turned on.
+`is_proxy`, `is_tor`, `is_cloud_provider` and `is_anonymous` need a paid plan with **Include security data** turned on.
 
 Use `logic="AND"` (the default) to require every condition, or `logic="OR"` to accept any one of them. Within a single attribute, comma separated values always mean "any of these". For yes or no attributes such as `is_tor`, the values `yes`, `true` and `1` mean yes, and `no`, `false` and `0` mean no. Without location data, neither `[ipgeo_if]` nor `[ipgeo_if_not]` content is shown.
 
@@ -510,7 +510,7 @@ Verified crawlers pass [country access control](#search-engine-crawlers-and-link
 
 ### A shortcode prints nothing
 
-`[ipgeo ...]` returns an empty string when no location data is available: a missing or invalid key, or a field your plan does not include. Check the [API status](#check-the-api-status). `is_proxy`, `is_tor`, `is_anonymous`, `is_cloud_provider`, `cloud_provider` and `threat_score` need a Paid plan with **Include security data** turned on.
+`[ipgeo ...]` returns an empty string when no location data is available: a missing or invalid key, or a field your plan does not include. Check the [API status](#check-the-api-status). `is_proxy`, `is_tor`, `is_anonymous`, `is_cloud_provider`, `cloud_provider` and `threat_score` need a paid plan with **Include security data** turned on.
 
 ### My blocked or allowed countries disappeared after saving
 
