@@ -398,7 +398,7 @@ Sample Response:
     "languages": ["en-US", "es-US", "haw", "fr"]
   },
   "network": {
-    "connection_type": "",
+    "connection_type": "Fixed Broadband",
     "route": "8.8.8.0/24",
     "is_anycast": true,
     "is_cdn": false,
