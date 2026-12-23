@@ -152,10 +152,10 @@ After the upgrade there is nothing to change: the removed setup fields (Download
 2. Paste your API key in **Key for API Subscription**.
 3. Choose your **API Subscription Plan**: **Paid** or **Free**.
 
-![Setup page with REST API selected, the API key field and the Paid plan selected](https://static.ipgeolocation.io/web-assets/images/integrations/splunk/setup_api_v420.png)
+![Setup page with REST API selected, the API key field and the paid plan selected](https://static.ipgeolocation.io/web-assets/images/integrations/splunk/setup_api_v420.png)
 
 > [!IMPORTANT]
-> The app requests data based on the plan you choose here, not on your key. If you have a Paid key but choose **Free**, you get free plan data only: no security data, and `ipsecurity` returns nothing. Choose the plan that matches your key.
+> The app requests data based on the plan you choose here, not on your key. If you have a paid key but choose **Free**, you get free plan data only: no security data, and `ipsecurity` returns nothing. Choose the plan that matches your key.
 
 ### Proxy Settings
 
@@ -708,7 +708,7 @@ Your subscription plan must be 'PAID' to search IP details through `ipsecurity` 
 
 **Cause:** There is no security data: the API plan on the setup page is **Free**, or in MMDB mode no database with IP Security is enabled.
 
-**Fix:** Choose the paid plan (with a Paid key), or enable and download an IP Security database.
+**Fix:** Choose the paid plan (with a paid key), or enable and download an IP Security database.
 
 ### Security Overview or Security Searches Show No Results
 

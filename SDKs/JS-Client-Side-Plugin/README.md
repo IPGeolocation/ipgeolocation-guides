@@ -115,7 +115,7 @@ By default, the plugin waits up to 2 minutes for an API response and accepts res
 | `includeAll`                  | boolean | Include all optional modules in a single request (`include=*`).      |  ✖   |  ✔   |
 
 > [!NOTE]
-> No `include` options are available on the free plan. Time zone data (`time_zone` object) is included by default in the response on Free and Paid plans without requiring a separate include option.
+> No `include` options are available on the free plan. Time zone data (`time_zone` object) is included by default in the response on free and paid plans without requiring a separate include option.
 
 > [!NOTE]
 > Only one of `includeHostname`, `includeLiveHostname`, or `includeHostnameFallbackLive` should be set to `true` at a time. If multiple are passed, the API applies precedence: `liveHostname` → `hostname` → `hostnameFallbackLive`.
@@ -165,7 +165,7 @@ To access this service, add the following JavaScript tag (usually within the `<h
 ## API Key Usage Example
 Demonstrates how to use the plugin with and without an API key. The API key is optional if the request comes from a registered Request Origin (available only on paid plans).
 
-On a paid plan, register your site as a Request Origin in the dashboard before using this example. On the Free plan, make the lookup on your server with a key stored in an environment variable.
+On a paid plan, register your site as a Request Origin in the dashboard before using this example. On the free plan, make the lookup on your server with a key stored in an environment variable.
 
 ### No API Key (Registered Request Origin)
 ```html
