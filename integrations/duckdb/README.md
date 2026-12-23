@@ -15,7 +15,7 @@ DuckDB runs inside your process, and the databases are local files, so analysis 
 
 ---
 
-## Two ways to query a database
+## Two Ways to Query a Database
 
 | Function | Kind | Use it to |
 | --- | --- | --- |

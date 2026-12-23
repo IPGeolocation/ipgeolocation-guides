@@ -58,7 +58,7 @@ Before installing the app, make sure you have the following:
 
 - A running **Splunk Enterprise** or **Splunk Cloud** instance on a version listed in the table above.
 - Use an app release tested for your Splunk version. Run `splunk cmd python3 --version` to check the Python runtime your Splunk instance uses.
-- An active **IPGeolocation.io account**. [Sign up free](https://app.ipgeolocation.io/signup) -- no credit card required for the Free plan.
+- An active **IPGeolocation.io account**. [Sign up free](https://app.ipgeolocation.io/signup) -- no credit card required for the free plan.
 - For **API mode**: your **API key** from the [IPGeolocation.io dashboard](https://app.ipgeolocation.io). Security data needs a Paid API plan.
 - For **MMDB mode**: a database subscription and the **database key** for each database, from the Databases section of your IPGeolocation.io account.
 
@@ -155,7 +155,7 @@ After the upgrade there is nothing to change: the removed setup fields (Download
 ![Setup page with REST API selected, the API key field and the Paid plan selected](https://static.ipgeolocation.io/web-assets/images/integrations/splunk/setup_api_v420.png)
 
 > [!IMPORTANT]
-> The app requests data based on the plan you choose here, not on your key. If you have a Paid key but choose **Free**, you get Free plan data only: no security data, and `ipsecurity` returns nothing. Choose the plan that matches your key.
+> The app requests data based on the plan you choose here, not on your key. If you have a Paid key but choose **Free**, you get free plan data only: no security data, and `ipsecurity` returns nothing. Choose the plan that matches your key.
 
 ### Proxy Settings
 
@@ -438,7 +438,7 @@ Score incoming webhook requests by threat level. Use the client address your loa
 ```spl
 index=api_gateway path="/webhook/payment"
 | ipsecurity client_ip
-| where tonumber('security.threat_score') > 70
+| where tonumber('security.threat_score') >= 80
 | table _time, client_ip, security.threat_score, security.is_bot, security.is_spam
 ```
 
@@ -476,7 +476,7 @@ index=firewall earliest=-7d@d
 | rename src_ip as ip
 | table ip
 | map maxsearches=50 search="| ipsecuritybatch ips=\"$ip$\""
-| where tonumber('security.threat_score') > 50
+| where tonumber('security.threat_score') >= 80
 | outputlookup high_risk_ips.csv
 ```
 
@@ -601,7 +601,7 @@ index=auth action=success
 index=api_gateway method=POST uri="/api/v1/checkout" status=200 earliest=-24h
 | stats count as requests, sum(response_bytes) as bytes_transferred by src_ip
 | ipsecurity src_ip
-| where tonumber('security.threat_score') > 60 OR `ipgeolocation_is_true(security.is_proxy)` OR `ipgeolocation_is_true(security.is_vpn)`
+| where tonumber('security.threat_score') >= 45 OR `ipgeolocation_is_true(security.is_proxy)` OR `ipgeolocation_is_true(security.is_vpn)`
 | table src_ip, requests, bytes_transferred, security.threat_score, security.is_vpn, security.is_proxy, security.is_tor
 | sort -security.threat_score
 ```
@@ -636,7 +636,8 @@ index=nginx status=429 earliest=-15m
 | eval risk_label=case(
     `ipgeolocation_is_true(security.is_known_attacker)`, "High - Known Attacker",
     `ipgeolocation_is_true(security.is_tor)`, "High - Tor",
-    tonumber('security.threat_score') > 70, "High - Threat Score",
+    tonumber('security.threat_score') >= 80, "High - Threat Score",
+    tonumber('security.threat_score') >= 45, "Medium - Threat Score",
     `ipgeolocation_is_true(security.is_vpn)` OR `ipgeolocation_is_true(security.is_proxy)`, "Medium - Anonymizer",
     true(), "Low"
   )
@@ -687,7 +688,7 @@ You see a warning like:
 Your subscription plan must be 'PAID' to search IP details through `ipsecurity` command.
 ```
 
-**Cause:** In API mode, `ipsecurity` and `ipsecuritybatch` need the Paid plan, and so do the `allinfo`, `security`, `abuseContact`, `geoAccuracy`, `dma` and `liveHostname` options. The app checks the **API Subscription Plan** chosen on the setup page, not your key.
+**Cause:** In API mode, `ipsecurity` and `ipsecuritybatch` need the paid plan, and so do the `allinfo`, `security`, `abuseContact`, `geoAccuracy`, `dma` and `liveHostname` options. The app checks the **API Subscription Plan** chosen on the setup page, not your key.
 
 **Fix:** Log in to [app.ipgeolocation.io](https://app.ipgeolocation.io), confirm your plan and choose the same plan on the setup page. With **Free** chosen, `ipsecurity` passes your events through unchanged.
 
@@ -695,7 +696,7 @@ Your subscription plan must be 'PAID' to search IP details through `ipsecurity` 
 
 **Cause:** The lookup method is MMDB and you run `ipsecurity` or `ipsecuritybatch`, but none of these databases is enabled.
 
-**Fix:** Enable an IP Security, Residential Proxy or IP Hosting database on the setup page and download it (see [Database Downloads](#database-downloads)), or switch to API mode with a Paid plan.
+**Fix:** Enable an IP Security, Residential Proxy or IP Hosting database on the setup page and download it (see [Database Downloads](#database-downloads)), or switch to API mode with a paid plan.
 
 ### "Only admins can update the databases."
 
@@ -707,7 +708,7 @@ Your subscription plan must be 'PAID' to search IP details through `ipsecurity` 
 
 **Cause:** There is no security data: the API plan on the setup page is **Free**, or in MMDB mode no database with IP Security is enabled.
 
-**Fix:** Choose the Paid plan (with a Paid key), or enable and download an IP Security database.
+**Fix:** Choose the paid plan (with a Paid key), or enable and download an IP Security database.
 
 ### Security Overview or Security Searches Show No Results
 

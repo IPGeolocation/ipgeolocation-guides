@@ -64,7 +64,7 @@ The plugin also sends a background GET to `https://us-central1-ipgeolocation-414
 Use `getAstronomy()` for a single-date lookup. Use `getAstronomyTimeSeries()` with `dateStart` and `dateEnd` for a date range.
 
 ## Code Examples
-On a paid plan, register your site as a Request Origin in the dashboard before using this example. On the Free plan, make the lookup on your server with a key stored in an environment variable.
+On a paid plan, register your site as a Request Origin in the dashboard before using this example. On the free plan, make the lookup on your server with a key stored in an environment variable.
 
 ### Get Astronomical Information for a specific location
 ```html

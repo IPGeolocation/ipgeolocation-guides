@@ -29,7 +29,7 @@ The lookups run against files on your own machine. There are no API calls and no
 ## Common use cases
 
 - **Security monitoring.** Flag logins and API calls from VPNs, proxies and Tor, and send them to your SIEM.
-- **Fraud and abuse prevention.** Spot sign-ups and checkouts from anonymizing networks or hosting providers.
+- **Fraud and abuse prevention.** Spot signups and checkouts from anonymizing networks or hosting providers.
 - **Traffic analytics.** Chart requests by country, region and city in Grafana, Kibana or OpenSearch Dashboards.
 - **Incident response.** See which network an attacking address belongs to, and who to contact about it.
 - **Compliance reporting.** Show where your traffic comes from, using data that never leaves your infrastructure.
