@@ -21,7 +21,9 @@ Get sunrise, sunset, moonrise, moonset, moon phases with precise twilight period
 ## Requirements
 
 - Internet Connection
-- API Key from [IPGeolocation.io](https://ipgeolocation.io)
+- An [IPGeolocation.io](https://ipgeolocation.io) account
+- Paid plan: your site registered as a Request Origin, so the page needs no API key
+- Free plan: a route on your own server that holds the API key
 
 ## How to Get Your API Key
 
@@ -29,6 +31,8 @@ Get sunrise, sunset, moonrise, moonset, moon phases with precise twilight period
 2. If you signed up with an email address, verify it with the link we email you. Google and GitHub sign-ups skip this step.
 3. **Log in** to your account: [https://app.ipgeolocation.io/login](https://app.ipgeolocation.io/login)
 4. After logging in, navigate to your **Dashboard** to find your API key: [https://app.ipgeolocation.io/dashboard](https://app.ipgeolocation.io/dashboard)
+
+Use the API key only on your server. For the plugin, add your site as a Request Origin in the same dashboard (paid plans).
 
 ## Installation
 To access this service, add the following JavaScript call (usually within the `head` block of your pages).
@@ -43,7 +47,7 @@ To access this service, add the following JavaScript call (usually within the `h
 
 By default, the plugin waits up to 2 minutes for an API response and accepts responses up to 16 MiB. If you need a different limit, set `timeoutMs` (milliseconds) or `maxResponseBytes` (bytes) when you create the client. The plugin stops at redirects.
 To instantiate the AstronomyAPI, you can use the following configuration options:
-- `apiKey (optional: string)`: API key used for request authentication. This field is mandatory unless you have added your request origin in the dashboard, in which case it becomes optional.
+- `apiKey (optional: string)`: Leave it unset on a live page. With your request origin added in the dashboard (paid plans), the plugin needs no key. A key set here can be read by anyone who opens the page.
 - `ipAddress (optional: string)`: Specify an IP address for which you want the astronomical information. If not provided, the client’s IP address is used by default.
 - `location (optional: string)`: Specify the location for which you want the astronomical information.
 - `lat (optional: number)`: Latitude of the location. Provide together with `long`.
@@ -548,7 +552,6 @@ Sample Response (excerpt):
 
 ## Error Handling
 
-The plugin hides your API key when you print a client with `JSON.stringify()` or when an error message repeats it. You can still read the key from `client.apiKey`.
 Inspect the `error_status` field in the response to detect any errors. A missing `error_status` field indicates a successful request, while its presence signals an issue. If the API returns an HTTP error, you still get its status code even if the reply can’t be read. A network failure or an invalid success reply returns `error_status: 0`.
 
 Because `0` is falsy, do not test for success with `!resp.error_status`, as a network failure would pass that check. Check whether the `error_status` property exists instead:
