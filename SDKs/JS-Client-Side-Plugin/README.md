@@ -13,6 +13,8 @@ The plugin further offers extra features like time zone details, currency inform
 
 With our **free plan**, you get basic location details like country, state, city, postal code, currency, basic ASN, and time zone. Paid plans include the same features and add network details (ASN type, domain, RIR, company), user-agent parsing, hostname resolution, security threat detection, abuse contact data, geo accuracy fields, and DMA codes.
 
+The plugin runs in your visitors' browsers, so keep your API key out of the page. On a paid plan, register your site as a Request Origin and create the plugin without `apiKey`. On the free plan, have the page call a route on your own server, which adds the key and calls the API.
+
 > [!IMPORTANT]
 > For a side-by-side comparison of features in each plan, please see the table on our [Pricing page](https://ipgeolocation.io/pricing.html).
 
@@ -50,7 +52,7 @@ This plugin lets developers integrate and use IP geolocation data in their web p
 4. [Setup Plugin](#setup-plugin)
 5. [API Key Usage Example](#api-key-usage-example)
    - [No API Key](#no-api-key-registered-request-origin)
-   - [With API Key](#with-api-key)
+   - [Your Own Server Route (Every Plan)](#your-own-server-route-every-plan)
 6. [Free Plan Examples](#free-plan-examples)
    - [Get Default Geolocation Fields](#get-default-geolocation-fields)
    - [Filtering Specific Fields from the Response](#filtering-specific-fields-from-the-response)
@@ -73,7 +75,9 @@ This plugin lets developers integrate and use IP geolocation data in their web p
 
 ## Requirements
 - Active internet connection
-- **API Key**: Sign up at [IPGeolocation.io](https://ipgeolocation.io)
+- **An IPGeolocation.io account**: Sign up at [IPGeolocation.io](https://ipgeolocation.io)
+- **Paid plan**: your site registered as a Request Origin, so the page needs no API key
+- **Free plan**: a route on your own server that holds the API key
 
 ## How to Get Your API Key
 
@@ -81,6 +85,8 @@ This plugin lets developers integrate and use IP geolocation data in their web p
 2. If you signed up with an email address, verify it with the link we email you. Google and GitHub sign-ups skip this step.
 3. **Log in** to your account: [https://app.ipgeolocation.io/login](https://app.ipgeolocation.io/login)
 4. After logging in, navigate to your **Dashboard** to find your API key: [https://app.ipgeolocation.io/dashboard](https://app.ipgeolocation.io/dashboard)
+
+Use the API key only on your server. For the plugin, add your site as a Request Origin in the same dashboard (paid plans).
 
 ---
 
@@ -91,7 +97,7 @@ By default, the plugin waits up to 2 minutes for an API response and accepts res
 ### IPGeolocationAPI: Authentication & Input
 | Option      | Type   | Description                                                                                  |
 |-------------|--------|----------------------------------------------------------------------------------------------|
-| `apiKey`    | string | Your API key. Required unless the request comes from a registered Request Origin (available only on paid plans).  |
+| `apiKey`    | string | Leave it unset on a live page. From a registered Request Origin (available only on paid plans), the plugin needs no key. A key set here can be read by anyone who opens the page. |
 | `ipAddress` | string | IPv4, IPv6, or domain name to query. If omitted, the plugin auto-detects the user's IP.      |
 
 ### IPGeolocationAPI: Basic Response Customization
@@ -130,7 +136,7 @@ By default, the plugin waits up to 2 minutes for an API response and accepts res
 ### IPSecurityAPI: Authentication & Input
 | Option      | Type   | Description                                                                                 |
 |-------------|--------|---------------------------------------------------------------------------------------------|
-| `apiKey`    | string | Your API key. Required unless the request comes from a registered Request Origin (available only on paid plans). |
+| `apiKey`    | string | Leave it unset on a live page. From a registered Request Origin (available only on paid plans), the plugin needs no key. A key set here can be read by anyone who opens the page. |
 | `ipAddress` | string | IPv4 or IPv6 address to query. If omitted, the plugin auto-detects the user's IP.           |
 
 ### IPSecurityAPI: Response Customization
@@ -163,9 +169,9 @@ To access this service, add the following JavaScript tag (usually within the `<h
 ---
 
 ## API Key Usage Example
-Demonstrates how to use the plugin with and without an API key. The API key is optional if the request comes from a registered Request Origin (available only on paid plans).
+Shows two ways to look up a visitor without putting an API key in the page: the plugin from a registered Request Origin (available only on paid plans), and a route on your own server (every plan).
 
-On a paid plan, register your site as a Request Origin in the dashboard before using this example. On the free plan, make the lookup on your server with a key stored in an environment variable.
+On a paid plan, register your site as a Request Origin in the dashboard before using the first example. On the free plan, use the second example: your server makes the lookup with a key stored in an environment variable.
 
 ### No API Key (Registered Request Origin)
 ```html
@@ -184,21 +190,23 @@ On a paid plan, register your site as a Request Origin in the dashboard before u
 </script>
 ```
 
-### With API Key
-**Local testing only.** Anyone who opens the page can read a key placed in it.
+### Your Own Server Route (Every Plan)
+The page calls your server, and your server calls the API with the key. The key never reaches the browser.
 ```html
 <script>
     (async () => {
-        const ipGeoAPI = new IPGeolocationAPI({
-            apiKey: "YOUR_IPGEOLOCATION_API_KEY",
-        });
+        try {
+            // /api/location is a route on your own server.
+            // It adds your API key and the visitor's IP address, then calls https://api.ipgeolocation.io/v3/ipgeo.
+            const resp = await (await fetch("/api/location")).json();
 
-        const resp = await ipGeoAPI.getGeolocation();
-
-        if (!resp.error_message) {
-            console.log(resp);
-        } else {
-            console.log("Something went wrong while fetching data", resp);
+            if (!resp.error_message) {
+                console.log(resp);
+            } else {
+                console.log("Something went wrong while fetching data", resp);
+            }
+        } catch (error) {
+            console.log("Something went wrong while fetching data", error);
         }
     })();
 </script>
@@ -950,16 +958,12 @@ Sample Response (`is_tor` and `is_cloud_provider` omitted):
 
 ## Error Handling
 
-The plugin hides your API key when you print a client with `JSON.stringify()` or when an error message repeats it. You can still read the key from `client.apiKey`.
 Inspect the `error_message` field in the response to detect any errors. A missing `error_message` typically indicates a successful request, while its presence signals an issue. For example, if you are using a free plan and trying to request security information, you will encounter an error as shown below:
-
-**Local testing only.** Anyone who opens the page can read a key placed in it.
 
 ```html
 <script>
     (async () => {
         const ipGeoAPI = new IPGeolocationAPI({
-            apiKey: "YOUR_API_KEY",
             includeSecurity: true,
         });
 
