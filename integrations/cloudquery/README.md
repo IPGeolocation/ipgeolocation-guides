@@ -183,7 +183,7 @@ Key columns:
 | `cdn_provider_name` | text | CDN operator. Paid |
 | `as_number` | text | AS number, for example `AS15169` |
 | `asn_organization` | text | Organization holding the ASN |
-| `asn_type` | text | ISP, HOSTING, EDUCATION, GOVERNMENT or BUSINESS. Paid |
+| `asn_type` | text | ISP, HOSTING, BUSINESS, EDUCATION, GOVERNMENT, or INDIVIDUAL; empty when the ASN is not classified. Paid |
 | `asn_rir` | text | Registry that holds the ASN record: ARIN, RIPE, APNIC, LACNIC, AFRINIC, or a national registry such as JPNIC or KRNIC. Paid |
 | `company_name` | text | Company operating the IP. Paid |
 | `company_domain` | text | Company domain. Paid |
@@ -293,7 +293,7 @@ Autonomous System details, looked up by IP address, by AS number, or both. Requi
 | `asn_name` | text | Short registered name |
 | `organization` | text | Organization holding the ASN |
 | `country` | text | Country of registration |
-| `type` | text | ISP, HOSTING, EDUCATION, GOVERNMENT or BUSINESS |
+| `type` | text | ISP, HOSTING, BUSINESS, EDUCATION, GOVERNMENT, or INDIVIDUAL; empty when the ASN is not classified |
 | `domain` | text | Primary domain |
 | `date_allocated` | text | Allocation date |
 | `allocation_status` | text | Registry status |

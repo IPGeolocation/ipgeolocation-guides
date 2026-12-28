@@ -294,7 +294,7 @@ Returns Autonomous System Number (ASN) details for an IP address, including rout
 | asn_name | text | Short registered ASN name |
 | organization | text | Organization owning the ASN |
 | country | text | ISO alpha-2 country of registration |
-| type | text | ASN type: ISP, HOSTING, EDUCATION, GOVERNMENT, BUSINESS |
+| type | text | ASN type: ISP, HOSTING, BUSINESS, EDUCATION, GOVERNMENT, or INDIVIDUAL; empty when the ASN is not classified |
 | domain | text | Organization's primary domain |
 | date_allocated | text | Allocation date (YYYY-MM-DD) |
 | allocation_status | text | Registry allocation status, e.g. "ASSIGNED" or "LEGACY" |
