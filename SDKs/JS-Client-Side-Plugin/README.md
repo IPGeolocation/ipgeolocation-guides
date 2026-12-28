@@ -198,9 +198,10 @@ The page calls your server, and your server calls the API with the key. The key 
         try {
             // /api/location is a route on your own server.
             // It adds your API key and the visitor's IP address, then calls https://api.ipgeolocation.io/v3/ipgeo.
-            const resp = await (await fetch("/api/location")).json();
+            const response = await fetch("/api/location");
+            const resp = await response.json();
 
-            if (!resp.error_message) {
+            if (response.ok) {
                 console.log(resp);
             } else {
                 console.log("Something went wrong while fetching data", resp);
@@ -958,7 +959,7 @@ Sample Response (`is_tor` and `is_cloud_provider` omitted):
 
 ## Error Handling
 
-Inspect the `error_message` field in the response to detect any errors. A missing `error_message` typically indicates a successful request, while its presence signals an issue. The sample below shows the check. The error response under it is what the API returns when a request on the free plan asks for security information:
+Inspect the `error_message` field in the response to detect any errors. A missing `error_message` typically indicates a successful request, while its presence signals an issue. The sample below shows the check. The error response under it is what the plugin returns when a request on the free plan asks for security information:
 
 ```html
 <script>
