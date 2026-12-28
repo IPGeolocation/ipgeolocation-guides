@@ -285,7 +285,7 @@ Every IPGeolocation.io IP database can be an enrichment table. With the record s
 
 In the IP to ISP Database, `rec.asn` is the AS number itself rather than a group, and the country sits at the top level instead of under `location`. The two datasets answer different questions; see [how an ISP differs from an ASN](https://ipgeolocation.io/guides/what-is-an-isp-and-how-is-it-different-from-an-asn).
 
-Names come in several languages. Replace `en` with `cs`, `de`, `es`, `fa`, `fr`, `it`, `ja`, `ko`, `pt`, `ru` or `zh`. A name with no translation is an empty string.
+Place names (country, state, district, city, continent, and capital) come in several languages. `company.name`, `abuse.name`, and `location.country.currency.name` hold only `en`. Replace `en` with `cs`, `de`, `es`, `fa`, `fr`, `it`, `ja`, `ko`, `pt`, `ru` or `zh`. A name with no translation is an empty string.
 
 For the meaning of each security field, see the [IP Security Database documentation](https://ipgeolocation.io/documentation/ip-security-database.html).
 

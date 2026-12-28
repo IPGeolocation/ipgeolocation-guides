@@ -481,7 +481,7 @@ Alloy hands every value to Loki as a string. LogQL can still compare numbers, as
 
 `vpn_provider_names[0]` returns the first name. The `join` expression returns every name, separated by commas, and the `` || `[]` `` part keeps it from logging an error for addresses that are not in the database.
 
-**Other languages.** Every `name` group holds translations keyed by language code. Swap `en` for `cs`, `de`, `es`, `fa`, `fr`, `it`, `ja`, `ko`, `pt`, `ru` or `zh`; missing translations come back as empty strings.
+**Other languages.** Place names (country, state, district, city, continent, and capital) hold translations keyed by language code. `company.name`, `abuse.name`, and `location.country.currency.name` hold only `en`. Swap `en` for `cs`, `de`, `es`, `fa`, `fr`, `it`, `ja`, `ko`, `pt`, `ru` or `zh`; missing translations come back as empty strings.
 
 ---
 
