@@ -11,7 +11,7 @@ The plugin further offers extra features like time zone details, currency inform
 
 ## Client-Side Plugin Purpose
 
-With our **free plan**, you get basic location details like country, state, city, postal code, currency, basic ASN, and time zone. Paid plans include the same features and add network details (ASN type, domain, RIR, company), user-agent parsing, hostname resolution, security threat detection, abuse contact data, geo accuracy fields, and DMA codes.
+With our **free plan**, you get basic location details like country, state, city, postal code, currency, basic ASN, and time zone. Paid plans include the same features and add the `network` object (connection type, route, anycast and CDN flags), full ASN details (type, domain, allocation date, RIR), the `company` object, user-agent parsing, hostname resolution, security threat detection, abuse contact data, geo accuracy fields, and DMA codes.
 
 > [!IMPORTANT]
 > For a side-by-side comparison of features in each plan, please see the table on our [Pricing page](https://ipgeolocation.io/pricing.html).
@@ -414,7 +414,7 @@ Sample Response:
     "organization": "Google LLC",
     "country": "US",
     "type": "HOSTING",
-    "domain": "about.google",
+    "domain": "google.com",
     "date_allocated": "2000-03-30",
     "rir": "ARIN"
   },
@@ -685,12 +685,12 @@ Sample Response:
   "abuse": {
     "route": "91.128.0.0/14",
     "country": "SE",
-    "name": "Swipnet Staff",
-    "organization": "",
+    "name": "Tele2 IP Registry",
+    "organization": "ORG-NCC1-RIPE",
     "kind": "group",
-    "address": "Tele2 AB/Swedish IP Network\nIP Registry\nTorshamnsgatan 17 164 40 Kista SWEDEN",
+    "address": "Box 62, 16494, Kista, SWEDEN",
     "emails": ["abuse@tele2.com"],
-    "phone_numbers": ["+46 8 5626 42 10"]
+    "phone_numbers": ["+46856264008", " +46856264210"]
   }
 }
 ```
