@@ -82,7 +82,7 @@ Looks up geolocation data for a single IPv4 or IPv6 address (or domain). Returns
 | Fields | No | Comma-separated list of fields to include in the response |
 | Exclude Fields | No | Fields to omit from the response |
 | Language | No | Response language |
-| Include Modules | No | Additional modules to include (e.g., `security`, `hostname`, `abuse`, `user_agent`, `geo_accuracy`, `dma_code`) |
+| Include Modules | No | Additional modules to include (e.g., `security`, `hostname`, `abuse`, `user_agent`, `geo_accuracy`, `dma_code`). `user_agent` parses the User-Agent header of the API request, which Pipedream sends, not your visitor’s browser. To parse a visitor’s user agent, use the Parse User Agent action. |
 
 ![IP geolocation lookup in Pipedream](https://static.ipgeolocation.io/web-assets/images/integrations/pipedream/get-geolocation.png)
 
@@ -114,7 +114,7 @@ Enriches up to **50,000 IP addresses or domains** in a single request. Ideal for
 | Fields | No | Fields to include in the response |
 | Exclude Fields | No | Fields to omit from the response |
 | Language | No | Response language (default: `en`) |
-| Include Modules | No | Additional modules to include (e.g., `security`, `hostname`, `abuse`, `user_agent`, `geo_accuracy`, `dma_code`) (Paid plans only) |
+| Include Modules | No | Additional modules to include (e.g., `security`, `hostname`, `abuse`, `user_agent`, `geo_accuracy`, `dma_code`) (Paid plans only). `user_agent` parses the User-Agent header of the API request, which Pipedream sends, not your visitor’s browser. To parse a visitor’s user agent, use the Parse User Agent action. |
 
 ![Bulk IP geolocation lookup in Pipedream](https://static.ipgeolocation.io/web-assets/images/integrations/pipedream/get-bulk-geolocation.png)
 
@@ -233,7 +233,8 @@ Retrieves the abuse contact information registered for an IP address, including 
 ```javascript
 const abuse = steps.get_abuse_contact.$return_value.abuse;
 // abuse.emails[0] → abuse contact email
-// abuse.name      → responsible organization
+// abuse.name      → abuse contact or role name
+// abuse.organization → responsible organization (can be empty)
 ```
 
 ---

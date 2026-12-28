@@ -59,7 +59,7 @@ A database record is a set of nested keys. This is the IP to ASN Database record
   "asn": {
     "as_number": "9009",
     "country_code": "RO",
-    "domain": "m247.com",
+    "domain": "m247global.com",
     "organization": "M247 Europe SRL",
     "type": "HOSTING"
   }
@@ -327,7 +327,7 @@ In testing, a request that arrived with a forged `X-IPGeo-Country: ZZ` header re
 
 ### Block anonymous and high-risk traffic
 
-This refuses any request with a threat score of 80 or more, and on `/login` also refuses VPN, proxy and Tor connections:
+This refuses any request with a threat score of 80 or more, and on `/login` also refuses VPN, proxy, Tor, and privacy relay connections (`is_anonymous` covers all four):
 
 ```apache
 # Refuse every request with a threat score of 80 or more.
@@ -338,7 +338,7 @@ This refuses any request with a threat score of 80 or more, and on `/login` also
     </RequireAll>
 </Location>
 
-# On the sign-in page, also refuse VPNs, proxies and Tor.
+# On the sign-in page, also refuse VPNs, proxies, Tor, and privacy relays.
 <Location "/login">
     AuthMerging And
     <RequireAll>

@@ -240,7 +240,7 @@ Some fields may return empty even on a successful call. This is expected in cert
 
 - **Abuse phone numbers** are not always registered; many organizations only provide an email contact.
 - **City-level geolocation** can be unavailable for IPs allocated to large ISPs or anycast networks.
-- **Company domain** is omitted when the IP is assigned to an ISP rather than an end-organization.
+- **Company domain** is empty when no website is known for the company.
 - **VPN provider name** is only returned when the provider is in the detection database. The VPN flag may still be set without a name.
 
 Incomplete results are not a bug. Treat missing fields as "not available" rather than "not applicable."

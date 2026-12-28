@@ -243,7 +243,7 @@ Every IPGeolocation.io IP database works with the filter. Each one stores its va
 
 | Database | Paths |
 | --- | --- |
-| IP Geolocation Database and IP to City Database | Inside the `location` object, such as `location.country.code2`, plus `time_zone` |
+| IP Geolocation Database and IP to City Database | Inside the `location` object, such as `location.country.code2`, plus `time_zone` at the top level. The Geo Advanced edition also has `connection_type` at the top level |
 | IP to Country Database | Inside the `location.country` object, such as `location.country.code2` |
 | IP Security Database | At the top level, such as `is_vpn` and `threat_score` |
 | IP to ASN Database | Inside the `asn` object, such as `asn.as_number` |
@@ -423,7 +423,7 @@ The flags are strings, so match them with the `^true$` pattern shown above.
 
 **Lists.** The filter cannot copy a whole list: it writes `null` and logs `Not supported MAP and ARRAY`. To get the first provider name, use `%{vpn_provider_names.0}`. Most addresses have an empty list, and the filter logs a warning for each of those records, so add list fields only when you need them.
 
-**Languages.** Replace `.en` in a name path with `cs`, `de`, `es`, `fa`, `fr`, `it`, `ja`, `ko`, `pt`, `ru` or `zh`. A name without a translation is an empty string.
+**Languages.** Replace `.en` in a name path with `cs`, `de`, `es`, `fa`, `fr`, `it`, `ja`, `ko`, `pt`, `ru` or `zh`. A name without a translation is an empty string. Translations cover place names: country, state, district, city, continent, and capital. `company.name`, `abuse.name`, and `location.country.currency.name` hold only `en`.
 
 ---
 

@@ -94,7 +94,7 @@ Below is a structured reference of all actions in this integration.
 Retrieves full geolocation data of a single IPv4/IPv6.
 
 * Input: IP Address  
-* Outputs: country\_name, city, latitude, longitude, zipcode and [many more](https://ipgeolocation.io/documentation/ip-location-api.html#location-json-object-reference)
+* Outputs: location.country\_name, location.city, location.latitude, location.longitude, location.zipcode and [many more](https://ipgeolocation.io/documentation/ip-location-api.html#location-json-object-reference)
 
 **Get Bulk IP Geolocation**
 

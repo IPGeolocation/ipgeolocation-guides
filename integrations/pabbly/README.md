@@ -164,13 +164,13 @@ Retrieves geolocation, country metadata and currency related information for a s
 | `currency` (code, name, symbol) | Yes | Yes |
 | `asn` basic fields (`as_number`, `organization`, `country`) | Yes | Yes |
 | `time_zone` (name, offset, current time, DST details) | Yes | Yes |
-| `network` (connection type, route, is anycast) | No | Yes |
+| `network` (connection type, route, is anycast, is CDN, CDN provider name) | No | Yes |
 | `company` (name, type, domain) | No | Yes |
 | `asn` extended fields (`type`, `domain`, `date_allocated`, `rir`) | No | Yes |
 | `location` accuracy fields via Include `geo_accuracy` (`locality`, `accuracy_radius`, `confidence`) | No | Yes |
 | `location.dma_code` via Include `dma_code` (US only) | No | Yes |
 | `hostname` via Include `hostname`, `liveHostname`, or `hostnameFallbackLive` | No | Yes |
-| `user_agent` object via Include `user_agent` | No | Yes |
+| `user_agent` object via Include `user_agent` (parses the User-Agent header of the API request, which Pabbly Connect sends, not your visitor’s browser; to parse a visitor’s user agent, use Parse User Agent) | No | Yes |
 | `security` object via Include `security` | No | Yes |
 | `abuse` object via Include `abuse` | No | Yes |
 | Response language other than English | No | Yes |
@@ -197,7 +197,7 @@ Returns security and threat intelligence for a single IP address. Requires a `pa
 
 - Required input: IP, for example `2.56.188.34`.
 - Optional inputs: **Fields** (for example `security.threat_score`), **Excludes** (for example `security.is_tor`, `security.is_cloud_provider`).
-- Output: the `security` object, including `threat_score` (0 to 100), `is_proxy`, `is_residential_proxy`, `is_vpn`, `is_tor`, `is_relay`, `is_bot`, `is_spam`, `is_known_attacker`, `is_anonymous`, and `is_cloud_provider`, plus provider names and confidence and last-seen fields where identifiable. See the [IP Security field reference](https://ipgeolocation.io/documentation/ip-security-api.html#security-json-object-reference).
+- Output: the `security` object, including `threat_score` (0 to 100), `is_proxy`, `is_residential_proxy`, `is_vpn`, `is_tor`, `is_relay`, `is_bot`, `is_spam`, `is_known_attacker`, `is_anonymous`, `is_cloud_provider`, `is_known_good_bot`, and `is_corporate_gateway`, plus provider names, `bot_type`, `corporate_gateway_type`, and confidence and last-seen fields where identifiable, and proxy activity counts (`proxy_days_seen_7d`, `proxy_days_seen_30d`, and `proxy_provider_count_30d`). See the [IP Security field reference](https://ipgeolocation.io/documentation/ip-security-api.html#security-json-object-reference).
 
 ![Pabbly Connect Find IP Security action setup with input fields](https://static.ipgeolocation.io/web-assets/images/integrations/pabbly/ip-security.png)
 
@@ -288,7 +288,7 @@ Returns daily Sun and Moon data across a date range.
 Parses a single user agent string into structured client details. Requires a `paid` plan.
 
 - Required input: User Agent, a user agent string, for example `Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/58.0.3029.110 Safari/537.3`.
-- Output: the `user_agent` object, including `name`, `type`, `version`, and `version_major`, plus the nested `device` (name, type, brand, cpu), `engine` (name, type, version), and `operating_system` (name, type, version, build) details. See the [User Agent field reference](https://ipgeolocation.io/documentation/user-agent-api.html#reference-to-user-agent-api-response).
+- Output: the parsed user agent, including `user_agent_string`, `name`, `type`, `version`, and `version_major`, plus the `device` (name, type, brand, cpu), `engine` (name, type, version, major version), and `operating_system` (name, type, version, major version, build) details. See the [User Agent field reference](https://ipgeolocation.io/documentation/user-agent-api.html#reference-to-user-agent-api-response).
 
 ![Pabbly Connect Parse User Agent action setup with input fields](https://static.ipgeolocation.io/web-assets/images/integrations/pabbly/user-agent.png)
 
@@ -297,7 +297,7 @@ Parses a single user agent string into structured client details. Requires a `pa
 Parses many user agent strings in a single request. Requires a `paid` plan.
 
 - Required input: User Agents, a list of up to 50,000 user agent strings, for example `["UA_String1", "UA_String2"]`.
-- Output: an array of parsed `user_agent` objects, one entry per string. See the [User Agent field reference](https://ipgeolocation.io/documentation/user-agent-api.html#reference-to-user-agent-api-response).
+- Output: an array of parsed user agents, one entry per string, each with the same fields as Parse User Agent. See the [User Agent field reference](https://ipgeolocation.io/documentation/user-agent-api.html#reference-to-user-agent-api-response).
 
 ![Pabbly Connect Parse Bulk User Agents action setup with input fields](https://static.ipgeolocation.io/web-assets/images/integrations/pabbly/bulk-user-agents.png)
 

@@ -65,7 +65,7 @@ In your WordPress dashboard go to **Plugins → Add New**, search for **IPGeoloc
 
 ### Enter your API key and plan
 
-Paste the key into the plugin settings and select your plan type: **Developer** (free) or **Paid**. On a paid plan, also choose whether to **Include security data**. Leave it on only if you use the proxy, VPN or Tor shortcode fields. Turn it off to fetch location only, which costs 1 API credit per lookup instead of 3. Country redirects and country access control work either way. On the Developer plan the option is grayed out, because the free plan does not include security data.
+Paste the key into the plugin settings and select your plan type: **Developer** (free) or **Paid**. On a paid plan, also choose whether to **Include security data**. Leave it on only if you use the security shortcode fields, such as `is_anonymous`, `is_proxy` or `is_tor`. Turn it off to fetch location only, which costs 1 API credit per lookup instead of 3. Country redirects and country access control work either way. On the Developer plan the option is grayed out, because the free plan does not include security data.
 
 ![API key and plan type settings in the IPGeolocation.io WordPress plugin](https://static.ipgeolocation.io/web-assets/images/integrations/wordpress/api-config-1.5.0.png)
 
@@ -339,7 +339,7 @@ One match is enough to exclude a page. Matching ignores case and trailing slashe
 ```bash
 [ipgeo country]       United States
 [ipgeo city]          New York
-[ipgeo state]         California
+[ipgeo state]         New York
 [ipgeo country_code]  US
 [ipgeo currency]      USD
 [ipgeo calling_code]  +1
@@ -347,7 +347,7 @@ One match is enough to exclude a page. Matching ignores case and trailing slashe
 
 Available fields: `ip`, `city`, `state`, `country`, `country_code`, `zipcode`, `continent`, `latitude`, `longitude`, `currency`, `currency_name`, `currency_symbol`, `calling_code`, `languages`.
 
-On a paid plan with **Include security data** turned on: `is_proxy`, `is_tor`, `is_anonymous`, `is_cloud_provider`, `cloud_provider`, `threat_score`.
+On a paid plan with **Include security data** turned on: `is_proxy`, `is_tor`, `is_anonymous`, `is_cloud_provider`, `threat_score`.
 
 > [!TIP]
 > If you only need to change a banner, a price or a notice, reach for a shortcode instead of a redirect. The visitor stays on one URL, search engines index one version of the page, and nothing breaks if the location lookup fails.
@@ -415,7 +415,7 @@ The cached page script is marked so that optimization features leave it alone, i
 
 ### Location lookups and API credits
 
-- A lookup costs 1 API credit, or 3 with **Include security data** turned on. Turn it off under **Plan Type** if you do not use the proxy, VPN or Tor fields.
+- A lookup costs 1 API credit, or 3 with **Include security data** turned on. Turn it off under **Plan Type** if you do not use the security fields, such as `is_anonymous`, `is_proxy` or `is_tor`.
 - Each visitor's location is looked up once and cached for 24 hours per IP address by default. A longer cache time, set with the `ipgeo_cache_ttl` filter, helps returning visitors, but every new visitor still needs one lookup. If credits rise faster than your visitor count, see [why credits can run ahead of visitors](https://ipgeolocation.io/help/api-credits-rising-faster-than-visitors).
 - Private and local IP addresses are never sent to the API.
 - A failed lookup is retried after five minutes, so an outage is never stored as a real result.
@@ -676,7 +676,7 @@ Country redirects, country access control and the shortcodes stop working, becau
 
 <details>
 <summary><strong>Can I detect VPN, proxy or Tor users?</strong></summary>
-Yes, on a paid plan with **Include security data** turned on under **Plan Type**. Use `is_proxy`, `is_tor`, `is_anonymous`, `is_cloud_provider` or `cloud_provider` in the display or the conditional shortcodes.
+Yes, on a paid plan with **Include security data** turned on under **Plan Type**. There is no separate VPN field: `is_anonymous` covers VPN, proxy, Tor and relay users together. Use it, or `is_proxy`, `is_tor` or `is_cloud_provider` for a single signal, in the display or the conditional shortcodes.
 </details>
 
 <details>
