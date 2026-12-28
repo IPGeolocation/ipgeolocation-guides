@@ -1,7 +1,7 @@
 # Astronomy API Client-Side Plugin 
 
 ## Overview
-Get sunrise, sunset, moonrise, moonset, moon phases with precise twilight period times in combination with location information. One can get the [astronomy information](https://ipgeolocation.io/astronomy-api.html) from any IP address, geo-coordinates, or street address right in your web application. It is recommended to use the request origin feature (available only in paid plans) to ensure your API key is not exposed publicly. You can add your request origin (your website domain) by logging into your account at [IPGeolocation.io](https://app.ipgeolocation.io/login).
+Get sunrise, sunset, moonrise, moonset, moon phases with precise twilight period times in combination with location information. One can get the [astronomy information](https://ipgeolocation.io/astronomy-api.html) from any IP address, geo-coordinates, or street address right in your web application. Keep your API key out of the page: use the Request Origin feature (available only on paid plans), so the plugin needs no key. You can add your request origin (your website domain) by logging into your account at [IPGeolocation.io](https://app.ipgeolocation.io/login).
 
 ## Table of Contents
 1. [Overview](#overview) 
@@ -41,7 +41,7 @@ To access this service, add the following JavaScript call (usually within the `h
 ```
 
 > [!NOTE]
-> This service will only work when embedded in web pages. No server-side calls will work.
+> This service will only work when embedded in web pages. No server-side calls will work. A route on your own server calls the [Astronomy API](https://ipgeolocation.io/documentation/astronomy-api.html) directly, without this plugin.
 
 ## Plugin Configurations
 

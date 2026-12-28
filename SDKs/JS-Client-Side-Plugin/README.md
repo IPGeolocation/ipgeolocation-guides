@@ -958,7 +958,7 @@ Sample Response (`is_tor` and `is_cloud_provider` omitted):
 
 ## Error Handling
 
-Inspect the `error_message` field in the response to detect any errors. A missing `error_message` typically indicates a successful request, while its presence signals an issue. For example, if you are using a free plan and trying to request security information, you will encounter an error as shown below:
+Inspect the `error_message` field in the response to detect any errors. A missing `error_message` typically indicates a successful request, while its presence signals an issue. The sample below shows the check. The error response under it is what the API returns when a request on the free plan asks for security information:
 
 ```html
 <script>
