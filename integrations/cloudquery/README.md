@@ -172,7 +172,7 @@ Key columns:
 | `geoname_id` | text | GeoNames identifier |
 | `calling_code` | text | International dialing prefix |
 | `tld` | text | Country code top-level domain |
-| `languages` | text | Official languages, comma separated |
+| `languages` | text | Languages spoken in the country, as comma-separated language tags (for example `en-US,es-US,haw,fr`) |
 | `currency_code` | text | ISO 4217 currency code |
 | `currency_name` | text | Currency name |
 | `currency_symbol` | text | Currency symbol |
@@ -184,7 +184,7 @@ Key columns:
 | `as_number` | text | AS number, for example `AS15169` |
 | `asn_organization` | text | Organization holding the ASN |
 | `asn_type` | text | ISP, HOSTING, EDUCATION, GOVERNMENT or BUSINESS. Paid |
-| `asn_rir` | text | ARIN, RIPE, APNIC, LACNIC or AFRINIC. Paid |
+| `asn_rir` | text | Registry that holds the ASN record: ARIN, RIPE, APNIC, LACNIC, AFRINIC, or a national registry such as JPNIC or KRNIC. Paid |
 | `company_name` | text | Company operating the IP. Paid |
 | `company_domain` | text | Company domain. Paid |
 | `timezone_name` | text | IANA time zone name |
@@ -297,7 +297,7 @@ Autonomous System details, looked up by IP address, by AS number, or both. Requi
 | `domain` | text | Primary domain |
 | `date_allocated` | text | Allocation date |
 | `allocation_status` | text | Registry status |
-| `rir` | text | Regional Internet Registry |
+| `rir` | text | Registry that holds the ASN record: ARIN, RIPE, APNIC, LACNIC, AFRINIC, or a national registry such as JPNIC or KRNIC |
 | `num_of_ipv4_routes` | text | Count of announced IPv4 prefixes |
 | `num_of_ipv6_routes` | text | Count of announced IPv6 prefixes |
 | `peers` | text | Peer AS numbers. opt-in |
@@ -334,13 +334,17 @@ Parses each string in `user_agents`. The table is skipped when the list is empty
 | `version` | text | Full version |
 | `version_major` | text | Major version |
 | `device_name` | text | Device model |
-| `device_type` | text | Desktop, Mobile, Tablet |
+| `device_type` | text | Device class, such as Desktop, Phone, Tablet, or Robot |
 | `device_brand` | text | Manufacturer |
 | `device_cpu` | text | CPU architecture |
 | `engine_name` | text | Rendering engine |
+| `engine_type` | text | Engine class, such as Browser or Robot |
 | `engine_version` | text | Engine version |
+| `engine_version_major` | text | Engine major version |
 | `os_name` | text | Operating system |
+| `os_type` | text | Operating system class, such as Desktop, Mobile, or Cloud |
 | `os_version` | text | OS version |
+| `os_version_major` | text | OS major version |
 | `os_build` | text | Build identifier |
 
 Example:
