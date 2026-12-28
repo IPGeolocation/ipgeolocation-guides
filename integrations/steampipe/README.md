@@ -19,7 +19,7 @@ This makes it practical for:
 - Compliance teams who need a repeatable, auditable query against IP intelligence data
 - Data analysts who want to JOIN IP geolocation with their own internal tables
 
-The IPGeolocation.io plugin brings the full [IPGeolocation.io API](https://ipgeolocation.io/documentation.html) into Steampipe as queryable tables.
+The IPGeolocation.io plugin brings four endpoints of the [IPGeolocation.io API](https://ipgeolocation.io/documentation.html) into Steampipe as queryable tables: IP geolocation, IP security, abuse contact, and ASN.
 
 ---
 
@@ -294,17 +294,17 @@ Returns Autonomous System Number (ASN) details for an IP address, including rout
 | asn_name | text | Short registered ASN name |
 | organization | text | Organization owning the ASN |
 | country | text | ISO alpha-2 country of registration |
-| type | text | ASN type: ISP, HOSTING, EDUCATION, GOVERNMENT, BUSINESS |
+| type | text | ASN type: ISP, HOSTING, BUSINESS, EDUCATION, GOVERNMENT, or INDIVIDUAL; empty when the ASN is not classified |
 | domain | text | Organization's primary domain |
 | date_allocated | text | Allocation date (YYYY-MM-DD) |
-| allocation_status | text | e.g. "assigned" |
-| rir | text | Regional Internet Registry (ARIN, RIPE, APNIC, LACNIC, AFRINIC) |
+| allocation_status | text | Registry allocation status, e.g. "ASSIGNED" or "LEGACY" |
+| rir | text | Registry that holds the ASN record: ARIN, RIPE, APNIC, LACNIC, AFRINIC, or a national registry such as JPNIC or KRNIC |
 | num_of_ipv4_routes | bigint | Number of IPv4 prefixes announced |
 | num_of_ipv6_routes | bigint | Number of IPv6 prefixes announced |
 | routes | jsonb | Array of CIDR prefixes announced |
-| peers | jsonb | Array of peer ASNs |
-| upstreams | jsonb | Array of upstream/transit ASNs |
-| downstreams | jsonb | Array of downstream customer ASNs |
+| peers | jsonb | Array of peer ASNs, each an object with `as_number`, `description`, and `country` |
+| upstreams | jsonb | Array of upstream/transit ASNs, each an object with `as_number`, `description`, and `country` |
+| downstreams | jsonb | Array of downstream customer ASNs, each an object with `as_number`, `description`, and `country` |
 | whois_response | text | Raw WHOIS text |
 
 **Example:**
