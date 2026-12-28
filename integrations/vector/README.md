@@ -84,7 +84,10 @@ This is the complete IP Security Database record for `37.120.202.92`, a VPN exit
   "is_tor": "false",
   "is_vpn": "true",
   "proxy_confidence_score": 99,
+  "proxy_days_seen_30d": 0,
+  "proxy_days_seen_7d": 0,
   "proxy_last_seen": "2026-09-08",
+  "proxy_provider_count_30d": 0,
   "proxy_provider_names": [],
   "relay_provider_name": "",
   "threat_score": 50,
@@ -323,6 +326,8 @@ if err == null {
 }
 ```
 
+Bundles that include IP Security ship two MMDB files, `db-ip-security.mmdb` and the location file, so declare two enrichment tables and look up both.
+
 ---
 
 ## Recipes
@@ -438,13 +443,13 @@ A failed assertion prints the expected and actual values and exits with a non-ze
 
 ## Keeping the databases up to date
 
-IPGeolocation.io publishes new databases daily or weekly, depending on your plan. Vector keeps each table in memory, so a new file takes effect when Vector reloads. Downloads come as ZIP archives that contain the MMDB files of your plan together with a `checksum.txt` of SHA-256 hashes, so an update has three parts:
+IPGeolocation.io publishes new databases daily or weekly, depending on your plan. Vector keeps each table in memory, so a new file takes effect when Vector reloads. Each database or bundle downloads as its own ZIP archive with its MMDB file (two for bundles that include IP Security) together with a `checksum.txt` of SHA-256 hashes, so an update has three parts:
 
 1. Unpack the archive next to the live files, and confirm both the hashes and the databases themselves.
 2. Rename each new MMDB file over the old one. The rename is atomic.
 3. Send Vector a `SIGHUP`: `kill -HUP <pid>`, or `docker kill --signal HUP <container>` in Docker. Vector reloads the configuration and the enrichment tables without stopping.
 
-This script covers all three. Put the MMDB download link from your IPGeolocation.io account in `DOWNLOAD_URL`. It relies on `curl`, `unzip`, `sha256sum` and the [mmdbio command-line tool](https://ipgeolocation.io/cli/mmdbio), and a release that fails any check never replaces a good file:
+This script covers all three. Put the MMDB download link of one database or bundle from your IPGeolocation.io account in `DOWNLOAD_URL`. If you use several, run a copy of the script for each link. It relies on `curl`, `unzip`, `sha256sum` and the [mmdbio command-line tool](https://ipgeolocation.io/cli/mmdbio), and a release that fails any check never replaces a good file:
 
 ```sh
 #!/bin/sh

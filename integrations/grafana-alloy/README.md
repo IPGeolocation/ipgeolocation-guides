@@ -332,6 +332,8 @@ If your plan ships a combined database, such as location, company and ASN data i
   }
 ```
 
+Bundles that include IP Security ship two MMDB files, `db-ip-security.mmdb` and the location file, so give each its own `stage.geoip` block.
+
 ### Labels or structured metadata
 
 Loki indexes labels, and every new label value creates a new stream. Keep labels for values with few possible values, and put everything else in structured metadata, which you can still filter on in LogQL.
@@ -532,7 +534,7 @@ loki.process "ipgeo" {
 
 The pointer file holds only the name of the current file, not its full path, so the same pointer file works on the host and inside a container.
 
-Releases are delivered as ZIP archives holding the MMDB file of each database in your plan, a `README.md` and a `checksum.txt` of SHA-256 hashes. The file names inside never change, so this script renames each database to a dated name as it installs it. It confirms the hashes and validates every database with the [mmdbio command-line tool](https://ipgeolocation.io/cli/mmdbio) first, then updates one pointer file per database with an atomic rename, and finally deletes old copies. Set `DOWNLOAD_URL` to the MMDB download link from your IPGeolocation.io account; the script also needs `curl`, `unzip` and `sha256sum`. Run it once before you start Alloy, so the dated files and pointer files exist, then schedule it with cron to match your release cycle:
+Each database or bundle is delivered as its own ZIP archive holding its MMDB file (two for bundles that include IP Security), a `README.md` and a `checksum.txt` of SHA-256 hashes. The file names inside never change, so this script renames each database to a dated name as it installs it. It confirms the hashes and validates every database with the [mmdbio command-line tool](https://ipgeolocation.io/cli/mmdbio) first, then updates one pointer file per database with an atomic rename, and finally deletes old copies. Set `DOWNLOAD_URL` to the MMDB download link of one database or bundle in your IPGeolocation.io account. If you use several, run a copy of the script for each link. The script also needs `curl`, `unzip` and `sha256sum`. Run it once before you start Alloy, so the dated files and pointer files exist, then schedule it with cron to match your release cycle:
 
 ```sh
 #!/bin/sh
