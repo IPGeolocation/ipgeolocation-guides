@@ -295,6 +295,8 @@ Some plans deliver several databases in one file, such as location, company and 
         - company remote_addr %{company.name.en}
 ```
 
+Bundles that include IP Security ship two MMDB files, `db-ip-security.mmdb` and the location file, so add one filter for each.
+
 ### Classic configuration format
 
 If you use the classic `.conf` format, the same filter looks like this:
@@ -450,7 +452,7 @@ service:
 
 Fluent Bit then reopens its files when it receives `SIGHUP` (`kill -HUP <pid>`, or `docker kill --signal HUP <container>` in Docker).
 
-This script installs a release safely. A release arrives as a ZIP archive with the MMDB file of each database in your plan, a `README.md`, and a `checksum.txt` that lists a SHA-256 hash for every file. The script unpacks the archive beside the live files, refuses it if a hash or a database check fails, moves the new MMDB files into place and sends Fluent Bit a `SIGHUP`. Set `DOWNLOAD_URL` to the MMDB download link in your IPGeolocation.io account. Besides `curl`, the script needs `unzip`, `sha256sum` and the [mmdbio command-line tool](https://ipgeolocation.io/cli/mmdbio):
+This script installs a release safely. Each database or bundle arrives as its own ZIP archive with its MMDB file (two for bundles that include IP Security), a `README.md`, and a `checksum.txt` that lists a SHA-256 hash for every file. The script unpacks the archive beside the live files, refuses it if a hash or a database check fails, moves the new MMDB files into place and sends Fluent Bit a `SIGHUP`. Set `DOWNLOAD_URL` to the MMDB download link of one database or bundle in your IPGeolocation.io account. If you use several, run a copy of the script for each link. Besides `curl`, the script needs `unzip`, `sha256sum` and the [mmdbio command-line tool](https://ipgeolocation.io/cli/mmdbio):
 
 ```sh
 #!/bin/sh
@@ -540,7 +542,7 @@ Daily or weekly, depending on your plan. Fluent Bit picks up a new file after a 
 
 <details>
 <summary><strong>Can I use more than one database in the same pipeline?</strong></summary>
-Yes. Add one `geoip2` filter per database file, as in the quick start, or use a combined database and read every value with one filter.
+Yes. Add one `geoip2` filter per database file, as in the quick start, or use a combined database, such as location, company and ASN, and read its values with one filter. Bundles that include IP Security ship two MMDB files, `db-ip-security.mmdb` and the location file, so add one filter for each.
 </details>
 
 ---
