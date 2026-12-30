@@ -331,7 +331,7 @@ With the quick start files, it prints `37.120.202.92 US`, `5.45.96.188 DE` and s
 
 Depending on your plan, you get a new release from IPGeolocation.io daily, weekly, or monthly. DuckDB needs no reload: in testing, the next query after a file was replaced already returned the new data, even in the same session.
 
-A release is a ZIP archive. Inside are the MMDB files of your plan, a `README.md` and a `checksum.txt` with one SHA-256 hash per file. To install one, unpack it beside the current files, confirm the hashes and the databases, and rename the new files over the old ones, so a query never reads a half-written file. The script below does exactly that with `curl`, `unzip`, `sha256sum` and the [mmdbio command-line tool](https://ipgeolocation.io/cli/mmdbio). Fill in `DOWNLOAD_URL` with the MMDB download link from your IPGeolocation.io account:
+A release is a ZIP archive. Inside are the MMDB files of your plan, a `README.md` and a `checksum.txt` with one SHA-256 hash per file. To install one, unpack it beside the current files, confirm the hashes and the databases, and rename the new files over the old ones, so a query never reads a half-written file. The script below does exactly that with `curl`, `openssl`, `unzip`, `sha256sum` and the [mmdbio command-line tool](https://ipgeolocation.io/cli/mmdbio). Fill in `DOWNLOAD_URL` with the MMDB download link from your IPGeolocation.io account. Before the first run, save the public key from your Public Key URL as `/data/ipgeolocation/public-key.pem`:
 
 ```sh
 #!/bin/sh
@@ -340,11 +340,16 @@ set -eu
 
 DB_DIR=/data/ipgeolocation
 DOWNLOAD_URL="<MMDB download link from your IPGeolocation.io account>"
+SIGNATURE_URL="<the archive URL with downloadSignature=true>"
+PUBLIC_KEY="$DB_DIR/public-key.pem"  # saved once from your Public Key URL
 
 # 1. Unpack the release in a temporary folder beside the live databases.
 WORK=$(mktemp -d "$DB_DIR/.release.XXXXXX")
 trap 'rm -rf "$WORK"' EXIT
 curl -fsSL -o "$WORK/release.zip" "$DOWNLOAD_URL"
+curl -fsSL -o "$WORK/release.sig" "$SIGNATURE_URL"
+openssl dgst -sha256 -verify "$PUBLIC_KEY" -signature "$WORK/release.sig" "$WORK/release.zip"
+rm "$WORK/release.sig"
 # -DD stamps the unpacked files with the current time, not the archive's.
 unzip -q -DD "$WORK/release.zip" -d "$WORK"
 rm "$WORK/release.zip"

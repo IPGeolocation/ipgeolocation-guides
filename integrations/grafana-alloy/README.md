@@ -534,7 +534,7 @@ loki.process "ipgeo" {
 
 The pointer file holds only the name of the current file, not its full path, so the same pointer file works on the host and inside a container.
 
-Each database or bundle is delivered as its own ZIP archive holding its MMDB file (two for bundles that include IP Security), a `README.md` and a `checksum.txt` of SHA-256 hashes. The file names inside never change, so this script renames each database to a dated name as it installs it. It confirms the hashes and validates every database with the [mmdbio command-line tool](https://ipgeolocation.io/cli/mmdbio) first, then updates one pointer file per database with an atomic rename, and finally deletes old copies. Set `DOWNLOAD_URL` to the MMDB download link of one database or bundle in your IPGeolocation.io account. If you use several, run a copy of the script for each link. The script also needs `curl`, `unzip` and `sha256sum`. Run it once before you start Alloy, so the dated files and pointer files exist, then schedule it with cron to match your release cycle:
+Each database or bundle is delivered as its own ZIP archive holding its MMDB file (two for bundles that include IP Security), a `README.md` and a `checksum.txt` of SHA-256 hashes. The file names inside never change, so this script renames each database to a dated name as it installs it. It confirms the hashes and validates every database with the [mmdbio command-line tool](https://ipgeolocation.io/cli/mmdbio) first, then updates one pointer file per database with an atomic rename, and finally deletes old copies. Set `DOWNLOAD_URL` to the MMDB download link of one database or bundle in your IPGeolocation.io account. If you use several, run a copy of the script for each link. Before the first run, save the public key from your Public Key URL as `/usr/local/share/ipgeolocation/public-key.pem`. The script also needs `curl`, `openssl`, `unzip` and `sha256sum`. Run it once before you start Alloy, so the dated files and pointer files exist, then schedule it with cron to match your release cycle:
 
 ```sh
 #!/bin/sh
@@ -543,12 +543,17 @@ set -eu
 
 DB_DIR=/usr/local/share/ipgeolocation
 DOWNLOAD_URL="<MMDB download link from your IPGeolocation.io account>"
+SIGNATURE_URL="<the archive URL with downloadSignature=true>"
+PUBLIC_KEY="$DB_DIR/public-key.pem"  # saved once from your Public Key URL
 STAMP=$(date +%Y%m%d%H%M%S)
 
 # 1. Unpack the release in a temporary folder beside the live databases.
 WORK=$(mktemp -d "$DB_DIR/.release.XXXXXX")
 trap 'rm -rf "$WORK"' EXIT
 curl -fsSL -o "$WORK/release.zip" "$DOWNLOAD_URL"
+curl -fsSL -o "$WORK/release.sig" "$SIGNATURE_URL"
+openssl dgst -sha256 -verify "$PUBLIC_KEY" -signature "$WORK/release.sig" "$WORK/release.zip"
+rm "$WORK/release.sig"
 # -DD stamps the unpacked files with the current time, not the archive's.
 unzip -q -DD "$WORK/release.zip" -d "$WORK"
 rm "$WORK/release.zip"
