@@ -228,7 +228,7 @@ Linux also keeps the parts of the files that lookups touch in its page cache, an
 
 ## Keeping the databases up to date
 
-IPGeolocation.io publishes new database releases daily or weekly, depending on your plan, with the same file names. To install a release:
+IPGeolocation.io publishes new database releases daily, weekly, or monthly, depending on your plan, with the same file names. To install a release:
 
 1. Unpack it into a folder on the same disk as the live files, for example `/opt/ipgeolocation/.release`, and run `sha256sum -c checksum.txt` there.
 2. Move each new `.mmdb` file over the old one with `mv`. The rename is atomic, so a lookup never reads a half-copied file.
@@ -247,7 +247,7 @@ New collections and notebook cells open the new files. You don't need to restart
 
 **Some IPs have no data.** The IP is not in that database, for example a private address.
 
-**The security flags are empty.** The folder has no IP Security Database, or it has no record for the IP. This is different from `false`. Older versions of the IP Security Database have fewer flags: version 1 has no VPN or relay flag, so `IsVPN` and `IsRelay` stay empty with it.
+**The security flags are empty.** The folder has no IP Security Database, or it has no record for the IP. This is different from `false`.
 
 **`Server.Enrichment.GeoIP` returns empty columns.** That built-in artifact expects MaxMind's field names. Use `Server.Enrichment.IPGeolocation`.
 

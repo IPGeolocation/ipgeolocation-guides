@@ -23,7 +23,7 @@ The lookups run against files on your own machine. There are no API calls and no
 - **Every IP database works.** Geolocation, security, ASN, company, ISP, abuse contact, hosting and residential proxy data all come in MMDB format and use the same filter. IP WHOIS works too once you request it in MMDB format; its standard download is NDJSON.
 - **IPv4 and IPv6.** Each file covers both address families.
 - **Names in 12 languages.** City, region and country names are stored in English, Czech, German, Spanish, Persian, French, Italian, Japanese, Korean, Portuguese, Russian and Chinese.
-- **Fresh data without downtime.** Databases are updated daily or weekly, depending on your plan, and Fluent Bit can load a new file without a restart.
+- **Fresh data without downtime.** Databases are updated daily, weekly, or monthly, depending on your plan, and Fluent Bit can load a new file without a restart.
 - **Private and predictable.** Lookups happen locally. IP addresses in your logs never leave your network, and there is no per-request cost.
 
 ## Common use cases
@@ -441,7 +441,7 @@ The flags are strings, so match them with the `^true$` pattern shown above.
 
 ## Keeping the databases up to date
 
-IPGeolocation.io updates the databases daily or weekly, depending on your plan. Fluent Bit opens each file when it starts and keeps reading that copy, so a new file on disk takes effect only after a reload or restart.
+IPGeolocation.io updates the databases daily, weekly, or monthly, depending on your plan. Fluent Bit opens each file when it starts and keeps reading that copy, so a new file on disk takes effect only after a reload or restart.
 
 To reload without stopping Fluent Bit, turn on hot reload:
 
@@ -537,7 +537,7 @@ Yes. Each database covers IPv4 and IPv6, and the filter looks up both.
 
 <details>
 <summary><strong>How often are the databases updated?</strong></summary>
-Daily or weekly, depending on your plan. Fluent Bit picks up a new file after a reload or restart.
+Daily, weekly, or monthly, depending on your plan. Fluent Bit picks up a new file after a reload or restart.
 </details>
 
 <details>
