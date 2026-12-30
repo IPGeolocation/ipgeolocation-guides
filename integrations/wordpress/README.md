@@ -347,7 +347,7 @@ One match is enough to exclude a page. Matching ignores case and trailing slashe
 
 Available fields: `ip`, `city`, `state`, `country`, `country_code`, `zipcode`, `continent`, `latitude`, `longitude`, `currency`, `currency_name`, `currency_symbol`, `calling_code`, `languages`.
 
-On a paid plan with **Include security data** turned on: `is_proxy`, `is_tor`, `is_anonymous`, `is_cloud_provider`, `threat_score`.
+On a paid plan with **Include security data** turned on: `is_proxy`, `is_tor`, `is_anonymous`, `is_cloud_provider`, `cloud_provider`, `threat_score`.
 
 > [!TIP]
 > If you only need to change a banner, a price or a notice, reach for a shortcode instead of a redirect. The visitor stays on one URL, search engines index one version of the page, and nothing breaks if the location lookup fails.
@@ -546,6 +546,10 @@ Before version 1.5.0, the first save of [country access control](#country-access
 | `IPGEO_DISABLE_IP_ACCESS` | constant | Turns off IP rules, for [lockout recovery](#lockout-protection) |
 
 ## Changelog
+
+### 1.5.1
+
+- Fixed: `[ipgeo cloud_provider]` was always empty. It now shows the name of the cloud provider
 
 ### 1.5.0
 
