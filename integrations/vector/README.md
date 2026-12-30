@@ -6,7 +6,7 @@ Vector can look up any IP address in an IPGeolocation.io database while events a
 
 The examples in this guide combine three databases: the [IP Geolocation Database](https://ipgeolocation.io/ip-geolocation-database.html) for country, region, city, coordinates and time zone, the [IP Security Database](https://ipgeolocation.io/ip-security-database.html) for VPN, proxy and Tor flags and a threat score, and the [IP to ASN Database](https://ipgeolocation.io/ip-asn-database.html) for the [autonomous system number (ASN)](https://ipgeolocation.io/guides/what-is-an-asn) and its owner.
 
-Every other IPGeolocation.io IP database works the same way: the IP to Country, IP to City and IP to ASN databases, the [IP to Company Database](https://ipgeolocation.io/ip-company-database.html), [IP Abuse Contact Database](https://ipgeolocation.io/ip-abuse-contact-database.html), [IP WHOIS Database](https://ipgeolocation.io/ip-whois-database.html) (MMDB on request), [IP to Hosting Database](https://ipgeolocation.io/ip-hosting-database.html) and [Residential Proxy Database](https://ipgeolocation.io/residential-proxy-database.html), plus combined databases that pack several of them into one file.
+Every other IPGeolocation.io IP database works the same way: the IP to Country, IP to City and IP to ISP databases, the [IP to Company Database](https://ipgeolocation.io/ip-company-database.html), [IP Abuse Contact Database](https://ipgeolocation.io/ip-abuse-contact-database.html), [IP WHOIS Database](https://ipgeolocation.io/ip-whois-database.html) (MMDB on request), [IP to Hosting Database](https://ipgeolocation.io/ip-hosting-database.html) and [Residential Proxy Database](https://ipgeolocation.io/residential-proxy-database.html), plus combined databases that pack several of them into one file.
 
 The files sit next to Vector, so enrichment adds no network round trip and no per-event cost, and the IP addresses in your events stay inside your infrastructure. For help choosing, see [when to use an IP database instead of an API](https://ipgeolocation.io/guides/ip-geolocation-api-vs-database-guide).
 
@@ -443,7 +443,7 @@ A failed assertion prints the expected and actual values and exits with a non-ze
 
 ## Keeping the databases up to date
 
-IPGeolocation.io publishes new databases daily or weekly, depending on your plan. Vector keeps each table in memory, so a new file takes effect when Vector reloads. Each database or bundle downloads as its own ZIP archive with its MMDB file (two for bundles that include IP Security) together with a `checksum.txt` of SHA-256 hashes, so an update has three parts:
+IPGeolocation.io publishes new databases daily, weekly, or monthly, depending on your plan. Vector keeps each table in memory, so a new file takes effect when Vector reloads. Each database or bundle downloads as its own ZIP archive with its MMDB file (two for bundles that include IP Security) together with a `checksum.txt` of SHA-256 hashes, so an update has three parts:
 
 1. Unpack the archive next to the live files, and confirm both the hashes and the databases themselves.
 2. Rename each new MMDB file over the old one. The rename is atomic.

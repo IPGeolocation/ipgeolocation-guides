@@ -6,7 +6,7 @@ DuckDB can join IP intelligence onto your data with nothing but SQL. A community
 
 The examples combine three IPGeolocation.io databases. The [IP Geolocation Database](https://ipgeolocation.io/ip-geolocation-database.html) places each address in a country, region and city, with coordinates and a time zone. The [IP Security Database](https://ipgeolocation.io/ip-security-database.html) flags VPNs, proxies and Tor and provides a threat score for each address. The [IP to ASN Database](https://ipgeolocation.io/ip-asn-database.html) identifies the network by its [Autonomous System Number](https://ipgeolocation.io/guides/what-is-an-asn) and owner.
 
-Nothing in the extension is specific to those three. You can query the IP to Country, IP to City and IP to ASN databases, the [IP to Company Database](https://ipgeolocation.io/ip-company-database.html), [IP Abuse Contact Database](https://ipgeolocation.io/ip-abuse-contact-database.html), [IP WHOIS Database](https://ipgeolocation.io/ip-whois-database.html) (MMDB on request), [IP to Hosting Database](https://ipgeolocation.io/ip-hosting-database.html) and [Residential Proxy Database](https://ipgeolocation.io/residential-proxy-database.html) in exactly the same way, along with combined databases.
+Nothing in the extension is specific to those three. You can query the IP to Country, IP to City and IP to ISP databases, the [IP to Company Database](https://ipgeolocation.io/ip-company-database.html), [IP Abuse Contact Database](https://ipgeolocation.io/ip-abuse-contact-database.html), [IP WHOIS Database](https://ipgeolocation.io/ip-whois-database.html) (MMDB on request), [IP to Hosting Database](https://ipgeolocation.io/ip-hosting-database.html) and [Residential Proxy Database](https://ipgeolocation.io/residential-proxy-database.html) in the same way. Most combined databases are one MMDB file, such as `db-ip-city-company-asn.mmdb`. Bundles that include IP Security ship two MMDB files, `db-ip-security.mmdb` and the location file, so query each file with the expression for its database.
 
 DuckDB runs inside your process, and the databases are local files, so analysis needs no API key, no rate limit and no network access once the extension is installed. For when a hosted API is the better fit, see [choosing between an IP geolocation API and a database](https://ipgeolocation.io/guides/ip-geolocation-api-vs-database-guide).
 
@@ -50,7 +50,7 @@ The IPGeolocation.io lookups come from the open-source community extension named
 | `mmdb_record('databases/db-ip-security.mmdb', '37.120.202.92', 'threat_score')` | `{"threat_score":50}` |
 | `mmdb_record('databases/db-ip-asn.mmdb', '37.120.202.92', 'asn')` | `{"asn":{"as_number":"9009","country_code":"RO","domain":"m247.com","organization":"M247 Europe SRL","type":"HOSTING"}}` |
 
-DuckDB's `->>` operator reads a value out of that JSON as text. `mmdb_record(..., 'asn') ->> '$.asn.organization'` returns `M247 Europe SRL`. Security flags arrive as the text `true` or `false`, scores as JSON numbers, and provider names as JSON arrays.
+DuckDB's `->>` operator reads a value out of that JSON as text. `mmdb_record(..., 'asn') ->> '$.asn.organization'` returns `M247 Europe SRL`. Security flags arrive as the text `true` or `false`, scores as JSON numbers, and VPN and proxy provider names as JSON arrays (`relay_provider_name`, `cloud_provider_name`, `bot_operator_name` and `corporate_gateway_provider_name` are plain text).
 
 ---
 
@@ -171,7 +171,7 @@ This direct form is fine for small files. For large ones, use the pattern in "[E
 | First list entry | `mmdb_record(f, ip, 'vpn_provider_names') ->> '$.vpn_provider_names[0]'` |
 | Whole list as `VARCHAR[]` | `from_json(mmdb_record(f, ip, 'vpn_provider_names') -> '$.vpn_provider_names', '["VARCHAR"]')` |
 
-Names are stored in several languages. Change `en` in a path to `cs`, `de`, `es`, `fa`, `fr`, `it`, `ja`, `ko`, `pt`, `ru` or `zh`; a name without a translation is an empty string.
+Place names (city, district, state, country, continent and capital) are stored in several languages. Change `en` in a path to `cs`, `de`, `es`, `fa`, `fr`, `it`, `ja`, `ko`, `pt`, `ru` or `zh`; a name without a translation is an empty string.
 
 ### An expression for each database
 
@@ -195,7 +195,7 @@ Here `f` is the database file and `ip` the address column:
 
 In the IP to ISP Database, the AS number is a top-level key of its own (`mmdb_record(f, ip, 'asn') ->> '$.asn'`), and so is the country (`'country'`). An ISP and the AS that routes its traffic are not always the same organization; [how an ISP differs from an ASN](https://ipgeolocation.io/guides/what-is-an-isp-and-how-is-it-different-from-an-asn) explains the difference.
 
-The [IP Security Database documentation](https://ipgeolocation.io/documentation/ip-security-database.html) describes every security key, including the [residential proxy](https://ipgeolocation.io/residential-proxy-database.html) and relay flags and the confidence scores.
+The [IP Security Database documentation](https://ipgeolocation.io/documentation/ip-security-database.html) describes every security key, including the residential proxy and relay flags and the confidence scores.
 
 ### Reusable macros
 
@@ -212,7 +212,7 @@ CREATE OR REPLACE MACRO ipgeo_asn(ip) AS
     mmdb_record('databases/db-ip-asn.mmdb', ip, 'asn')::JSON -> 'asn';
 ```
 
-With them, the quick start columns become one-liners:
+With them, lookups become one-liners:
 
 ```sql
 SELECT
@@ -329,7 +329,7 @@ With the quick start files, it prints `37.120.202.92 US`, `5.45.96.188 DE` and s
 
 ## Keeping the databases up to date
 
-Depending on your plan, IPGeolocation.io publishes new releases every day or every week. DuckDB needs no reload: in testing, the next query after a file was replaced already returned the new data, even in the same session.
+Depending on your plan, you get a new release from IPGeolocation.io daily, weekly, or monthly. DuckDB needs no reload: in testing, the next query after a file was replaced already returned the new data, even in the same session.
 
 A release is a ZIP archive. Inside are the MMDB files of your plan, a `README.md` and a `checksum.txt` with one SHA-256 hash per file. To install one, unpack it beside the current files, confirm the hashes and the databases, and rename the new files over the old ones, so a query never reads a half-written file. The script below does exactly that with `curl`, `unzip`, `sha256sum` and the [mmdbio command-line tool](https://ipgeolocation.io/cli/mmdbio). Fill in `DOWNLOAD_URL` with the MMDB download link from your IPGeolocation.io account:
 
@@ -403,7 +403,7 @@ No. Lookups read the local MMDB files. The only network access is the one-time e
 
 <details>
 <summary><strong>Which IPGeolocation.io databases can I query?</strong></summary>
-All IP databases in their MMDB edition, and combined databases too. [An expression for each database](#an-expression-for-each-database) above has a starting point for each.
+All IP databases in their MMDB edition, and combined databases too. Bundles that include IP Security ship two MMDB files, so query each file with the expression for its database. [An expression for each database](#an-expression-for-each-database) above has a starting point for each.
 </details>
 
 <details>

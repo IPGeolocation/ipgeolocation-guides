@@ -124,7 +124,7 @@ These steps add location, security and network variables to every request on a D
 
 Copy the three MMDB files from your account to `/usr/local/share/ipgeolocation`:
 
-```text
+```text title="Folder layout"
 /usr/local/share/ipgeolocation/
 ├── db-ip-asn.mmdb
 ├── db-ip-location.mmdb
@@ -266,6 +266,9 @@ MaxMindDBEnv IPGEO_CLOUD_PROVIDER       SECURITY/cloud_provider_name
 MaxMindDBEnv IPGEO_VPN_CONFIDENCE       SECURITY/vpn_confidence_score
 MaxMindDBEnv IPGEO_PROXY_CONFIDENCE     SECURITY/proxy_confidence_score
 MaxMindDBEnv IPGEO_VPN_PROVIDER         SECURITY/vpn_provider_names/0
+MaxMindDBEnv IPGEO_IS_KNOWN_GOOD_BOT    SECURITY/is_known_good_bot
+MaxMindDBEnv IPGEO_IS_CORPORATE_GATEWAY SECURITY/is_corporate_gateway
+MaxMindDBEnv IPGEO_BOT_CONFIDENCE       SECURITY/bot_confidence_score
 ```
 
 What each signal means, from relay services to [residential proxies](https://ipgeolocation.io/residential-proxy-database.html), is described in the [IP Security Database documentation](https://ipgeolocation.io/documentation/ip-security-database.html).
@@ -384,7 +387,7 @@ Place it in the server or virtual host configuration. A visitor from Frankfurt w
 | Path not in the record | | The variable is not set. |
 | Address not in the database | | Only `MMDB_ADDR` and `MMDB_INFO` are set. |
 
-**Lists.** Provider names are lists. A path that ends at the list, such as `SECURITY/vpn_provider_names`, sets nothing and writes `Database error: unknown data type` to the error log on every request. Add an index, `SECURITY/vpn_provider_names/0`, to read the first name.
+**Lists.** VPN and proxy provider names are lists. A path that ends at the list, such as `SECURITY/vpn_provider_names`, sets nothing and writes `Database error: unknown data type` to the error log on every request. Add an index, `SECURITY/vpn_provider_names/0`, to read the first name. `cloud_provider_name`, `relay_provider_name`, `bot_operator_name` and `corporate_gateway_provider_name` are plain text and need no index.
 
 **Languages.** Place names exist in `cs`, `de`, `en`, `es`, `fa`, `fr`, `it`, `ja`, `ko`, `pt`, `ru` and `zh`. Change the last part of the path, as in `LOCATION/location/city/name/de`. A missing translation gives an empty value.
 
@@ -392,7 +395,7 @@ Place it in the server or virtual host configuration. A visitor from Frankfurt w
 
 ## Keeping the databases up to date
 
-IPGeolocation.io issues new database releases daily or weekly, depending on your plan. Apache opens each file when it reads its configuration, so a replaced file is used only after a graceful restart. `apachectl graceful` lets current requests finish while new workers pick up the new files.
+IPGeolocation.io issues new database releases daily, weekly, or monthly, depending on your plan. Apache opens each file when it reads its configuration, so a replaced file is used only after a graceful restart. `apachectl graceful` lets current requests finish while new workers pick up the new files.
 
 Each release arrives as a ZIP archive. It holds the MMDB file of the database, or several files for a combined plan, along with a `README.md` and a `checksum.txt` with the SHA-256 hash of every file. Installing a release safely takes four steps:
 
@@ -490,7 +493,7 @@ Yes. With `mod_php`, each variable appears in `$_SERVER`, for example `$_SERVER[
 
 <details>
 <summary><strong>Is an IPGeolocation.io API key involved?</strong></summary>
-No. Apache reads the downloaded files directly and makes no outgoing requests. Your database plan only matters when you download new releases.
+No. Apache reads the downloaded files directly and makes no outgoing requests. Your API key is only part of the download link you use to fetch new releases.
 </details>
 
 <details>
@@ -518,4 +521,6 @@ No. A graceful restart with `apachectl graceful` loads the new file while curren
 - [IP to ASN Database documentation](https://ipgeolocation.io/documentation/ip-asn-database-lite.html)
 - [IP to Company Database documentation](https://ipgeolocation.io/documentation/ip-company-database.html)
 - [IPGeolocation.io Nginx module, for sites that run Nginx](https://ipgeolocation.io/documentation/nginx-integration)
+- [IPGeolocation.io Kong plugin, for Kong Gateway](https://ipgeolocation.io/documentation/kong-integration)
+- [IPGeolocation.io Traefik plugin, for sites behind Traefik](https://ipgeolocation.io/documentation/traefik-integration)
 - [All IPGeolocation.io integrations](https://ipgeolocation.io/integrations.html)

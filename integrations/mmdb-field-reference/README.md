@@ -286,7 +286,7 @@ Fields marked `<lang>` hold one value per language. Replace `<lang>` with one of
 
 ## Database updates in each tool
 
-IPGeolocation.io publishes new releases daily or weekly, depending on the plan. In every tool, install a release with an atomic rename: write the new file next to the old one, then rename it over the old name. What happens next depends on the tool:
+IPGeolocation.io publishes new releases daily, weekly, or monthly, depending on the plan. In every tool, install a release with an atomic rename: write the new file next to the old one, then rename it over the old name. What happens next depends on the tool:
 
 | Tool | How a new file takes effect |
 | --- | --- |

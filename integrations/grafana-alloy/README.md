@@ -6,7 +6,7 @@ Grafana Alloy can attach IPGeolocation.io data to log lines before they reach Gr
 
 This guide pairs three databases. The [IP Geolocation Database](https://ipgeolocation.io/ip-geolocation-database.html) supplies country, region, city, coordinates and time zone. The [IP Security Database](https://ipgeolocation.io/ip-security-database.html) supplies anonymity signals such as VPN, proxy and Tor flags, plus a threat score. The [IP to ASN Database](https://ipgeolocation.io/ip-asn-database.html) supplies the [AS number](https://ipgeolocation.io/guides/what-is-an-asn) and the organization that runs the network.
 
-Alloy is not limited to those three. `stage.geoip` reads every IPGeolocation.io IP database: the IP to Country, IP to City and IP to ASN databases, the [IP to Company Database](https://ipgeolocation.io/ip-company-database.html), [IP Abuse Contact Database](https://ipgeolocation.io/ip-abuse-contact-database.html), [IP WHOIS Database](https://ipgeolocation.io/ip-whois-database.html) (MMDB on request), [IP to Hosting Database](https://ipgeolocation.io/ip-hosting-database.html) and [Residential Proxy Database](https://ipgeolocation.io/residential-proxy-database.html), as well as combined databases that merge several of them into one file.
+Alloy is not limited to those three. `stage.geoip` reads every IPGeolocation.io IP database: the IP to Country, IP to City and IP to ISP databases, the [IP to Company Database](https://ipgeolocation.io/ip-company-database.html), [IP Abuse Contact Database](https://ipgeolocation.io/ip-abuse-contact-database.html), [IP WHOIS Database](https://ipgeolocation.io/ip-whois-database.html) (MMDB on request), [IP to Hosting Database](https://ipgeolocation.io/ip-hosting-database.html) and [Residential Proxy Database](https://ipgeolocation.io/residential-proxy-database.html), as well as combined databases that merge several of them into one file.
 
 Because the databases are files on the Alloy host, enriching a line needs no network call and adds no usage charge, and client addresses stay in your environment. [Comparing an IP geolocation API with a database](https://ipgeolocation.io/guides/ip-geolocation-api-vs-database-guide) explains when each one fits.
 
@@ -263,7 +263,7 @@ Once this works, point `local.file_match` at your real logs and replace `loki.ec
 
 Each entry in `custom_lookups` has two parts:
 
-```text
+```text title="Entry syntax"
 "<name of the new value>" = "<path in the database>",
 ```
 
@@ -499,7 +499,7 @@ Alloy hands every value to Loki as a string. LogQL can still compare numbers, as
 
 ## Keeping the databases up to date
 
-New database releases arrive daily or weekly, depending on your plan. Alloy opens each file when the stage starts and keeps reading that copy. A configuration reload (`POST /-/reload` or `SIGHUP`) does not reopen it while the configuration is unchanged. Use one of these two methods.
+New database releases arrive daily, weekly, or monthly, depending on your plan. Alloy opens each file when the stage starts and keeps reading that copy. A configuration reload (`POST /-/reload` or `SIGHUP`) does not reopen it while the configuration is unchanged. Use one of these two methods.
 
 ### Option 1: Restart Alloy
 

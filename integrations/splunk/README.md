@@ -9,7 +9,7 @@ Version 4.2.0 also gives you a **Security Overview dashboard** and four ready-ma
 The app ships four custom SPL commands (`ipgeolocation`, `ipgeolocationbatch`, `ipsecurity`, `ipsecuritybatch`) and two lookup methods:
 
 - **API mode** queries the [IPGeolocation.io IP Location API](https://ipgeolocation.io/documentation/ip-location-api.html) and [IP Security API](https://ipgeolocation.io/documentation/ip-security-api.html) over HTTPS. Each lookup uses API credits.
-- **MMDB mode** reads IPGeolocation.io databases (`.mmdb` files) that the app downloads to your Splunk server. Lookups make no network call and use no API credits. You can use the [IP Geolocation Database](https://ipgeolocation.io/ip-geolocation-database.html), [IP to ASN Database](https://ipgeolocation.io/ip-asn-database.html), [IP to Company Database](https://ipgeolocation.io/ip-company-database.html), [IP Abuse Contact Database](https://ipgeolocation.io/ip-abuse-contact-database.html), [IP Security Database](https://ipgeolocation.io/ip-security-database.html), [Residential Proxy Database](https://ipgeolocation.io/residential-proxy-database.html), [IP to Hosting Database](https://ipgeolocation.io/ip-hosting-database.html) and the combined databases listed in [Database reference](#database-reference).
+- **MMDB mode** reads IPGeolocation.io databases (`.mmdb` files) that the app downloads to your Splunk server. Lookups make no network call and use no API credits. You can use the [IP Geolocation Database](https://ipgeolocation.io/ip-geolocation-database.html), [IP to ASN Database](https://ipgeolocation.io/ip-asn-database.html), [IP to Company Database](https://ipgeolocation.io/ip-company-database.html), [IP Abuse Contact Database](https://ipgeolocation.io/ip-abuse-contact-database.html), [IP Security Database](https://ipgeolocation.io/ip-security-database.html), [Residential Proxy Database](https://ipgeolocation.io/residential-proxy-database.html), [IP to Hosting Database](https://ipgeolocation.io/ip-hosting-database.html) and the other databases listed in [Database reference](#database-reference), such as IP to Country, IP to ISP, IP WHOIS and the combined databases.
 
 Both methods are set up on one setup page inside Splunk. No scripting is needed. Get the app from [Splunkbase](https://splunkbase.splunk.com/app/7421).
 
@@ -37,6 +37,7 @@ Upgrading from 4.0 or 4.1? See [Upgrade from 4.0 or 4.1](#upgrade-from-40-or-41)
 
 | Splunk |
 | --- |
+| Splunk 10.8 |
 | Splunk 10.7 |
 | Splunk 10.6 |
 | Splunk 10.5 |
@@ -58,7 +59,7 @@ Before installing the app, make sure you have the following:
 
 - A running **Splunk Enterprise** or **Splunk Cloud** instance on a version listed in the table above.
 - Use an app release tested for your Splunk version. Run `splunk cmd python3 --version` to check the Python runtime your Splunk instance uses.
-- An active **IPGeolocation.io account**. [Sign up free](https://app.ipgeolocation.io/signup) -- no credit card required for the free plan.
+- An active **IPGeolocation.io account**. [Sign up free](https://app.ipgeolocation.io/signup). No credit card is required for the free plan.
 - For **API mode**: your **API key** from the [IPGeolocation.io dashboard](https://app.ipgeolocation.io). Security data needs a Paid API plan.
 - For **MMDB mode**: a database subscription and the **database key** for each database, from the Databases section of your IPGeolocation.io account.
 
