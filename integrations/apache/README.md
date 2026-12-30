@@ -404,7 +404,7 @@ Each release arrives as a ZIP archive. It holds the MMDB file of the database, o
 3. Move each new MMDB file over the old one. A rename within one disk is atomic, so Apache never reads a half-written file.
 4. Run `apachectl configtest`, then `apachectl graceful`.
 
-This script performs all four. Set `DOWNLOAD_URL` to the MMDB download link from your IPGeolocation.io account; it needs `curl`, `unzip`, `sha256sum` and `mmdbio`:
+This script performs all four. Set `DOWNLOAD_URL` to the MMDB download link from your IPGeolocation.io account; it needs `curl`, `openssl`, `unzip`, `sha256sum` and `mmdbio`. Before the first run, save the public key from your Public Key URL as `/usr/local/share/ipgeolocation/public-key.pem`:
 
 ```sh
 #!/bin/sh
@@ -413,11 +413,16 @@ set -eu
 
 DB_DIR=/usr/local/share/ipgeolocation
 DOWNLOAD_URL="<MMDB download link from your IPGeolocation.io account>"
+SIGNATURE_URL="<the archive URL with downloadSignature=true>"
+PUBLIC_KEY="$DB_DIR/public-key.pem"  # saved once from your Public Key URL
 
 # 1. Download and unpack the release next to the live databases.
 WORK=$(mktemp -d "$DB_DIR/.release.XXXXXX")
 trap 'rm -rf "$WORK"' EXIT
 curl -fsSL -o "$WORK/release.zip" "$DOWNLOAD_URL"
+curl -fsSL -o "$WORK/release.sig" "$SIGNATURE_URL"
+openssl dgst -sha256 -verify "$PUBLIC_KEY" -signature "$WORK/release.sig" "$WORK/release.zip"
+rm "$WORK/release.sig"
 # -DD stamps the unpacked files with the current time, not the archive's.
 unzip -q -DD "$WORK/release.zip" -d "$WORK"
 rm "$WORK/release.zip"

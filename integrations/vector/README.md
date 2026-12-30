@@ -449,7 +449,7 @@ IPGeolocation.io publishes new databases daily, weekly, or monthly, depending on
 2. Rename each new MMDB file over the old one. The rename is atomic.
 3. Send Vector a `SIGHUP`: `kill -HUP <pid>`, or `docker kill --signal HUP <container>` in Docker. Vector reloads the configuration and the enrichment tables without stopping.
 
-This script covers all three. Put the MMDB download link of one database or bundle from your IPGeolocation.io account in `DOWNLOAD_URL`. If you use several, run a copy of the script for each link. It relies on `curl`, `unzip`, `sha256sum` and the [mmdbio command-line tool](https://ipgeolocation.io/cli/mmdbio), and a release that fails any check never replaces a good file:
+This script covers all three. Put the MMDB download link of one database or bundle from your IPGeolocation.io account in `DOWNLOAD_URL`. If you use several, run a copy of the script for each link. It relies on `curl`, `openssl`, `unzip`, `sha256sum` and the [mmdbio command-line tool](https://ipgeolocation.io/cli/mmdbio), and a release that fails any check never replaces a good file. Before the first run, save the public key from your Public Key URL as `/usr/local/share/ipgeolocation/public-key.pem`:
 
 ```sh
 #!/bin/sh
@@ -458,11 +458,16 @@ set -eu
 
 DB_DIR=/usr/local/share/ipgeolocation
 DOWNLOAD_URL="<MMDB download link from your IPGeolocation.io account>"
+SIGNATURE_URL="<the archive URL with downloadSignature=true>"
+PUBLIC_KEY="$DB_DIR/public-key.pem"  # saved once from your Public Key URL
 
 # 1. Unpack the release in a temporary folder beside the live databases.
 WORK=$(mktemp -d "$DB_DIR/.release.XXXXXX")
 trap 'rm -rf "$WORK"' EXIT
 curl -fsSL -o "$WORK/release.zip" "$DOWNLOAD_URL"
+curl -fsSL -o "$WORK/release.sig" "$SIGNATURE_URL"
+openssl dgst -sha256 -verify "$PUBLIC_KEY" -signature "$WORK/release.sig" "$WORK/release.zip"
+rm "$WORK/release.sig"
 # -DD stamps the unpacked files with the current time, not the archive's.
 unzip -q -DD "$WORK/release.zip" -d "$WORK"
 rm "$WORK/release.zip"

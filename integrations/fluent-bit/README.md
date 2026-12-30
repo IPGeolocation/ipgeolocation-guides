@@ -452,7 +452,7 @@ service:
 
 Fluent Bit then reopens its files when it receives `SIGHUP` (`kill -HUP <pid>`, or `docker kill --signal HUP <container>` in Docker).
 
-This script installs a release safely. Each database or bundle arrives as its own ZIP archive with its MMDB file (two for bundles that include IP Security), a `README.md`, and a `checksum.txt` that lists a SHA-256 hash for every file. The script unpacks the archive beside the live files, refuses it if a hash or a database check fails, moves the new MMDB files into place and sends Fluent Bit a `SIGHUP`. Set `DOWNLOAD_URL` to the MMDB download link of one database or bundle in your IPGeolocation.io account. If you use several, run a copy of the script for each link. Besides `curl`, the script needs `unzip`, `sha256sum` and the [mmdbio command-line tool](https://ipgeolocation.io/cli/mmdbio):
+This script installs a release safely. Each database or bundle arrives as its own ZIP archive with its MMDB file (two for bundles that include IP Security), a `README.md`, and a `checksum.txt` that lists a SHA-256 hash for every file. The script unpacks the archive beside the live files, refuses it if a hash or a database check fails, moves the new MMDB files into place and sends Fluent Bit a `SIGHUP`. Set `DOWNLOAD_URL` to the MMDB download link of one database or bundle in your IPGeolocation.io account. If you use several, run a copy of the script for each link. Besides `curl`, the script needs `openssl`, `unzip`, `sha256sum` and the [mmdbio command-line tool](https://ipgeolocation.io/cli/mmdbio). Before the first run, save the public key from your Public Key URL as `/usr/local/share/ipgeolocation/public-key.pem`:
 
 ```sh
 #!/bin/sh
@@ -461,11 +461,16 @@ set -eu
 
 DB_DIR=/usr/local/share/ipgeolocation
 DOWNLOAD_URL="<MMDB download link from your IPGeolocation.io account>"
+SIGNATURE_URL="<the archive URL with downloadSignature=true>"
+PUBLIC_KEY="$DB_DIR/public-key.pem"  # saved once from your Public Key URL
 
 # 1. Unpack the release in a temporary folder beside the live databases.
 WORK=$(mktemp -d "$DB_DIR/.release.XXXXXX")
 trap 'rm -rf "$WORK"' EXIT
 curl -fsSL -o "$WORK/release.zip" "$DOWNLOAD_URL"
+curl -fsSL -o "$WORK/release.sig" "$SIGNATURE_URL"
+openssl dgst -sha256 -verify "$PUBLIC_KEY" -signature "$WORK/release.sig" "$WORK/release.zip"
+rm "$WORK/release.sig"
 # -DD stamps the unpacked files with the current time, not the archive's.
 unzip -q -DD "$WORK/release.zip" -d "$WORK"
 rm "$WORK/release.zip"

@@ -52,17 +52,20 @@ The databases sit on your server, so lookups make no API calls, cost nothing per
 
 Download the MMDB archives of your databases from IPGeolocation.io. Each archive contains the `.mmdb` file(s), a `README.md` and a `checksum.txt` with SHA-256 hashes.
 
+For each archive, also download its signature file (the archive URL with `downloadSignature=true`) and save it next to the archive under the same name plus `.sig`, for example `security-pro-ip-security-v4-weekly.zip.sig`. Save the public key from your Public Key URL as `public-key.pem` in the same folder.
+
 Unpack each archive, check the files, and copy all `.mmdb` files into one folder the Velociraptor service can read, for example `/opt/ipgeolocation`:
 
 ```sh
 STAGING_DIR=$(mktemp -d) &&
+openssl dgst -sha256 -verify public-key.pem -signature security-pro-ip-security-v4-weekly.zip.sig security-pro-ip-security-v4-weekly.zip &&
 unzip security-pro-ip-security-v4-weekly.zip -d "$STAGING_DIR" &&
 (cd "$STAGING_DIR" && sha256sum -c checksum.txt) &&
 sudo mkdir -p /opt/ipgeolocation &&
 sudo mv "$STAGING_DIR"/*.mmdb /opt/ipgeolocation/
 ```
 
-Each step runs only if the one before it succeeded, so a failed checksum leaves `/opt/ipgeolocation` untouched.
+Each step runs only if the one before it succeeded, so a failed signature or checksum check leaves `/opt/ipgeolocation` untouched.
 
 Do the same for each database you have. Separate and combined databases all go into the same folder. Keep only your current IPGeolocation.io files there: the artifact reads every `.mmdb` file in the folder.
 
